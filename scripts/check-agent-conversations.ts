@@ -102,10 +102,10 @@ const full = Array.from({ length: 100 }, (_, index) => ({ role: 'user' as const,
 await saveAgentSession({ roleId: 'bounded', workspaceContextKey: newKey, history: full, previousHistory: oldHistory });
 assert.equal((await loadAgentSession('bounded'))?.messages.length, 100);
 assert.equal((await loadAgentSession('bounded'))?.previousMessages, undefined);
-const rawFile = JSON.parse(memory.get('loginote_agent_sessions_v1')!);
+const rawFile = JSON.parse(memory.get('studyassistant_agent_sessions_v1')!);
 rawFile.sessions.legacy = { version: 1, roleId: 'legacy', savedAt: new Date().toISOString(), workspaceContextKey: newKey,
   activeSkillId: 'project-textbook', messages: oldHistory };
-memory.set('loginote_agent_sessions_v1', JSON.stringify(rawFile));
+memory.set('studyassistant_agent_sessions_v1', JSON.stringify(rawFile));
 const legacy = await loadAgentSession('legacy');
 assert.deepEqual(legacy?.messages, []); assert.equal(legacy?.activeSkillId, undefined);
 assert(JSON.stringify(legacy?.previousMessages).includes('OLD_JOB_A'));

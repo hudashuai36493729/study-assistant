@@ -16,7 +16,7 @@ export async function openCognitionManager(): Promise<{ opened: true }> {
     if (!api.cognitionManager?.open) throw new Error('请重新构建并重启应用以打开个人认知窗口');
     await api.cognitionManager.open();
   } else {
-    const target = window.open(new URL('./cognition.html', window.location.href), 'loginote-personal-cognition');
+    const target = window.open(new URL('./cognition.html', window.location.href), 'studyassistant-personal-cognition');
     if (!target) throw new Error('窗口未打开，请允许本站弹出窗口后重试'); target.focus();
   }
   return { opened: true };

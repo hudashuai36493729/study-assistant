@@ -27,7 +27,7 @@ import { commitAgentWorkspaceChange, createAgentOperationStore, prepareOperation
 import { createArgumentReferenceNoteSnapshotQueue } from '../src/electron/rag/argumentReferenceNoteObservations';
 
 globalThis.fetch = async () => assert.fail('No network/model in personal save checks');
-const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-personal-save-'));
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-personal-save-'));
 const vault = path.join(temp, 'vault'), stateDir = path.join(temp, 'user-state');
 const journal = path.join(stateDir, 'vault-pending-snapshot.json');
 let groups = 0;
@@ -319,6 +319,6 @@ try {
   }
   console.log(`${groups} personal/delta save groups passed; only synthetic temporary files and actual App handlers, no user vault/model/network.`);
 } finally {
-  assert.equal(path.dirname(temp), path.resolve(os.tmpdir())); assert.ok(path.basename(temp).startsWith('loginote-personal-save-'));
+  assert.equal(path.dirname(temp), path.resolve(os.tmpdir())); assert.ok(path.basename(temp).startsWith('studyassistant-personal-save-'));
   await fs.rm(temp, { recursive: true, force: true });
 }

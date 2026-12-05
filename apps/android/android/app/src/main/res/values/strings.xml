@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">LogiNote</string>
-    <string name="title_activity_main">LogiNote</string>
-    <string name="package_name">app.loginote.mobile</string>
-    <string name="custom_url_scheme">app.loginote.mobile</string>
+    <string name="app_name">StudyAssistant</string>
+    <string name="title_activity_main">StudyAssistant</string>
+    <string name="package_name">app.studyassistant.mobile</string>
+    <string name="custom_url_scheme">app.studyassistant.mobile</string>
 </resources>

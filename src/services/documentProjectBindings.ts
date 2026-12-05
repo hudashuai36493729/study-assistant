@@ -22,7 +22,7 @@ export function prepareDocumentProjectBindings(notes: NoteItem[], document: Uplo
   const before = notes.filter(note => note.noteType === 'project' && selected.has(note.id) !== previous.has(note.id));
   if (!before.length) return null;
   const after = before.map(note => ({ ...note, updatedAt: now, resources: selected.has(note.id)
-    ? [...(note.resources || []), { title: document.fileName, url: `loginote-document://${document.id}`,
+    ? [...(note.resources || []), { title: document.fileName, url: `studyassistant-document://${document.id}`,
       documentId: document.id, kind: 'local' as const, platform: '本地资料库', fileType: detectLocalFileType(document.fileName),
       ...(document.sourceUrl ? { sourceUrl: document.sourceUrl } : {}) }]
     : (note.resources || []).filter(resource => resource.documentId !== document.id) }));

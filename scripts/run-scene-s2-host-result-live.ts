@@ -20,7 +20,7 @@ if (!args.length) {
   const runId = args[2], sourceRunId = args[4], safeId = /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
   assert(safeId.test(runId) && safeId.test(sourceRunId) && runId !== sourceRunId);
   const root = path.resolve('.ui-preview', 's2-agent-live'), output = path.join(root, runId), sourceRoot = path.join(root, sourceRunId);
-  const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.logi-note', 'storage-config.json'), 'utf8'));
+  const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.study-assistant', 'storage-config.json'), 'utf8'));
   const settings = JSON.parse(await fs.readFile(path.join(anchor.dataRoot, 'user-state', 'llm.json'), 'utf8')).settings;
   const selectedId = settings.workflowBinding['scene-general-turn'] || settings.defaultProviderId;
   const selected = settings.providers.find((item: LlmProvider) => item.id === selectedId && item.enabled);
@@ -106,7 +106,7 @@ if (!args.length) {
     dispatchedKinds[kind] = true; count.calls++; count.tokens += tokens;
     await fs.appendFile(path.join(output, 'dispatch.jsonl'), JSON.stringify({ kind, tokens, usage: usage(), at: new Date().toISOString() }) + '\n');
   };
-  const cache = new Map([['loginote_llm_settings', JSON.stringify({ ...settings, providers: [provider] })]]);
+  const cache = new Map([['studyassistant_llm_settings', JSON.stringify({ ...settings, providers: [provider] })]]);
   Object.assign(globalThis, { localStorage: { getItem: (key: string) => cache.get(key) ?? null, setItem: (key: string, value: string) => cache.set(key, value) } });
   const actualFetch = globalThis.fetch, controller = new AbortController();
   const overallTimer = setTimeout(() => controller.abort(), 600000); let activeSignal: AbortSignal | undefined;

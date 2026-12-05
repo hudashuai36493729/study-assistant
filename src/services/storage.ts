@@ -17,15 +17,15 @@ import { getKnowledgeLifecycle, nextKnowledgeLifecycle, setKnowledgeLifecycle, v
  * 桌面将已确认快照的差异发送到逐篇文件保存接口；浏览器按主键写入
  * IndexedDB。上层保留快照调用方式，但不再每次复制或写入全部正文。
  */
-const DB_NAME = "LogiNoteVaultDB";
+const DB_NAME = "StudyAssistantVaultDB";
 const DB_VERSION = 5;
 const NOTES_STORE = "notes";
 const EMBEDDINGS_STORE = "note-embeddings";
 const CONTROL_STORE = 'vault-control';
 const VAULT_CONTROL_KEY = 'vault';
 const KNOWLEDGE_LIFECYCLE_KEY = 'knowledge-lifecycle';
-const SETTINGS_KEY = "loginote_vault_settings_v1";
-const LEGACY_NOTES_KEY = 'loginote_vault_notes';
+const SETTINGS_KEY = "studyassistant_vault_settings_v1";
+const LEGACY_NOTES_KEY = 'studyassistant_vault_notes';
 let storageOwner: unknown;
 let browserVaultInitialized = false;
 let browserDirectoryInitialized = false;
@@ -74,7 +74,7 @@ export function createInitialNotes(now = new Date()): NoteItem[] {
   {
     id: "note-guide-overview",
     title: "欢迎使用 · 功能总览",
-    content: `# 欢迎使用 LogiNote Pro\n\n这是一款 iOS 风格的智能学习计划与知识管理笔记。\n\n## 它能帮你做什么\n1. 计划生成：输入目标，AI 自动拆解成结构化学习计划（见 [[创建你的学习计划]]）\n2. 知识记录：写笔记、建立双向链接、AI 一键逻辑分词（见 [[记录与关联知识笔记]]）\n3. 专注学习：心流模式 + 白噪音 + 语音复盘 + AI 分析（见 [[专注学习与智能复习]]）\n4. 智能复习：苏格拉底式追问、气泡复习、记忆曲线自动排期\n5. 知识图谱：自动生成笔记间的关系图谱\n6. 资源推荐：为项目推荐相关的学习资源\n\n从左侧「学习」板块开始，体验完整的学习闭环。`,
+    content: `# 欢迎使用学习助手（Study Assistant）\n\n这是一款 iOS 风格的智能学习计划与知识管理笔记。\n\n## 它能帮你做什么\n1. 计划生成：输入目标，AI 自动拆解成结构化学习计划（见 [[创建你的学习计划]]）\n2. 知识记录：写笔记、建立双向链接、AI 一键逻辑分词（见 [[记录与关联知识笔记]]）\n3. 专注学习：心流模式 + 白噪音 + 语音复盘 + AI 分析（见 [[专注学习与智能复习]]）\n4. 智能复习：苏格拉底式追问、气泡复习、记忆曲线自动排期\n5. 知识图谱：自动生成笔记间的关系图谱\n6. 资源推荐：为项目推荐相关的学习资源\n\n从左侧「学习」板块开始，体验完整的学习闭环。`,
     noteType: "project",
     tags: ["指南", "功能总览"],
     links: [],

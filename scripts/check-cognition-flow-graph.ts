@@ -120,7 +120,7 @@ function handler(name: string, env: Record<string, unknown>): any {
   const code = ts.transpileModule(`return ${initializer.getText(ast)};`, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
   return new Function(...Object.keys(env), code)(...Object.values(env));
 }
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-cognition-flow-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-cognition-flow-'));
 const previousWindow = Object.getOwnPropertyDescriptor(globalThis, 'window'), previousFetch = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('No network/model calls in graph reuse checks');
 try {
@@ -206,7 +206,7 @@ try {
 } finally {
   globalThis.fetch = previousFetch;
   if (previousWindow) Object.defineProperty(globalThis, 'window', previousWindow); else Reflect.deleteProperty(globalThis, 'window');
-  assert.equal(path.dirname(temporary), os.tmpdir()); assert.ok(path.basename(temporary).startsWith('loginote-cognition-flow-'));
+  assert.equal(path.dirname(temporary), os.tmpdir()); assert.ok(path.basename(temporary).startsWith('studyassistant-cognition-flow-'));
   await fs.rm(temporary, { recursive: true, force: true });
 }
 console.log(`Cognition flow-graph reuse: ${groups} groups passed; synthetic stores/actual handlers, no real vault, model or network.`);

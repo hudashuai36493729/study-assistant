@@ -21,7 +21,7 @@ import type { SceneInteractionPack, ScenePackConfig, ScenePackViewContext } from
 import type { S2PluginInvocation, S2PluginOutcome } from '../src/types/sceneS2Plugin';
 
 globalThis.fetch = async () => assert.fail('Generic package acceptance forbids real IO/model calls');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-generic-pack-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-generic-pack-'));
 let host: S2PluginHost | undefined;
 try {
   const bundled = await build({ entryPoints: ['scripts/fixtures/s2-arithmetic-pack.ts'], bundle: true,
@@ -157,6 +157,6 @@ try {
 } finally {
   host?.close();
   Reflect.deleteProperty(globalThis, 'window');
-  assert.equal(path.dirname(temporary), os.tmpdir()); assert(path.basename(temporary).startsWith('loginote-generic-pack-'));
+  assert.equal(path.dirname(temporary), os.tmpdir()); assert(path.basename(temporary).startsWith('studyassistant-generic-pack-'));
   await fs.rm(temporary, { recursive: true, force: true });
 }

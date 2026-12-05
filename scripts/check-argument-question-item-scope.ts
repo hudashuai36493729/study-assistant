@@ -20,7 +20,7 @@ import { argumentContextHash } from '../src/services/argumentContext/hash.ts';
 // This measures bounded mapping and safety, not model semantic accuracy.
 const previousFetch = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('Question item scope checks forbid network');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-question-item-scope-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-question-item-scope-'));
 const rootScopeId = 'synthetic-question-item-scope-root';
 let checks = 0, fixtures = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
@@ -192,6 +192,6 @@ try {
 } finally {
   globalThis.fetch = previousFetch;
   const absolute = path.resolve(temporary); assert.equal(path.dirname(absolute), path.resolve(os.tmpdir()));
-  assert.ok(path.basename(absolute).startsWith('loginote-question-item-scope-'));
+  assert.ok(path.basename(absolute).startsWith('studyassistant-question-item-scope-'));
   await fs.rm(absolute, { recursive: true, force: true });
 }

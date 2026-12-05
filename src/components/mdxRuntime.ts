@@ -2,7 +2,7 @@ import * as mdx from '@mdxeditor/editor';
 import type { NodeRef } from '@mdxeditor/gurx';
 import type { Extension } from 'mdast-util-from-markdown';
 import type { LexicalEditor } from 'lexical';
-export const MDX_IMPORT_TAG = 'loginote-markdown-import';
+export const MDX_IMPORT_TAG = 'studyassistant-markdown-import';
 
 // MDXEditor 4.2 exports these APIs at runtime but omits their .d.ts entries.
 // Keep the version-sensitive seam in one place, covered by real import tests.

@@ -29,11 +29,11 @@ export class LearningStatisticsService{
     requireValue(Array.isArray(input.groupIds)&&input.groupIds.length<=10,400,'invalid_request','展示群范围不正确。');
     const groups=[...new Set(input.groupIds.map(item=>uuid(item,'共学群')))];
     const source=input.sourceDeviceId?uuid(input.sourceDeviceId,'终端设备'):null;
-    if(source)requireValue((await sql.query('SELECT 1 FROM community_devices WHERE id=$1 AND account_id=$2',[source,actor.accountId])).rowCount,400,'statistics_source_required','请选择自己的 LogiNote 终端。');
+    if(source)requireValue((await sql.query('SELECT 1 FROM community_devices WHERE id=$1 AND account_id=$2',[source,actor.accountId])).rowCount,400,'statistics_source_required','请选择自己的 StudyAssistant 终端。');
     const existing=(await sql.query<PolicyRow>('SELECT * FROM learning_statistics_policies WHERE account_id=$1 FOR UPDATE',[actor.accountId])).rows[0];
     requireValue((existing?.revision||0)===input.revision,409,'statistics_settings_changed','设置已在其他页面修改，请重新读取后再保存。');
     if(input.enabled){
-      requireValue(source&&(await sql.query('SELECT 1 FROM community_devices WHERE id=$1 AND account_id=$2 AND revoked_at IS NULL',[source,actor.accountId])).rowCount,400,'statistics_source_required','请先连接并选择自己的 LogiNote 终端。');
+      requireValue(source&&(await sql.query('SELECT 1 FROM community_devices WHERE id=$1 AND account_id=$2 AND revoked_at IS NULL',[source,actor.accountId])).rowCount,400,'statistics_source_required','请先连接并选择自己的 StudyAssistant 终端。');
       if(input.scope==='groups'){
         requireValue(groups.length>0,400,'statistics_groups_required','请选择可以查看统计的共学群。');
         for(const id of groups)requireValue(await this.access.membership(actor,id,sql),403,'forbidden','只能向自己当前加入的群展示统计。');
@@ -71,7 +71,7 @@ export class LearningStatisticsService{
     const input=object(value);onlyKeys(input,['revision','snapshot']);
     requireValue(Number.isSafeInteger(input.revision)&&Number(input.revision)>0,400,'invalid_request','学习统计授权版本不正确。');
     const raw=object(input.snapshot);onlyKeys(raw,['state','asOfDate','timeZone','computedAt','calculationVersion','values']);
-    requireValue(typeof raw.state==='string'&&['ready','empty','unavailable'].includes(raw.state)&&raw.calculationVersion==='loginote-learning-v1',400,'invalid_request','学习统计格式不正确。');
+    requireValue(typeof raw.state==='string'&&['ready','empty','unavailable'].includes(raw.state)&&raw.calculationVersion==='studyassistant-learning-v1',400,'invalid_request','学习统计格式不正确。');
     requireValue(typeof raw.timeZone==='string'&&raw.timeZone.length<=100&&typeof raw.asOfDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(raw.asOfDate)&&typeof raw.computedAt==='string',400,'invalid_request','学习统计日期不正确。');
     const calculated=new Date(raw.computedAt as string),now=this.clock();let day='';
     try{day=statisticsDate(calculated,raw.timeZone as string);}catch{}

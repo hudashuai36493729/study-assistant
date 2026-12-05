@@ -344,7 +344,7 @@ export function applyConfirmedWorkbenchResources(
     if (document) {
       confirmed = {
         title: document.fileName || title,
-        url: `loginote-document://${document.id}`,
+        url: `studyassistant-document://${document.id}`,
         platform: '本地资料库',
         kind: 'local',
         fileType: localFileType(document),

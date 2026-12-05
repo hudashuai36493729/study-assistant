@@ -1,4 +1,4 @@
-package app.loginote.mobile;
+package app.studyassistant.mobile;
 
 import android.Manifest;
 import android.os.Build;

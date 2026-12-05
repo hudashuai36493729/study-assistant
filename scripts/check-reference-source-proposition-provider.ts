@@ -31,7 +31,7 @@ import type { NoteItem } from '../src/types.ts';
 // No real vault, saved credentials, network or semantic accuracy claims.
 const fetchBefore = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('No network in source provider checks');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-source-proposition-provider-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-source-proposition-provider-'));
 const copy = <T>(value: T): T => structuredClone(value);
 const consent = { consent: 'process-reference-propositions' as const };
 let checks = 0;

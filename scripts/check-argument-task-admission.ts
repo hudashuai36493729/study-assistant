@@ -30,7 +30,7 @@ import { buildReviewReferenceCatalog, freezeReviewReferenceRubric } from '../src
 // Fixed synthetic votes exercise engineering contracts, not model semantic accuracy.
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('Task admission checks forbid network');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-task-admission-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-task-admission-'));
 let checks = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
 const copy = <T>(value: T): T => structuredClone(value);

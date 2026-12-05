@@ -30,7 +30,7 @@ export interface SceneAssemblyAuditSummary {
   diagnostics: Partial<Record<SceneAssemblyDiagnosticCode, number>>;
 }
 
-const STORAGE_KEY = 'loginote_scene_assembly_audit_v1';
+const STORAGE_KEY = 'studyassistant_scene_assembly_audit_v1';
 const MAX_EVENTS = 500;
 const RETENTION_MS = 180 * 24 * 60 * 60 * 1000;
 const DIAGNOSTIC_CODES = new Set<SceneAssemblyDiagnosticCode>([

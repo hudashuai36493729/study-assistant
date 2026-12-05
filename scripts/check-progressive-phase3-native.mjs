@@ -13,11 +13,11 @@ import { interactiveFigureTitle } from '../src/services/textbook/interactiveFigu
 // Production Electron/main/preload/renderer and disk, isolated data only.
 // SSE is deterministic and all networking is blocked: this proves workflow,
 // persistence and failure handling, not the quality of an actual model's prose.
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'progressive-phase1-check.cjs'))('playwright');
-const liveFigurePath = process.env.LOGINOTE_LOCAL_FUNCTION_FIXTURE || process.env.LOGINOTE_FIGURE_LIVE_FIXTURE;
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'progressive-phase1-check.cjs'))('playwright');
+const liveFigurePath = process.env.STUDYASSISTANT_LOCAL_FUNCTION_FIXTURE || process.env.STUDYASSISTANT_FIGURE_LIVE_FIXTURE;
 const liveFigure = liveFigurePath ? { html: await fsp.readFile(path.join(liveFigurePath, 'figure.html'), 'utf8'), design: JSON.parse(await fsp.readFile(path.join(liveFigurePath, 'design.json'), 'utf8')),
-  ...(process.env.LOGINOTE_LOCAL_FUNCTION_FIXTURE ? { plot: JSON.parse(await fsp.readFile(path.join(liveFigurePath, 'model-response.json'), 'utf8')).plot } : {}) } : null;
-const localRepair = process.env.LOGINOTE_FIGURE_REPAIR_FIXTURE ? JSON.parse(await fsp.readFile(process.env.LOGINOTE_FIGURE_REPAIR_FIXTURE, 'utf8')) : null;
+  ...(process.env.STUDYASSISTANT_LOCAL_FUNCTION_FIXTURE ? { plot: JSON.parse(await fsp.readFile(path.join(liveFigurePath, 'model-response.json'), 'utf8')).plot } : {}) } : null;
+const localRepair = process.env.STUDYASSISTANT_FIGURE_REPAIR_FIXTURE ? JSON.parse(await fsp.readFile(process.env.STUDYASSISTANT_FIGURE_REPAIR_FIXTURE, 'utf8')) : null;
 const root = await fsp.mkdtemp(path.resolve('build/progressive-phase3-native-'));
 const appRoot = path.join(root, 'app'), state = path.join(root, 'state');
 await fsp.writeFile(path.join(root, 'ipc.jsonl'), '');
@@ -75,7 +75,7 @@ const responses = plan.pages.map((page,index)=> {
 });
 const teachingQuote='允许的每个输入必须对应唯一的输出。';
 const longText='先写出输入限制，再判断对应关系是否唯一；同一输入不能得到两个不同输出，而不同输入可以得到同一个输出。'.repeat(36);
-const teachingBody=`${process.env.LOGINOTE_LOCAL_FUNCTION_FIXTURE ? '当 x 变化时，y 如何变化？\n\n函数 y=x^2 的定义域为 [-3,3]，观察平方函数的曲线。\n\n' : ''}${teachingQuote}不同输入可以有相同输出。\n\n## 数量例子\n\n长度2米与1米相加得到3米。\n\n## 核对边界\n\n${longText}`;
+const teachingBody=`${process.env.STUDYASSISTANT_LOCAL_FUNCTION_FIXTURE ? '当 x 变化时，y 如何变化？\n\n函数 y=x^2 的定义域为 [-3,3]，观察平方函数的曲线。\n\n' : ''}${teachingQuote}不同输入可以有相同输出。\n\n## 数量例子\n\n长度2米与1米相加得到3米。\n\n## 核对边界\n\n${longText}`;
 const quizDefinitions=[
  {id:'q1',kind:'choice',prompt:'一个允许的输入能否得到两个不同输出？',objective:'判断唯一性',conceptKeys:['unique'],focus:'concept',options:[{id:'A',text:'不能'},{id:'B',text:'能'}],correctOptionId:'A',referenceAnswer:'不能',explanation:'每个允许输入必须有唯一输出。',referenceQuote:teachingQuote},
  {id:'q2',kind:'application',prompt:'长度2米与1米相加是多少？请写数值与单位。',objective:'应用数量关系',conceptKeys:['sum'],focus:'calculation',referenceAnswer:'3米',explanation:'2米+1米=3米。',referenceQuote:'长度2米与1米相加得到3米。'},
@@ -144,7 +144,7 @@ let child, browser, page, fd, exitPromise;
 async function launch() {
   const logFile = path.join(root, `process-${++proof.rendererRestarts}.log`);
   fd = fs.openSync(logFile, 'w');
-  const env = { ...process.env, LOGINOTE_SAVE_NATIVE_ROOT: root, LOGINOTE_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_REAL_DIALOG: 'auto' };
+  const env = { ...process.env, STUDYASSISTANT_SAVE_NATIVE_ROOT: root, STUDYASSISTANT_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_REAL_DIALOG: 'auto' };
   delete env.ELECTRON_RUN_AS_NODE;
   child = spawn(runtime, [bootstrap, '--remote-debugging-port=0'], { cwd: process.cwd(), env, windowsHide: true, stdio: ['ignore', fd, fd] });
   exitPromise = new Promise(resolve => child.once('exit', (code, signal) => resolve({ code, signal })));

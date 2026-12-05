@@ -14,7 +14,7 @@ export function createMermaidProcessHost(appRoot: string) {
   let worker: WebContentsView | undefined, ready = false, active: Job | undefined, disposed = false;
   const owned = new WeakSet<WebContents>(), jobs = new Map<string, Job>();
   const queue: Job[] = [];
-  const drawingSession = session.fromPartition('loginote-mermaid-process');
+  const drawingSession = session.fromPartition('studyassistant-mermaid-process');
   drawingSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
   drawingSession.setPermissionCheckHandler(() => false);
   drawingSession.webRequest.onBeforeRequest((request, callback) => callback({ cancel: !request.url.startsWith('file:') }));

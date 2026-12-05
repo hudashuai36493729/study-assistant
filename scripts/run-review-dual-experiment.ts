@@ -35,7 +35,7 @@ const harnessFiles = ['run-review-dual-experiment.ts', 'review-dual-dataset.ts',
 const fingerprintHarness = async () => hash(await Promise.all(harnessFiles.map(async (file) => [file, await fs.readFile(file, 'utf8')])));
 
 async function loadAuthorizedProvider() {
-  const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.logi-note/storage-config.json'), 'utf8'));
+  const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.study-assistant/storage-config.json'), 'utf8'));
   if (typeof anchor.dataRoot !== 'string' || !anchor.dataRoot) throw new Error('configured_root_missing');
   const settings: LlmSettings = JSON.parse(await fs.readFile(path.join(anchor.dataRoot, 'user-state/llm.json'), 'utf8')).settings;
   const id = settings.workflowBinding?.['review-scoring'] || settings.defaultProviderId;

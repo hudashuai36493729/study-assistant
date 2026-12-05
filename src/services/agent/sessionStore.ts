@@ -1,7 +1,7 @@
 import type { LlmConversationMessage } from '../../types';
 import { ConversationLayoutError, normalizeConversationLayout, type AgentConversationLayout } from './conversations';
 
-const STORAGE_KEY = 'loginote_agent_sessions_v1';
+const STORAGE_KEY = 'studyassistant_agent_sessions_v1';
 const MAX_FILE_CHARS = 2_000_000;
 const MAX_MESSAGES = 100;
 const MAX_MESSAGE_CHARS = 16_000;

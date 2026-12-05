@@ -30,7 +30,7 @@ if (reusedRun) {
     build: { outDir: path.join(appRoot, 'dist'), emptyOutDir: true } });
   const compiled = await compileElectron(root);
   for (const [name, contents] of compiled) await fs.writeFile(path.join(appRoot, 'dist-electron', name), contents);
-  await fs.writeFile(path.join(appRoot, 'package.json'), JSON.stringify({ name: 'loginote-isolated-app-acceptance', version: '1.0.9', main: 'wrapper.cjs' }));
+  await fs.writeFile(path.join(appRoot, 'package.json'), JSON.stringify({ name: 'studyassistant-isolated-app-acceptance', version: '1.0.9', main: 'wrapper.cjs' }));
 }
 await buildPromptLabPack(path.join(stateRoot, 'scene-interaction-packs/prompt-lab/0.1.0'));
 await fs.writeFile(path.join(stateRoot, 'scene-interaction-packs/.initialized'), 'isolated full-app test; no first-run reseeding');
@@ -38,9 +38,9 @@ await bundle({ entryPoints: ['scripts/scene-pack-app-client.ts'], outfile: path.
   platform: 'node', format: 'cjs', external: ['electron'], logLevel: 'silent' });
 console.log('ISOLATED_APP_RUN_ROOT ' + runRoot);
 const run = (scenario: string) => new Promise<void>((resolve, reject) => {
-  const env: NodeJS.ProcessEnv = { ...process.env, LOGINOTE_PACK_APP_ROOT: appRoot, LOGINOTE_PACK_APP_STATE: stateRoot,
-    LOGINOTE_PACK_APP_PROOF: path.join(runRoot, scenario), LOGINOTE_PACK_APP_CASE: scenario,
-    LOGINOTE_COMMUNITY_API_URL: '', LOGINOTE_COMMUNITY_WEB_ORIGIN: '' };
+  const env: NodeJS.ProcessEnv = { ...process.env, STUDYASSISTANT_PACK_APP_ROOT: appRoot, STUDYASSISTANT_PACK_APP_STATE: stateRoot,
+    STUDYASSISTANT_PACK_APP_PROOF: path.join(runRoot, scenario), STUDYASSISTANT_PACK_APP_CASE: scenario,
+    STUDYASSISTANT_COMMUNITY_API_URL: '', STUDYASSISTANT_COMMUNITY_WEB_ORIGIN: '' };
   delete env.ELECTRON_RUN_AS_NODE; delete env.NODE_OPTIONS;
   const child = spawn(require('electron'), [appRoot], { cwd: root, env, windowsHide: true, stdio: 'inherit' });
   const timer = setTimeout(() => { child.kill(); reject(Error('Full application timed out: ' + scenario)); }, 120000);

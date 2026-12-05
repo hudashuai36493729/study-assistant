@@ -27,7 +27,7 @@ const fixture = (title: string) => Buffer.from(zipSync({
   'H5P.Probe-1.0/library.json': strToU8(JSON.stringify({ machineName: 'H5P.Probe', majorVersion: 1, minorVersion: 0, patchVersion: 0, preloadedJs: [{ path: 'main.js' }] })),
   'H5P.Probe-1.0/main.js': strToU8('window.synthetic=true;'),
 }));
-const root = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-h5p-isolation-'));
+const root = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-h5p-isolation-'));
 let host: ReturnType<typeof registerH5pHost> | undefined, releaseWrite = () => {};
 try {
   const seed = createH5pStore(root), a = await seed.importBytes(fixture('A')), b = await seed.importBytes(fixture('B'));
@@ -119,6 +119,6 @@ try {
   console.log('PASS duplicate failing close events share one confirmation; cancel allows retry, shutdown joins it, discard retains both saved checkpoints');
 } finally {
   releaseWrite(); host?.forceClose();
-  assert.equal(path.dirname(path.resolve(root)), path.resolve(os.tmpdir())); assert.ok(path.basename(root).startsWith('loginote-h5p-isolation-'));
+  assert.equal(path.dirname(path.resolve(root)), path.resolve(os.tmpdir())); assert.ok(path.basename(root).startsWith('studyassistant-h5p-isolation-'));
   await fs.rm(root, { recursive: true, force: true });
 }

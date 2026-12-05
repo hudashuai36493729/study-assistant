@@ -4,8 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const { app, ipcMain, session, dialog, BrowserWindow, utilityProcess, nativeImage } = require('electron');
-const root = path.resolve(process.env.LOGINOTE_SAVE_NATIVE_ROOT);
-const appRoot = process.env.LOGINOTE_SAVE_NATIVE_PACKAGE || path.join(root, 'app');
+const root = path.resolve(process.env.STUDYASSISTANT_SAVE_NATIVE_ROOT);
+const appRoot = process.env.STUDYASSISTANT_SAVE_NATIVE_PACKAGE || path.join(root, 'app');
 const state = path.join(root, 'state');
 const home = path.join(root, 'home');
 for (const directory of [state, home, path.join(root, 'app-data'), path.join(root, 'logs')]) fs.mkdirSync(directory, { recursive: true });
@@ -151,7 +151,7 @@ dialog.showMessageBox = async (...args) => {
 };
 dialog.showMessageBoxSync = (...args) => { control.dialogs.push(args.at(-1)); return 0; };
 app.on('browser-window-created', (_event, window) => {
-  window.setTitle('LogiNote 独立保存验收');
+  window.setTitle('学习助手 独立保存验收');
   if (process.env.SAVE_NATIVE_REAL_DIALOG !== '1') window.hide();
   window.webContents.setBackgroundThrottling(false);
   window.on('close', () => trace('window-close'));
@@ -159,7 +159,7 @@ app.on('browser-window-created', (_event, window) => {
   window.webContents.on('render-process-gone', (_event, details) => fs.appendFileSync(path.join(root, 'native.log'), 'RENDERER GONE ' + JSON.stringify(details) + '\n'));
 });
 app.whenReady().then(() => {
-  if (process.env.LOGINOTE_SAVE_NATIVE_PACKAGE) session.defaultSession.registerPreloadScript({
+  if (process.env.STUDYASSISTANT_SAVE_NATIVE_PACKAGE) session.defaultSession.registerPreloadScript({
     type: 'frame', filePath: path.join(root, 'test-control-preload.cjs'),
   });
   session.defaultSession.webRequest.onBeforeRequest((request, done) => {

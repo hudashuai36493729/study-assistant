@@ -7,7 +7,7 @@ const os=require('node:os');
 let child,temporary,timer;
 app.whenReady().then(async()=>{
   try{
-    temporary=await fs.mkdtemp(path.join(os.tmpdir(),'loginote-utility-check-'));
+    temporary=await fs.mkdtemp(path.join(os.tmpdir(),'studyassistant-utility-check-'));
     const filePath=path.join(temporary,'fixture.txt');
     await fs.writeFile(filePath,'合成正文。\n\n实验观察到两种不同结果。');
     child=utilityProcess.fork(path.resolve('dist-electron/rag-compute.cjs'),[],{

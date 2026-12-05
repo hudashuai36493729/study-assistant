@@ -3,7 +3,7 @@ import { saveLlmState } from './electronUserState';
 import { createSettingsHydration } from './ui/settingsHydration';
 import { createSettingsPersistence } from './ui/settingsPersistence';
 
-const STORAGE_KEY = 'loginote_llm_settings';
+const STORAGE_KEY = 'studyassistant_llm_settings';
 
 export function getDefaultLlmSettings(): LlmSettings {
   return { providers: [], defaultProviderId: '', workflowBinding: {} };

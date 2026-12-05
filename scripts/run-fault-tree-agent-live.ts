@@ -20,7 +20,7 @@ const understandingSource = args[2] ? path.resolve(args[2]) : undefined;
 const editsOnly = args[1] === '--edits-only';
 const root = path.resolve('.'), output = path.join(root, 'output/fault-tree-agent-live', new Date().toISOString().replace(/[:.]/g, '-'));
 const library = path.join(output, 'scene-skills'), scenes = path.join(library, 'scenes');
-const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.logi-note/storage-config.json'), 'utf8'));
+const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.study-assistant/storage-config.json'), 'utf8'));
 const settings = JSON.parse(await fs.readFile(path.join(anchor.dataRoot, 'user-state/llm.json'), 'utf8')).settings;
 const providerId = settings.workflowBinding?.['agent-scene-setup'] || settings.defaultProviderId;
 const provider: LlmProvider = settings.providers.find((item: LlmProvider) => item.id === providerId && item.enabled);
@@ -60,7 +60,7 @@ globalThis.fetch = async (url, init) => {
   return actualFetch(url, { ...init, redirect: 'error' });
 };
 Object.assign(globalThis, { window: { electronAPI: { llm: { request: (request: Parameters<typeof proxyLlmRequest>[0]) => proxyLlmRequest(request, activeSignal), cancel() {} } } } });
-const modules = process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
+const modules = process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
 const { chromium } = createRequire(path.join(modules, 'fta-live.cjs'))('playwright');
 const transport = normalizePath(path.join(root, 'scripts/fixtures/s2-fault-tree-agent-live-model.ts'));
 const entry = '/scripts/fixtures/s2-fault-tree-agent-live.html';

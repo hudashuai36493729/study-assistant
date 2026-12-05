@@ -11,7 +11,7 @@ const glm: LlmProvider = { id: 'synthetic-glm', name: 'Synthetic GLM 5.3', apiTy
   baseUrl: 'https://open.bigmodel.cn/api/paas/v4', apiKey: '', selectedModel: 'glm-5.3', models: ['glm-5.3'], enabled: true, createdAt: 'synthetic' };
 const deepseek: LlmProvider = { ...glm, id: 'synthetic-deepseek', name: 'Synthetic DeepSeek', baseUrl: 'https://api.deepseek.com/v1', selectedModel: 'deepseek-chat', models: ['deepseek-chat'] };
 let persisted: LlmSettings = { providers: [glm], defaultProviderId: glm.id, workflowBinding: {} };
-const memory = new Map([['loginote_llm_settings', JSON.stringify(persisted)]]);
+const memory = new Map([['studyassistant_llm_settings', JSON.stringify(persisted)]]);
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
 const originalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
 const originalFetch = globalThis.fetch, originalSetTimeout = globalThis.setTimeout;

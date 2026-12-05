@@ -17,7 +17,7 @@ import type { TextbookJob } from '../src/services/textbook/generationTypes';
 globalThis.fetch = async () => { throw new Error('Live network forbidden'); };
 const note = (id: string, parentId?: string): NoteItem => ({ id, title: id, noteType: 'project', parentId, content: '原正文',
   tags: [], links: [], backlinks: [], dueDates: [], createdAt: '2026-01-01', updatedAt: '2026-01-01' });
-const resource = (documentId: string) => ({ documentId, title: documentId, url: `loginote-document://${documentId}`, kind: 'local' as const });
+const resource = (documentId: string) => ({ documentId, title: documentId, url: `studyassistant-document://${documentId}`, kind: 'local' as const });
 const doc: UploadedDocument = { id: 'doc-book', fileName: '概率论与数理统计.pdf', fileType: 'pdf', extension: '.pdf', indexable: true,
   size: 1, status: 'ready', chunkCount: 1, totalChars: 100, uploadAt: '2026-01-01' };
 const root = { ...note('概率论'), resources: [resource('doc-book'), resource('doc-root')] };
@@ -50,7 +50,7 @@ const changed = applyWorkspaceNoteChange(notes, change);
 assert.deepEqual(directDocumentProjects(changed, doc.id), [root.id, other.id]);
 assert.equal(changed.find(item => item.id === mid.id)?.content, mid.content);
 assert.deepEqual(changed.find(item => item.id === mid.id)?.resources, [resource('doc-mid')]);
-assert.equal(changed.find(item => item.id === other.id)?.resources?.at(-1)?.url, `loginote-document://${doc.id}`);
+assert.equal(changed.find(item => item.id === other.id)?.resources?.at(-1)?.url, `studyassistant-document://${doc.id}`);
 assert.equal(changed.find(item => item.id === other.id)?.resources?.at(-1)?.fileType, 'pdf');
 assert.equal(prepareDocumentProjectBindings(changed, doc, [root.id, other.id], [root.id, other.id]), null);
 assert.equal(prepareDocumentProjectBindings(changed, doc, [root.id, other.id], [root.id, mid.id]), null, 'retry after an optimistic save must not duplicate bindings');
@@ -62,7 +62,7 @@ console.log('PASS add/remove bindings only, no body/file mutation, stable IDs an
 // Real prepare/query/approval functions with a synthetic bridge and in-memory job store.
 // Keep the fixture local after the application's legacy default migration.
 const settings = { providers: [{ id: 'deepseek-default', name: 'offline', apiType: 'ollama', baseUrl: 'http://127.0.0.1:11434', selectedModel: 'mock', models: ['mock'], enabled: true }], defaultProviderId: 'deepseek-default', workflowBinding: {} };
-Object.assign(globalThis, { localStorage: { getItem: (key: string) => key === 'loginote_llm_settings' ? JSON.stringify(settings) : null, setItem() {} },
+Object.assign(globalThis, { localStorage: { getItem: (key: string) => key === 'studyassistant_llm_settings' ? JSON.stringify(settings) : null, setItem() {} },
   window: { electronAPI: { ragDocs: { list: async () => [doc] }, textbook: { list: async () => [] } } } });
 let currentNotes = notes, storedJob: TextbookJob;
 const ctx = { getNotes: () => currentNotes, getActiveNote: () => leaf, ensureDataFresh: async () => {} } as unknown as AgentRuntimeContext;

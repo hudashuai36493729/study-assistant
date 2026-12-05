@@ -88,7 +88,7 @@ assert.deepEqual(result.nodes[0].analysisStructure.arguments.find((a: any) => a.
 assert.match(renderToStaticMarkup(React.createElement(CognitionFlowStructureDetails, { graph: revised, nodeId: 'N6' })), /仅供溯源|共同支持依据/u);
 pass('actual Agent tool advertises only current roles and exact reads disclose source-only joint groups; UI distinguishes original extraction from current beliefs');
 
-const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-current-structure-'));
+const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-current-structure-'));
 try {
   const saved = await mutateCognition(directory, { kind: 'confirm', expectedRevision: 0, confirmed: true, operation: 'initial',
     reason: '', stance: 'endorsed', authorship: 'own_expression', doc: { doc_id: 'current-only', ...currentOnly } });
@@ -96,7 +96,7 @@ try {
   assert.ok(latestCognition(saved.records[0]).branches[0].graph.nodes.every(n => n.role && !n.mainType));
 } finally {
   assert.equal(path.dirname(path.resolve(directory)), path.resolve(os.tmpdir()));
-  assert.ok(path.basename(directory).startsWith('loginote-current-structure-'));
+  assert.ok(path.basename(directory).startsWith('studyassistant-current-structure-'));
   await fs.rm(directory, { recursive: true, force: true });
 }
 pass('native atomic private storage round-trips role-only nodes and lossless original extraction using an isolated temporary store');

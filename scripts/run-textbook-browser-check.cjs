@@ -20,7 +20,7 @@ const os = require('node:os');
       platform: 'node', format: 'cjs', packages: 'external', logLevel: 'silent' });
     const runtime = require('electron');
     const code = await new Promise((resolve, reject) => {
-      const env = { ...process.env, LOGINOTE_BROWSER_TEST_ROOT: root, LOGINOTE_BROWSER_TEST_STATE: path.join(temp, 'runtime'), LOGINOTE_BROWSER_TEST_KEY: key, LOGINOTE_BROWSER_TEST_CERT: cert };
+      const env = { ...process.env, STUDYASSISTANT_BROWSER_TEST_ROOT: root, STUDYASSISTANT_BROWSER_TEST_STATE: path.join(temp, 'runtime'), STUDYASSISTANT_BROWSER_TEST_KEY: key, STUDYASSISTANT_BROWSER_TEST_CERT: cert };
       delete env.ELECTRON_RUN_AS_NODE; delete env.NODE_OPTIONS;
       const child = spawn(runtime, [file, ...process.argv.slice(2)], { cwd: root, env, windowsHide: true, stdio: 'inherit' });
       const timer = setTimeout(() => { child.kill(); reject(new Error('Native textbook browser test timed out')); }, process.argv.includes('--live') ? 300000 : 90000);

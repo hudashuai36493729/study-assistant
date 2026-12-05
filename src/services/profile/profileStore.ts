@@ -13,8 +13,8 @@ import { selectProfileStyle } from './overviewModel';
  * - 表达风格 display 一并 hydrate 进内存缓存（供 buildProfileContext 同步读取）。
  */
 
-const PROFILE_KEY = 'loginote_user_profile_v1';
-const CONCEPT_ALIAS_KEY = 'loginote_concept_alias_map_v1';
+const PROFILE_KEY = 'studyassistant_user_profile_v1';
+const CONCEPT_ALIAS_KEY = 'studyassistant_concept_alias_map_v1';
 
 let profileCache: UserProfile | null = null;
 let conceptAliasCache: Record<string, string> = {};

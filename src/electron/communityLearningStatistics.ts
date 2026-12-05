@@ -8,7 +8,7 @@ import {statisticsDate,type LearningStatisticsSnapshot} from '../../apps/communi
 /** Reads one captured library. No notes, profile classifications or daily records leave this reader. */
 export async function readCommunityLearningStatistics(userStateDir:string,now=new Date()):Promise<LearningStatisticsSnapshot>{
   const timeZone=Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const base={asOfDate:statisticsDate(now,timeZone),timeZone,computedAt:now.toISOString(),calculationVersion:'loginote-learning-v1' as const};
+  const base={asOfDate:statisticsDate(now,timeZone),timeZone,computedAt:now.toISOString(),calculationVersion:'studyassistant-learning-v1' as const};
   try{
     const file=path.join(userStateDir,USER_STATE_FILES.masteryTimeline),stat=await fs.lstat(file);
     if(!stat.isFile()||stat.isSymbolicLink()||stat.size>8*1024*1024)throw Error('Invalid timeline');

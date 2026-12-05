@@ -18,7 +18,7 @@ const initial: LlmSettings = { providers: [remote, local], defaultProviderId: re
   workflowBinding: { 'review-tutor': local.id } };
 let persisted = structuredClone(initial), hold = false, release!: () => void;
 let gate = Promise.resolve();
-const memory = new Map([['loginote_llm_settings', JSON.stringify(initial)]]);
+const memory = new Map([['studyassistant_llm_settings', JSON.stringify(initial)]]);
 const sent: { id?: string; baseUrl: string; model?: string }[] = [];
 const dispatched = (request: LlmIpcRequest) => {
   assert.equal(persisted.providers.find(provider => provider.id === request.provider.id)?.enabled, true,

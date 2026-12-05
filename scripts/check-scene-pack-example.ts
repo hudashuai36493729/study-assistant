@@ -24,7 +24,7 @@ await fs.mkdir(temporaryRoot, { recursive: true });
 const realRepository = await fs.realpath(repository), realTemporaryRoot = await fs.realpath(temporaryRoot);
 const relativeTemporaryRoot = path.relative(realRepository, realTemporaryRoot);
 assert(relativeTemporaryRoot !== '..' && !relativeTemporaryRoot.startsWith('..' + path.sep) && !path.isAbsolute(relativeTemporaryRoot));
-const temporary = await fs.mkdtemp(path.join(realTemporaryRoot, 'loginote-pack-example-'));
+const temporary = await fs.mkdtemp(path.join(realTemporaryRoot, 'studyassistant-pack-example-'));
 const oldFetch = globalThis.fetch, oldWindow = Object.getOwnPropertyDescriptor(globalThis, 'window'), oldDocument = Object.getOwnPropertyDescriptor(globalThis, 'document');
 const hosts: S2PluginHost[] = [];
 let network = 0;
@@ -146,6 +146,6 @@ try {
   if (oldWindow) Object.defineProperty(globalThis, 'window', oldWindow); else Reflect.deleteProperty(globalThis, 'window');
   if (oldDocument) Object.defineProperty(globalThis, 'document', oldDocument); else Reflect.deleteProperty(globalThis, 'document');
   const realTemporary = await fs.realpath(temporary);
-  assert.equal(path.dirname(realTemporary), realTemporaryRoot); assert(path.basename(realTemporary).startsWith('loginote-pack-example-'));
+  assert.equal(path.dirname(realTemporary), realTemporaryRoot); assert(path.basename(realTemporary).startsWith('studyassistant-pack-example-'));
   await fs.rm(temporary, { recursive: true, force: true });
 }

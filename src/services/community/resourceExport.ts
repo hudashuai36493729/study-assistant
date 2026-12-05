@@ -38,6 +38,6 @@ export function exportCommunityNotes(all:NoteItem[],selectedIds:string[],options
       for(const task of project.dueDates||[]){const dependencies=(task.dependencyTaskIds||[]).map(dependency=>{const target=taskKeys.get(dependency);if(!target)throw Error('计划包含未选择的前置任务，请把依赖项目一并选入。');return target;});if(task.taskText===project.title){const node=plan.find(node=>node.id===key)!;node.minutes=Math.max(5,Math.min(10080,Math.round(task.estimatedMinutes||30)));node.dependencyIds=dependencies;continue;}plan.push({id:taskKeys.get(task.id)!,title:task.taskText,parentId:key,minutes:Math.max(5,Math.min(10080,Math.round(task.estimatedMinutes||30))),dependencyIds:dependencies});}
     }
   }
-  const manifest:ResourceManifest={format:'loginote-resource',version:1,kind:options.kind,title:options.title?.trim()||selected[0].title,contentVersion:'1',license:options.license?.trim()||'作者保留权利；仅供个人学习',notes,assets,plan};
+  const manifest:ResourceManifest={format:'studyassistant-resource',version:1,kind:options.kind,title:options.title?.trim()||selected[0].title,contentVersion:'1',license:options.license?.trim()||'作者保留权利；仅供个人学习',notes,assets,plan};
   const bytes=createResourcePackage(manifest,files);return {bytes,manifest,selectedIds:selected.map(note=>note.id),name:`${manifest.title.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_')}.lnresource`};
 }

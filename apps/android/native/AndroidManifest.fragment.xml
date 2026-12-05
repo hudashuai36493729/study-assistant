@@ -6,7 +6,7 @@
 
 <!-- Merge the service declaration inside <application>. No boot receiver or exported service. -->
 <service
-    android:name="app.loginote.mobile.ClassroomRecorderService"
+    android:name="app.studyassistant.mobile.ClassroomRecorderService"
     android:exported="false"
     android:stopWithTask="false"
     android:foregroundServiceType="microphone" />

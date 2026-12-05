@@ -18,7 +18,7 @@ import { assessArgumentDoc, createPublishedSnapshot } from '../src/services/argu
 import { AGENT_ROLES, runAgentTurn } from '../src/services/agent/agentEngine';
 import { savedFlowReviewGraphs, retrieveFlowReviewGraphs } from '../src/services/cognition/flowReviewMaterials';
 
-const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'loginote-rag-separation-'));
+const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'studyassistant-rag-separation-'));
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window'), originalFetch = globalThis.fetch;
 globalThis.fetch = async () => { throw new Error('No network in source separation checks'); };
 const source = '我在主动回忆练习中发现，只看答案会掩盖提取困难。';

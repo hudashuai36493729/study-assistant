@@ -31,7 +31,7 @@ async function main() {
 
   let provider: LlmSettings['providers'][number] | undefined;
   if (execute) {
-    const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.logi-note/storage-config.json'), 'utf8'));
+    const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.study-assistant/storage-config.json'), 'utf8'));
     if (typeof anchor.dataRoot !== 'string' || !anchor.dataRoot) throw new Error('Missing configured root');
     const settings: LlmSettings = JSON.parse(await fs.readFile(path.join(anchor.dataRoot, 'user-state/llm.json'), 'utf8')).settings;
     const id = settings.workflowBinding['agent-personalized-qa'] || settings.defaultProviderId;
@@ -50,7 +50,7 @@ async function main() {
     limitations: ['Synthetic small corpora, not large-library retrieval quality.', 'Document evidence and untrusted answer draft are fixtures.',
       'Does not exercise main answer generation, evidence review, UI or write-back.', 'Assistant labels are not human-reviewed gold.', 'No automatic production promotion.'] });
   console.log(JSON.stringify({ event: 'started', outputDirectory: output }));
-  const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-alignment-eval-'));
+  const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-alignment-eval-'));
   const nativeFetch = globalThis.fetch;
   // Only the explicit, counted provider call below may use network. Embedding is offline.
   globalThis.fetch = async () => { throw new Error('Implicit network forbidden'); };

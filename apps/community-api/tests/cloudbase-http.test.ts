@@ -67,7 +67,7 @@ test('CloudBase REST adapter, BFF cookies and real PostgreSQL enforce one identi
       const serialized=JSON.stringify(result.value);assert.ok(!serialized.includes('fixture-access-'));assert.ok(!serialized.includes('fixture-refresh-'));assert.ok(!serialized.includes(cookie.split('=')[1]));
       const stored=(await fixture.db.query<{password_hash:string|null;auth_provider:string}>('SELECT password_hash,auth_provider FROM accounts WHERE id=$1',[accountId])).rows[0];assert.equal(stored.password_hash,null);assert.equal(stored.auth_provider,'cloudbase');assert.equal(mail.length,0);
       const local=await app.auth.register({email,password});await fixture.db.query('UPDATE accounts SET email_verified_at=now() WHERE id=$1',[local.account.id]);
-      const legacy=await app.auth.login({email,password});assert.equal((await request('/me/session',undefined,`loginote_community_session=${legacy.sessionToken}`)).value.kind,'guest');
+      const legacy=await app.auth.login({email,password});assert.equal((await request('/me/session',undefined,`studyassistant_community_session=${legacy.sessionToken}`)).value.kind,'guest');
     });
     await t.test('real profile persists only for the authenticated community account and cannot change identity or role',async()=>{
       assert.equal((await request('/me/profile')).status,401);

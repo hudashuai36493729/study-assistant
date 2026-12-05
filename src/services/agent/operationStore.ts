@@ -4,7 +4,7 @@ import type { NoteItem } from '../../types';
 
 export interface AgentOperationRecord { id: string; createdAt: string; status: 'prepared' | 'applied' | 'undone'; change: WorkspaceNoteChange }
 interface OperationFile { version: 1; records: AgentOperationRecord[] }
-const KEY = 'loginote-agent-operations-v1', LIMIT = 8_000_000;
+const KEY = 'studyassistant-agent-operations-v1', LIMIT = 8_000_000;
 interface OperationApi { loadAgentOperations(): Promise<unknown>; saveAgentOperations(file: unknown): Promise<void> }
 function nativeApi(): OperationApi | undefined {
   if (typeof window === 'undefined') return undefined;

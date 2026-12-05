@@ -20,12 +20,12 @@ const settle = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(
 const now = new Date().toISOString();
 const run = (id: string) => ({ id, roleId: 'test', userRequest: 'synthetic', status: 'completed', createdAt: now, updatedAt: now, steps: [], approvals: [] });
 const configs = [
-  { path: 'src/services/agent/auditStore.ts', load: 'loadAgentAudit', key: 'loginote_agent_audit_v1', collection: 'runs',
+  { path: 'src/services/agent/auditStore.ts', load: 'loadAgentAudit', key: 'studyassistant_agent_audit_v1', collection: 'runs',
     file: { version: 2, runs: [run('one')], handoffs: [] }, append: run('two') },
-  { path: 'src/services/scene/sceneInteractionAudit.ts', load: 'loadSceneInteractionAudit', key: 'loginote_scene_interaction_audit_v1', collection: 'events',
+  { path: 'src/services/scene/sceneInteractionAudit.ts', load: 'loadSceneInteractionAudit', key: 'studyassistant_scene_interaction_audit_v1', collection: 'events',
     file: { version: 1, events: [{ id: 'one', runId: 'run', sceneId: 'scene', turnNumber: 1, outcome: 'accepted', reason: 'accepted', resolvedType: 'text', allowedTypes: ['text'], createdAt: now }] },
     append: { id: 'two', runId: 'run', sceneId: 'scene', turnNumber: 2, outcome: 'text-fallback', reason: 'invalid-fields', resolvedType: 'text', createdAt: now } },
-  { path: 'src/services/scene/sceneAssemblyAudit.ts', load: 'loadSceneAssemblyAudit', key: 'loginote_scene_assembly_audit_v1', collection: 'events',
+  { path: 'src/services/scene/sceneAssemblyAudit.ts', load: 'loadSceneAssemblyAudit', key: 'studyassistant_scene_assembly_audit_v1', collection: 'events',
     file: { version: 1, events: [{ id: 'one', sceneId: 'scene', sceneSkill: 'S1', outcome: 'ready', createdAt: now, diagnosticCodes: [] }] },
     append: { id: 'two', sceneId: 'scene', sceneSkill: 'S4', outcome: 'blocked', createdAt: now, diagnosticCodes: [] } },
 ];

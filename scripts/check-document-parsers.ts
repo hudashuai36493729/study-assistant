@@ -21,7 +21,7 @@ import {
   writeStructuredDocumentFile,
 } from '../src/electron/ragIndex.ts';
 
-const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'loginote-doc-parser-'));
+const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'studyassistant-doc-parser-'));
 try {
   const docxPath = path.join(tempRoot, 'lesson.docx');
   await writeFile(docxPath, Buffer.from(zipSync({

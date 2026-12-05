@@ -25,14 +25,14 @@ function hasFlag(name: string): boolean {
 async function resolveDataRoot(): Promise<string> {
   const explicit = argument('--data-root');
   if (explicit?.trim()) return path.resolve(explicit.trim());
-  const anchor = path.join(os.homedir(), '.logi-note', 'storage-config.json');
+  const anchor = path.join(os.homedir(), '.study-assistant', 'storage-config.json');
   try {
     const parsed = JSON.parse(await fs.readFile(anchor, 'utf-8')) as { dataRoot?: unknown };
     if (typeof parsed.dataRoot === 'string' && parsed.dataRoot.trim()) return path.resolve(parsed.dataRoot.trim());
   } catch {
     // 使用 Electron 默认 userData 目录。
   }
-  return path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'react-example');
+  return path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'study-assistant');
 }
 
 async function main(): Promise<void> {

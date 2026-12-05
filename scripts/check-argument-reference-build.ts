@@ -29,7 +29,7 @@ import type { NoteItem, NoteSearchResult, UploadedDocument } from '../src/types.
 // vault, calls a provider, certifies source truth or changes production cognition/scores.
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('Network forbidden in reference build checks');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-reference-build-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-reference-build-'));
 let checks = 0, fixtures = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
 const deferred = () => { let resolve!: () => void; const promise = new Promise<void>(done => { resolve = done; }); return { promise, resolve }; };

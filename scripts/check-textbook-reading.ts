@@ -14,7 +14,7 @@ import { saveVaultSnapshot, recoverVaultSnapshot } from '../src/electron/vaultSn
 import { deserializeVault } from '../src/services/vaultFsService';
 import { splitSharableFields, splitUserStateFields, mergeNote, deserializeUserStateFile, USER_STATE_FILES } from '../src/services/userStateService';
 
-const temp = await mkdtemp(path.join(os.tmpdir(), 'loginote-textbook-reading-'));
+const temp = await mkdtemp(path.join(os.tmpdir(), 'studyassistant-textbook-reading-'));
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async () => { throw new Error('Network is forbidden in reading checks'); };
 let checks = 0;

@@ -73,7 +73,7 @@ export function prepareNoteEdit(notes: NoteItem[], input: {
   if (content.length > Math.max(note.content.length + 60_000, 300_000)) throw new Error('本次正文变更过大，请拆分操作');
   protectManagedContent(note, content);
   if (isLearningProject(note)) {
-    const tasks = (value: string) => projectPlanningContent(value, note.textbook).split('\n').filter(line => /@due\(|^\s*[-*+]\s*\[[ xX]\]|loginote-task/u.test(line));
+    const tasks = (value: string) => projectPlanningContent(value, note.textbook).split('\n').filter(line => /@due\(|^\s*[-*+]\s*\[[ xX]\]|studyassistant-task/u.test(line));
     if (JSON.stringify(tasks(note.content)) !== JSON.stringify(tasks(content))) throw new Error('项目任务的增删改请使用计划任务草案工具，以同步时间线及任务身份');
   }
   if (input.tags && (input.tags.length > 30 || input.tags.some(tag => typeof tag !== 'string' || !tag.trim() || tag.length > 40))) throw new Error('标签格式无效');

@@ -1,5 +1,5 @@
-appId: com.loginote.pro
-productName: LogiNote
+appId: com.studyassistant.app
+productName: 学习助手
 artifactName: "${productName}-Setup-${version}.${ext}"
 directories:
   output: release
@@ -36,6 +36,7 @@ extraResources:
     to: "sympy_server/"
 asar: true
 win:
+  executableName: StudyAssistant
   target:
     - nsis
 nsis:
@@ -47,4 +48,5 @@ nsis:
 publish:
   provider: github
   owner: GlimmerElve
-  repo: LogiNote-Chinese-version-
+  repo: study-assistant
+  # 发布目标未最终确定；dist 脚本固定 --publish never，不会自动发布

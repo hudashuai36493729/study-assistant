@@ -41,7 +41,7 @@ for (const fail of [false, true]) {
 }
 function storageHarness(initial: unknown = old) {
   const memory = new Map<string, string>();
-  if (initial !== null) memory.set('loginote_llm_settings', typeof initial === 'string' ? initial : JSON.stringify(initial));
+  if (initial !== null) memory.set('studyassistant_llm_settings', typeof initial === 'string' ? initial : JSON.stringify(initial));
   let reads = 0, writes = 0;
   let request = deferred<unknown>();
   const module = { exports: {} as any };
@@ -70,10 +70,10 @@ function storageHarness(initial: unknown = old) {
   assert.equal(h.reads, 1);
 }
 for (const invalid of [undefined, '{synthetic-secret-key', { providers: [{}] }, { ...disk, workflowBinding: { scene: 4 } }]) {
-  const h = storageHarness(); const before = h.memory.get('loginote_llm_settings');
+  const h = storageHarness(); const before = h.memory.get('studyassistant_llm_settings');
   const loading = h.api.ensureLlmSettingsLoaded(); await tick(); h.request.resolve(invalid);
   await assert.rejects(loading, /无法读取模型配置/);
-  assert.equal(h.memory.get('loginote_llm_settings'), before); assert.equal(h.writes, 0);
+  assert.equal(h.memory.get('studyassistant_llm_settings'), before); assert.equal(h.writes, 0);
   assert.throws(() => h.api.readLlmSettingsForUse(), /读取失败/);
   h.restart(); const retry = h.api.retryLlmSettingsLoad(); assert.equal(retry, h.api.retryLlmSettingsLoad());
   await tick(); h.request.resolve(disk); await retry; assert.equal(h.reads, 2);
@@ -87,7 +87,7 @@ for (const invalid of [undefined, '{synthetic-secret-key', { providers: [{}] }, 
 for (const explicit of [false, true]) {
   const h = storageHarness(); const loading = h.api.ensureLlmSettingsLoaded(); await tick();
   if (explicit) await h.api.saveLlmSettings(edited);
-  else h.memory.set('loginote_llm_settings', JSON.stringify(edited)); // Another renderer updated the shared cache.
+  else h.memory.set('studyassistant_llm_settings', JSON.stringify(edited)); // Another renderer updated the shared cache.
   h.request.resolve(disk); await loading;
   assert.equal(h.api.readLlmSettingsForUse().providers[0].name, edited.providers[0].name);
   assert.equal(h.writes, explicit ? 1 : 0);
@@ -100,7 +100,7 @@ for (const explicit of [false, true]) {
 {
   const h = storageHarness('{invalid cached bytes'); const loading = h.api.ensureLlmSettingsLoaded(); await tick();
   h.request.resolve(null); await assert.rejects(loading); assert.equal(h.writes, 0);
-  assert.equal(h.memory.get('loginote_llm_settings'), '{invalid cached bytes');
+  assert.equal(h.memory.get('studyassistant_llm_settings'), '{invalid cached bytes');
 }
 function extracted(file: string, name: string, env: Record<string, any>) {
   const source = readFileSync(file, 'utf8'); const ast = ts.createSourceFile(file, source, ts.ScriptTarget.ES2022, true);

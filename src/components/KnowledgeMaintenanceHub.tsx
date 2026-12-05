@@ -48,13 +48,13 @@ export function KnowledgeMaintenanceHub({ notes, getNotes, onPrepare, onCommit, 
       // Do not move focus out of an unfinished IME composition or metadata edit.
       if (!allowCognitionLeave()) { event.preventDefault(); event.stopPropagation(); return; }
       event.preventDefault(); event.stopPropagation();
-      window.dispatchEvent(new Event('loginote:knowledge-menu-open'));
+      window.dispatchEvent(new Event('studyassistant:knowledge-menu-open'));
       setMenu({ x: event.clientX, y: event.clientY, ids: unique });
     };
     const close = () => setMenu(null);
-    document.addEventListener('contextmenu', context, true); window.addEventListener('loginote:knowledge-maintenance', external);
+    document.addEventListener('contextmenu', context, true); window.addEventListener('studyassistant:knowledge-maintenance', external);
     window.addEventListener('scroll', close, true); window.addEventListener('resize', close);
-    return () => { document.removeEventListener('contextmenu', context, true); window.removeEventListener('loginote:knowledge-maintenance', external); window.removeEventListener('scroll', close, true); window.removeEventListener('resize', close); };
+    return () => { document.removeEventListener('contextmenu', context, true); window.removeEventListener('studyassistant:knowledge-maintenance', external); window.removeEventListener('scroll', close, true); window.removeEventListener('resize', close); };
   }, []);
   useLayoutEffect(() => {
     if (!menu || !menuRef.current) return;

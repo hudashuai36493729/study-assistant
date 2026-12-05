@@ -28,7 +28,7 @@ import type { NoteItem } from '../src/types.ts';
 // responses only. This does not certify model accuracy or desktop UI rendering.
 const fetchBefore = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('Persistent question checks forbid network');
-const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-persistent-question-'));
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-persistent-question-'));
 const roots: ArgumentProjectionRoots = { dataRoot: temp, vaultRoot: path.join(temp, 'vault'), userStateDir: path.join(temp, 'user-state') };
 const directory = path.join(temp, 'argument-propositions'), owner = 301;
 const copy = <T>(value: T): T => structuredClone(value);

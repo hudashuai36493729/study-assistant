@@ -132,7 +132,7 @@ try {
   assert.equal((await executeApprovedToolBatch('commit_cognition_change', [], ctx, { userApproved: true })).ok, false);
   pass('the new internal batch path still rejects missing explicit approval and wrong cognition context; no model-visible tools or permissions were added');
 
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-cognition-batch-'));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-cognition-batch-'));
   try {
     file = cognitionManagementFixture(); const edits = editsFor(refs), baseline = JSON.stringify(file), target = path.join(directory, COGNITION_FILE_NAME);
     await fs.writeFile(target, baseline, 'utf8');
@@ -145,7 +145,7 @@ try {
     const saved = JSON.parse(await fs.readFile(target, 'utf8')); assert.equal(saved.revision, file.revision + 1);
     for (const ref of refs) assert.deepEqual(latestCognition(saved.records.find((record: any) => record.id === ref.recordId)).branches[0].graph.nodes.find(node => node.id === ref.nodeId)!.conditions, ['合成证据充分']);
   } finally {
-    if (path.dirname(path.resolve(directory)) !== path.resolve(os.tmpdir()) || !path.basename(directory).startsWith('loginote-cognition-batch-')) throw new Error('Synthetic cleanup path escaped temporary directory');
+    if (path.dirname(path.resolve(directory)) !== path.resolve(os.tmpdir()) || !path.basename(directory).startsWith('studyassistant-cognition-batch-')) throw new Error('Synthetic cleanup path escaped temporary directory');
     await fs.rm(directory, { recursive: true, force: true });
   }
   pass('actual native file transaction rejects an invalid batch without changing bytes, and concurrent batches yield exactly one complete CAS commit');

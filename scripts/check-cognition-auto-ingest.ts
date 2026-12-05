@@ -117,7 +117,7 @@ assert.equal(topic.counts.selectedNodes, 1);
 assert.throws(() => parseCognitionFile({ ...file, suppressedSourceIds: [42] }), /遗忘回执/);
 pass('screenshot query and corpus-name variants select overview, real topic filtering remains intact, ordinary RAG QA stays separate');
 
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-cognition-auto-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-cognition-auto-'));
 const oldWindow = Object.getOwnPropertyDescriptor(globalThis, 'window'), oldLocal = Object.getOwnPropertyDescriptor(globalThis, 'localStorage'), originalFetch = globalThis.fetch;
 const cache = new Map<string, string>();
 Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (key: string) => cache.get(key) || null, setItem: (key: string, value: string) => cache.set(key, value), removeItem: (key: string) => cache.delete(key) } });
@@ -213,7 +213,7 @@ try {
   globalThis.fetch = originalFetch;
   if (oldWindow) Object.defineProperty(globalThis, 'window', oldWindow); else Reflect.deleteProperty(globalThis, 'window');
   if (oldLocal) Object.defineProperty(globalThis, 'localStorage', oldLocal); else Reflect.deleteProperty(globalThis, 'localStorage');
-  assert.equal(path.dirname(temporary), os.tmpdir()); assert.ok(path.basename(temporary).startsWith('loginote-cognition-auto-'));
+  assert.equal(path.dirname(temporary), os.tmpdir()); assert.ok(path.basename(temporary).startsWith('studyassistant-cognition-auto-'));
   await fs.rm(temporary, { recursive: true, force: true });
 }
 console.log(`Automatic personal cognition: ${groups} groups passed; synthetic private stores/Agent/renderer only, no real vault, model or network.`);

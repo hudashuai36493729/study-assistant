@@ -20,7 +20,7 @@ const gemini: LlmProvider = { ...glm, id: 'gemini-default', name: 'Synthetic dis
 
 function harness(initial: unknown, initialDisk: unknown = initial) {
   const memory = new Map<string, string>();
-  if (initial !== null) memory.set('loginote_llm_settings', typeof initial === 'string' ? initial : JSON.stringify(initial));
+  if (initial !== null) memory.set('studyassistant_llm_settings', typeof initial === 'string' ? initial : JSON.stringify(initial));
   let disk = structuredClone(initialDisk), reads = 0, writes = 0;
   let held: Promise<void> | undefined, release: (() => void) | undefined, failSave = false;
   const module = { exports: {} as any };
@@ -66,7 +66,7 @@ for (const item of cases) {
   assert.equal(selectLlmProvider(read, 'textbook-chapter')?.id ?? null, item.textbook, item.name);
   if (item.plan !== undefined) assert.equal(selectLlmProvider(read, 'plan-generation')?.id ?? null, item.plan, item.name);
   same(h.disk, item.settings); assert.equal(h.writes, 0, 'hydration never persists a vendor migration');
-  same(JSON.parse(h.memory.get('loginote_llm_settings')!), item.settings);
+  same(JSON.parse(h.memory.get('studyassistant_llm_settings')!), item.settings);
   assert.equal(JSON.stringify(item.settings), before, 'input fixture was not mutated');
 }
 
@@ -105,10 +105,10 @@ same(defaults, { providers: [], defaultProviderId: '', workflowBinding: {} }, 'f
 assert.equal(fresh.writes, 0, 'merely opening first-run settings must remain read-only');
 for (const invalid of ['', '{broken', { providers: [{}] }, ...[null, [], 'off', { 'agent-chat': 1 }, { 'agent-chat': 'unsupported-level' }]
   .map(workflowThinking => ({ ...input, workflowThinking }))]) {
-  const invalidCache = harness(invalid, null), before = invalidCache.memory.get('loginote_llm_settings');
+  const invalidCache = harness(invalid, null), before = invalidCache.memory.get('studyassistant_llm_settings');
   same(invalidCache.api.loadLlmSettings(), { providers: [], defaultProviderId: '', workflowBinding: {} }, 'corruption cannot invent a new enabled supplier');
   await assert.rejects(invalidCache.api.ensureLlmSettingsLoaded(), /无法读取模型配置/u);
   assert.throws(() => invalidCache.api.readLlmSettingsForUse(), /读取失败/u);
-  assert.equal(invalidCache.memory.get('loginote_llm_settings'), before); assert.equal(invalidCache.writes, 0);
+  assert.equal(invalidCache.memory.get('studyassistant_llm_settings'), before); assert.equal(invalidCache.writes, 0);
 }
 console.log(JSON.stringify({ status: 'passed', routeCases: cases.length, checks: ['only absent config defaults', 'GLM before/during/after save and restart', 'disabled and deleted routes', 'legacy Gemini preserved', 'empty providers', 'failed save draft', 'corruption blocks requests'], networkCalls: 0, modelRequests: 0, realSettingsAccessed: false }));

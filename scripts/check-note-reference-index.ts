@@ -23,7 +23,7 @@ import { NoteReferenceIndexStatus as StatusLine } from '../src/components/NoteRe
 // Synthetic fixtures only. No model loading, downloads, vault access, API calls, cognition writes or scoring.
 const originalFetch = globalThis.fetch, originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
 globalThis.fetch = async () => { throw new Error('Network forbidden in note reference checks'); };
-const temp = await mkdtemp(path.join(os.tmpdir(), 'loginote-note-reference-'));
+const temp = await mkdtemp(path.join(os.tmpdir(), 'studyassistant-note-reference-'));
 let checks = 0, dirs = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
 const root = async () => { const value = path.join(temp, String(++dirs)); await mkdir(value); return value; };
@@ -358,6 +358,6 @@ try {
   globalThis.fetch = originalFetch;
   if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow); else Reflect.deleteProperty(globalThis, 'window');
   const relative = path.relative(path.resolve(os.tmpdir()), path.resolve(temp));
-  assert.ok(relative && !relative.startsWith('..') && !path.isAbsolute(relative) && path.basename(temp).startsWith('loginote-note-reference-'));
+  assert.ok(relative && !relative.startsWith('..') && !path.isAbsolute(relative) && path.basename(temp).startsWith('studyassistant-note-reference-'));
   await rm(temp, { recursive: true, force: true });
 }

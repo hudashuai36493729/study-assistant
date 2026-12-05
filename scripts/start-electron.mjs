@@ -52,7 +52,7 @@ export async function prepareElectronRuntime({
   }
   log('[electron-start] 当前路径下的 Electron 无法启动，正在检查同版本本地运行时缓存…');
   const temporary = await fs.realpath(temporaryRoot);
-  const parent = path.join(temporary, 'loginote-development-runtime');
+  const parent = path.join(temporary, 'studyassistant-development-runtime');
   await fs.mkdir(parent, { recursive: true });
   const realParent = await fs.realpath(parent);
   if (!within(temporary, realParent)) throw new Error('Electron 运行时缓存目录不在本机临时目录中');

@@ -29,10 +29,10 @@ process.on('uncaughtException', error => {
   console.error('Isolated App bootstrap failed:', error); finish(1);
 });
 process.on('unhandledRejection', error => { console.error('Isolated App rejected:', error); app.exit(1); });
-const appRoot = path.resolve(process.env.LOGINOTE_PACK_APP_ROOT!);
-const stateRoot = path.resolve(process.env.LOGINOTE_PACK_APP_STATE!);
-const proof = path.resolve(process.env.LOGINOTE_PACK_APP_PROOF!);
-const scenario = process.env.LOGINOTE_PACK_APP_CASE!;
+const appRoot = path.resolve(process.env.STUDYASSISTANT_PACK_APP_ROOT!);
+const stateRoot = path.resolve(process.env.STUDYASSISTANT_PACK_APP_STATE!);
+const proof = path.resolve(process.env.STUDYASSISTANT_PACK_APP_PROOF!);
+const scenario = process.env.STUDYASSISTANT_PACK_APP_CASE!;
 const isolatedHome = path.join(stateRoot, 'home');
 const realHomedir = require('node:os').homedir();
 require('node:fs').mkdirSync(isolatedHome, { recursive: true });

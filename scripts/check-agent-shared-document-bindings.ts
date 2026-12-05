@@ -15,7 +15,7 @@ const shared: UploadedDocument = { id: 'shared-rag-book', fileName: '基于大�
   fileType: 'pdf', extension: '.pdf', indexable: true, size: 12345, status: 'pending', parseStatus: 'pending',
   chunkCount: 0, totalChars: 0, uploadAt: timestamp };
 const local = (documentId: string): ResourceItem => ({ title: documentId, documentId,
-  url: `loginote-document://${documentId}`, kind: 'local', fileType: 'pdf' });
+  url: `studyassistant-document://${documentId}`, kind: 'local', fileType: 'pdf' });
 const project = (id: string, extra: Partial<NoteItem> = {}): NoteItem => ({ id, title: id, noteType: 'project',
   content: `项目 ${id} 的原正文\n- [ ] 原有学习任务`, tags: [], links: [], backlinks: [], dueDates: [], resources: [],
   createdAt: timestamp, updatedAt: timestamp, ...extra });

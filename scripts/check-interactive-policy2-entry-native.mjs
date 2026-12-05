@@ -11,7 +11,7 @@ import { compileElectron } from './build-electron.mjs';
 import { prepareElectronRuntime } from './start-electron.mjs';
 
 const sourceRoot=path.resolve(process.argv.find(value=>value.startsWith('--fixtures='))?.slice(11)||'build/interactive-disciplines-live-QBKcJA');
-const {chromium}=createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES||process.env.LOGINOTE_PLAYWRIGHT_MODULES||path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'),'interactive-entry.cjs'))('playwright');
+const {chromium}=createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES||process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES||path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'),'interactive-entry.cjs'))('playwright');
 await fsp.mkdir('build',{recursive:true});const root=await fsp.mkdtemp(path.resolve('build/interactive-policy2-entry-native-'));
 const appRoot=path.join(root,'app'),state=path.join(root,'state');await fsp.mkdir(path.join(appRoot,'dist-electron'),{recursive:true});await fsp.mkdir(path.join(state,'vault/notes'),{recursive:true});await fsp.mkdir(path.join(state,'user-state'),{recursive:true});
 const fixtures={};for(const [type,id]of Object.entries({area:'math-midpoint-riemann',oscillator:'physics-spring-motion',lru:'computer-lru-process'})){
@@ -76,7 +76,7 @@ const logEvents=async()=>{const text=await fsp.readFile(path.join(root,'entry-ev
 const figureRequests=async()=> (await logEvents()).filter(event=>event.phase==='figure-request');
 async function artifacts(){const directory=path.join(state,'user-state/interactive-figures'),entries=await fsp.readdir(directory).catch(()=>[]);const rows=[];for(const filename of entries.filter(name=>/^[a-f0-9]{64}\.json$/u.test(name))){rows.push({filename,...JSON.parse(await fsp.readFile(path.join(directory,filename),'utf8'))})}return rows}
 async function launch(){
- const filename=path.join(root,'process-'+(++proof.launches)+'.log');fd=fs.openSync(filename,'w');const env={...process.env,LOGINOTE_SAVE_NATIVE_ROOT:root,SAVE_NATIVE_REAL_DIALOG:'auto'};delete env.ELECTRON_RUN_AS_NODE;delete env.NODE_OPTIONS;
+ const filename=path.join(root,'process-'+(++proof.launches)+'.log');fd=fs.openSync(filename,'w');const env={...process.env,STUDYASSISTANT_SAVE_NATIVE_ROOT:root,SAVE_NATIVE_REAL_DIALOG:'auto'};delete env.ELECTRON_RUN_AS_NODE;delete env.NODE_OPTIONS;
  child=spawn(executable,[bootstrap,'--remote-debugging-port=0'],{cwd:process.cwd(),env,windowsHide:true,stdio:['ignore',fd,fd]});exited=new Promise(resolve=>child.once('exit',(code,signal)=>resolve({code,signal})));
  const endpoint=await until(async()=>{const text=await fsp.readFile(filename,'utf8');if(child.exitCode!==null)throw Error('Electron exited: '+text.slice(-1600));return text.match(/DevTools listening on (ws:\/\/[^\s]+)/u)?.[1]},Boolean,'native debugger',40000);
  browser=await chromium.connectOverCDP(endpoint);page=browser.contexts()[0].pages()[0];page.setDefaultTimeout(15000);page.on('pageerror',error=>proof.errors.push(error.message));await page.getByRole('button',{name:'学习',exact:true}).waitFor({timeout:45000});

@@ -3,7 +3,7 @@ import { EMPTY_CONTEXT_NAVIGATION, moveContextNavigation, openContextNote, type 
 import { hasActiveDialog } from './useDialog';
 import { allowCognitionLeave } from '../services/ui/cognitionLeave';
 
-const HISTORY_KEY = 'loginoteNoteVisit';
+const HISTORY_KEY = 'studyassistantNoteVisit';
 const immediately = (commit: () => void) => commit();
 
 /** Keep app back/forward and browser back/forward on the same reference branch. */

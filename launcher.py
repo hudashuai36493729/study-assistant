@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""LogiNote Pro 桌面版启动器（纯 Python 实现，可靠处理中文路径）。
+"""学习助手（Study Assistant）桌面版启动器（纯 Python 实现，可靠处理中文路径）。
 
 迁移后不再依赖独立的 Express/Vite 后端：直接构建前端 + 启动 Electron。
 """
@@ -12,7 +12,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 
 def main() -> int:
     print("=" * 40)
-    print("  LogiNote Pro Desktop Launcher")
+    print("  Study Assistant Desktop Launcher")
     print("=" * 40)
 
     print("[1/1] Building frontend + launching Electron ...")

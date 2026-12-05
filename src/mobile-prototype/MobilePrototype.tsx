@@ -6,7 +6,7 @@ import { PracticePage, RecordsPage } from './LearningPages';
 import { MessagesPage } from './MessagePages';
 import { PlanPage } from './PlanPage';
 
-const STORAGE_KEY = 'loginote.mobile-prototype.v1';
+const STORAGE_KEY = 'studyassistant.mobile-prototype.v1';
 type DemoState = { records: Capture[]; tasks: Task[]; bookmarks: string[]; messages: DemoMessage[]; messageDrafts?: Record<string, string>; blocked: string[]; answers: Record<string, number>; draft: string; draftKind: Capture['kind']; draftSource: string; pending: { id: string; kind: string }[]; receipts: number };
 const freshState = (): DemoState => ({ records: [], tasks: initialTasks.map(t => ({ ...t })), bookmarks: [], messages: [], messageDrafts: {}, blocked: [], answers: {}, draft: '', draftKind: '复述', draftSource: 'retrieval', pending: [], receipts: 0 });
 function loadDemo(): { state: DemoState; warning: string; recover?: boolean } {
@@ -182,10 +182,10 @@ export function MobilePrototype() {
         else setReading(readings[0]); }} />;
   }
   return <div className="mp-studio">
-    <header className="mp-studio-header"><a href="#" className="mp-brand" onClick={e => { e.preventDefault(); setView('prototype'); }}><img src="/loginote-mark.svg" alt="" /><span>LogiNote<small>静默生长</small></span></a><nav aria-label="设计工作区">{([{ key: 'prototype', label: '移动端原型' }, { key: 'architecture', label: '协同架构' }, { key: 'roadmap', label: '实施路线' }] as const).map(v => <button key={v.key} aria-current={view === v.key ? 'page' : undefined} onClick={() => setView(v.key)}>{v.label}</button>)}</nav><span className="mp-studio-version">DESIGN EXPLORATION <b>01</b></span></header>
+    <header className="mp-studio-header"><a href="#" className="mp-brand" onClick={e => { e.preventDefault(); setView('prototype'); }}><img src="/studyassistant-mark.svg" alt="" /><span>学习助手<small>静默生长</small></span></a><nav aria-label="设计工作区">{([{ key: 'prototype', label: '移动端原型' }, { key: 'architecture', label: '协同架构' }, { key: 'roadmap', label: '实施路线' }] as const).map(v => <button key={v.key} aria-current={view === v.key ? 'page' : undefined} onClick={() => setView(v.key)}>{v.label}</button>)}</nav><span className="mp-studio-version">DESIGN EXPLORATION <b>01</b></span></header>
     {view === 'prototype' ? <main className="mp-stage">
-      <aside className="mp-intro"><span className="mp-eyebrow">LOGINOTE · 随身学习伙伴</span><h2>一份知识，<br />随处继续。</h2><p>电脑上深度构建，<br />手机上轻盈回响。</p><div className="mp-intro-rule" /><p className="mp-intro-copy">让阅读、复述和短练习融入生活，把每一次零散的思考，带回同一份知识里。</p><div className="mp-platforms"><Smartphone size={17} /><span>Android & iOS · 独立体验</span></div><div className="mp-intro-note"><span>第一阶段 / 交互验证</span><p>点击手机中的内容进行体验。<br />演示数据仅存本机，不访问真实资料、账号或 AI 服务。</p></div></aside>
-      <section ref={deviceRef} className="mp-device" aria-label="LogiNote 移动端原型"><div className="mp-device-status"><span>9:41</span><span className="mp-camera" /><span><Wifi size={15} /><span className="mp-battery" /></span></div><header className="mp-app-header"><span><Leaf size={21} strokeWidth={1.4} />LogiNote</span><div><button className="mp-sync-indicator" aria-label="查看同步状态" onClick={() => setSheet('sync')}>{offline ? <CloudOff size={17} /> : <Cloud size={17} />}<span>{demo.pending.length ? `${demo.pending.length} 条待同步` : '演示资料'}</span></button><button className="mp-profile" aria-label="账号与隐私" onClick={() => setSheet('profile')}>我</button></div></header>
+      <aside className="mp-intro"><span className="mp-eyebrow">学习助手 · 随身学习伙伴</span><h2>一份知识，<br />随处继续。</h2><p>电脑上深度构建，<br />手机上轻盈回响。</p><div className="mp-intro-rule" /><p className="mp-intro-copy">让阅读、复述和短练习融入生活，把每一次零散的思考，带回同一份知识里。</p><div className="mp-platforms"><Smartphone size={17} /><span>Android & iOS · 独立体验</span></div><div className="mp-intro-note"><span>第一阶段 / 交互验证</span><p>点击手机中的内容进行体验。<br />演示数据仅存本机，不访问真实资料、账号或 AI 服务。</p></div></aside>
+      <section ref={deviceRef} className="mp-device" aria-label="学习助手 移动端原型"><div className="mp-device-status"><span>9:41</span><span className="mp-camera" /><span><Wifi size={15} /><span className="mp-battery" /></span></div><header className="mp-app-header"><span><Leaf size={21} strokeWidth={1.4} />学习助手</span><div><button className="mp-sync-indicator" aria-label="查看同步状态" onClick={() => setSheet('sync')}>{offline ? <CloudOff size={17} /> : <Cloud size={17} />}<span>{demo.pending.length ? `${demo.pending.length} 条待同步` : '演示资料'}</span></button><button className="mp-profile" aria-label="账号与隐私" onClick={() => setSheet('profile')}>我</button></div></header>
         <div className="mp-demo-strip">原型 · 演示数据{offline ? ' · 模拟离线' : ''}</div>
         {error && <p role="alert" className="mp-error">{error}</p>}
         <div ref={scrollRef} className={`mp-app-scroll ${tab === 'discover' ? 'mp-discover-scroll' : ''} ${tab === 'messages' ? 'mp-messages-scroll' : ''}`}>{tab === 'discover' ? renderDiscover() : tab === 'practice' ? renderPractice() : tab === 'capture' ? renderCapture() : tab === 'messages' ? renderMessages() : renderPlan()}</div>
@@ -194,7 +194,7 @@ export function MobilePrototype() {
       </section>
       <aside className="mp-context"><span className="mp-eyebrow">{info.en} / {String(tabs.findIndex(t => t.key === tab) + 1).padStart(2, '0')}</span><h2>{info.label}，<br />从一个小动作开始。</h2><p>{info.scene}</p><ol>{info.actions.map((action, i) => <li key={action}><span>0{i + 1}</span>{action}</li>)}</ol><div className="mp-design-boundary"><LockKeyhole size={17} /><h3>功能边界</h3><p>{info.boundary}</p></div><button className="mp-text-button" onClick={() => setView('architecture')}>看看数据如何互通<ArrowUpRight size={16} /></button></aside>
     </main> : <DesignView view={view} goPrototype={() => setView('prototype')} />}
-    <footer className="mp-studio-footer"><span>以深度思考为根，以日常行动为叶。</span><span>LOGiNOTE MOBILE / PRODUCT CONCEPT · 2026</span></footer>
+    <footer className="mp-studio-footer"><span>以深度思考为根，以日常行动为叶。</span><span>学习助手 MOBILE / PRODUCT CONCEPT · 2026</span></footer>
 
     {restatementOpen && <RestatementBubble text={demo.draft} sourceTitle={[...readings, ...newsReadings].find(r => r.id === demo.draftSource)?.title || '独立记录'} error={error} anchor={deviceRef.current} onChange={text => draft({ draft: text })} onSave={saveRestatement} onClose={() => setRestatementOpen(false)} />}
 

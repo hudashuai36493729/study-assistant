@@ -184,29 +184,29 @@ export async function hydrateFromUserState(options: { skipSettings?: boolean; sk
     if (profile && typeof profile === 'object') {
       // profile.json 形如 { version, profile, conceptAliasMap }
       const p = profile as { profile?: UserProfile; conceptAliasMap?: Record<string, string> };
-      if (p.profile) localStorage.setItem('loginote_user_profile_v1', JSON.stringify(p.profile));
-      if (p.conceptAliasMap) localStorage.setItem('loginote_concept_alias_map_v1', JSON.stringify(p.conceptAliasMap));
+      if (p.profile) localStorage.setItem('studyassistant_user_profile_v1', JSON.stringify(p.profile));
+      if (p.conceptAliasMap) localStorage.setItem('studyassistant_concept_alias_map_v1', JSON.stringify(p.conceptAliasMap));
     }
   } catch (e) { console.warn('[user-state] hydrate profile failed:', e); }
 
   if (!options.skipSettings) try {
     const settings = await api.loadSettings();
     if (settings && typeof settings === 'object') {
-      localStorage.setItem('loginote_vault_settings_v1', JSON.stringify(settings));
+      localStorage.setItem('studyassistant_vault_settings_v1', JSON.stringify(settings));
     }
   } catch (e) { console.warn('[user-state] hydrate settings failed:', e); }
 
   if (!options.skipLlm) try {
     const llm = await api.loadLlm();
     if (llm && typeof llm === 'object') {
-      localStorage.setItem('loginote_llm_settings', JSON.stringify(llm));
+      localStorage.setItem('studyassistant_llm_settings', JSON.stringify(llm));
     }
   } catch (e) { console.warn('[user-state] hydrate llm failed:', e); }
 
   try {
     const resourceState = await api.loadResourceState();
     if (resourceState && typeof resourceState === 'object') {
-      localStorage.setItem('loginote_resource_state_v1', JSON.stringify(resourceState));
+      localStorage.setItem('studyassistant_resource_state_v1', JSON.stringify(resourceState));
     }
   } catch (e) { console.warn('[user-state] hydrate resource state failed:', e); }
 

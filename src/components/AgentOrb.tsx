@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Bot } from 'lucide-react';
 
-const POSITION_KEY = 'loginote_agent_orb_pos_v1';
+const POSITION_KEY = 'studyassistant_agent_orb_pos_v1';
 
 function clampPosition(position: { x: number; y: number }): { x: number; y: number } {
   return {

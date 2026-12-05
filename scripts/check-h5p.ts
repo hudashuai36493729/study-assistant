@@ -19,7 +19,7 @@ export function fixtureFiles() {
   };
 }
 
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-h5p-check-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-h5p-check-'));
 let groups = 0;
 const pass = (message: string) => { groups++; console.log(`PASS ${message}`); };
 try {
@@ -203,6 +203,6 @@ try {
   console.log(`${groups} H5P groups passed; only synthetic packages and temp user data, no model or external network.`);
 } finally {
   const target = path.resolve(temporary);
-  assert.equal(path.dirname(target), path.resolve(os.tmpdir())); assert.ok(path.basename(target).startsWith('loginote-h5p-check-'));
+  assert.equal(path.dirname(target), path.resolve(os.tmpdir())); assert.ok(path.basename(target).startsWith('studyassistant-h5p-check-'));
   await fs.rm(target, { recursive: true, force: true });
 }

@@ -142,7 +142,7 @@ const prompt = getAgentSkill('cognition-management')!.systemPrompt;
 for (const word of ['add_conditions', 'remove_conditions', 'replace_conditions', 'limits', 'exception', '先澄清']) assert.ok(prompt.includes(word));
 pass('unread/imaginary legacy conditions, fake retained text and incomplete Agent proposals are blocked; semantic distinctions are in the model contract');
 
-const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-cognition-semantics-'));
+const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-cognition-semantics-'));
 try {
   let stored = await mutateCognition(directory, { kind: 'confirm', confirmed: true, expectedRevision: 0, operation: 'initial', authorship: 'own_expression', stance: 'endorsed', reason: '', doc });
   file = stored;
@@ -177,7 +177,7 @@ try {
   parseCognitionFile(loaded);
   pass('actual atomic private-file IO round-trips conditions, semantic interpretation and exception relations without real user data');
 } finally {
-  assert.ok(path.resolve(directory).startsWith(path.resolve(os.tmpdir()) + path.sep + 'loginote-cognition-semantics-'));
+  assert.ok(path.resolve(directory).startsWith(path.resolve(os.tmpdir()) + path.sep + 'studyassistant-cognition-semantics-'));
   await fs.rm(directory, { recursive: true, force: true });
 }
 console.log(`Cognition semantics: ${checks} groups passed. Contract/consistency tests only, not a live-model semantic accuracy evaluation.`);

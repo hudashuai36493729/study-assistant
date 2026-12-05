@@ -9,7 +9,7 @@ import { registerH5pHost, h5pRequestAllowed, h5pWindowPreferences } from '../src
 import type { IpcMainInvokeEvent } from 'electron';
 
 async function main() {
-const root = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-h5p-native-'));
+const root = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-h5p-native-'));
 app.setPath('userData', root);
 app.on('window-all-closed', () => {}); // Reopen/restore is part of this isolated test.
 const timeout = setTimeout(() => { console.error('Native H5P check timed out'); app.exit(1); }, 45000);
@@ -105,7 +105,7 @@ try {
   console.log('PASS real Electron hidden H5P: rendering, isolation, actual reload restores latest committed progress, manual/10-second save, concurrent close/reopen, constructor failure stays failed without progress writes, and shutdown. Temp profile only.');
   win = new BrowserWindow({ show: false, width: 1040, height: 760, webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, backgroundThrottling: false, partition: 'h5p-ui-fixture' } });
   win.webContents.session.webRequest.onBeforeRequest((request, callback) => callback({ cancel: !request.url.startsWith('file:') && !request.url.startsWith('data:') }));
-  await win.loadFile(process.env.LOGINOTE_H5P_UI_FILE!);
+  await win.loadFile(process.env.STUDYASSISTANT_H5P_UI_FILE!);
   await wait(() => win.webContents.executeJavaScript("document.querySelectorAll('article').length===2"));
   assert.equal(await win.webContents.executeJavaScript("[...document.querySelectorAll('button')].filter(b=>b.textContent==='打开场景' && b.disabled).length"), 1);
   await win.webContents.executeJavaScript("const b=[...document.querySelectorAll('button')].find(b=>b.textContent==='打开场景' && !b.disabled);b.click();b.click();");
@@ -148,7 +148,7 @@ finally {
   for (const window of BrowserWindow.getAllWindows()) window.destroy();
   clearTimeout(timeout);
   const target = path.resolve(root);
-  assert.equal(path.dirname(target), path.resolve(os.tmpdir())); assert.ok(path.basename(target).startsWith('loginote-h5p-native-'));
+  assert.equal(path.dirname(target), path.resolve(os.tmpdir())); assert.ok(path.basename(target).startsWith('studyassistant-h5p-native-'));
   await fs.rm(target, { recursive: true, force: true }).catch(() => {});
   app.exit(code);
 }

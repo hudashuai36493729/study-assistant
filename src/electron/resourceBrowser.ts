@@ -362,13 +362,13 @@ function createSearchWindow(state: BrowserSearchSession, parent?: BrowserWindow 
     height: 860,
     minWidth: 1040,
     minHeight: 640,
-    title: 'Loginote · 学习资源统筹工作台',
+    title: '学习助手 · 学习资源统筹工作台',
     backgroundColor: windowThemeBackground(resourceWorkbenchTheme),
     show: false,
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(app.getAppPath(), 'dist-electron', 'preload.cjs'),
-      additionalArguments: [`--loginote-theme=${resourceWorkbenchTheme}`],
+      additionalArguments: [`--studyassistant-theme=${resourceWorkbenchTheme}`],
       contextIsolation: true,
       nodeIntegration: false,
       webSecurity: true,
@@ -1397,7 +1397,7 @@ export async function openAuthenticatedCandidate(
   const confirmation = await dialog.showMessageBox(parent && !parent.isDestroyed() ? parent : undefined, {
     type: 'question',
     title: '创建隔离登录容器',
-    message: `允许 Loginote 为 ${hostname} 保存独立登录状态？`,
+    message: `允许学习助手为 ${hostname} 保存独立登录状态？`,
     detail: '登录、密码和验证码只在该网站窗口中输入。Cookie 由 Chromium 保存在本机，不会发送给 Agent、LLM、Python、审计或分享数据。你可以随时在设置中删除该容器。',
     buttons: ['取消', '允许并打开'],
     defaultId: 1,
@@ -1783,7 +1783,7 @@ export async function downloadResourceCandidate(
   if (confirmation.response !== 1) return { canceled: true };
   assertDownloadActive();
 
-  const tempRoot = path.join(os.tmpdir(), 'loginote-resource-downloads');
+  const tempRoot = path.join(os.tmpdir(), 'studyassistant-resource-downloads');
   await fs.mkdir(tempRoot, { recursive: true });
   assertDownloadActive();
   const tempDir = await fs.mkdtemp(path.join(tempRoot, 'download-'));

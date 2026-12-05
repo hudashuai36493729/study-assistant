@@ -21,7 +21,7 @@ import {
   syncUserArgumentNotes,
 } from '../src/electron/rag/userArgumentIndex.ts';
 
-const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'loginote-user-argument-'));
+const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'studyassistant-user-argument-'));
 const node = (id: string, mainType: ArgNode['mainType'], text: string, x: number): ArgNode => ({
   id, mainType, text, position: { x, y: 0 }, status: 'ok', issue: null, severity: null,
   suggestion: null, user_edited: true, collapsed: false,

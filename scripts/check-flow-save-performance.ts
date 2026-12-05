@@ -32,7 +32,7 @@ const project: NoteItem = { id: 'project', title: '合成教材', noteType: 'pro
 };
 const session: FlowSession = { id: 'session', noteId: project.id, noteTitle: project.title, startedAt: '2026-10-16T00:00:00Z',
   endedAt: '2026-10-16T00:20:00Z', durationSeconds: 1200, reviewIntervalMinutes: 20, restateText: '', summary: '', analyze: false };
-const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-flow-save-'));
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-flow-save-'));
 const vault = path.join(temp, 'vault'), states = path.join(temp, 'user-state');
 try {
   let files: string[] = [];
@@ -277,6 +277,6 @@ try {
   console.log(`${groups} flow save performance groups passed; synthetic 253-note disk and real handler fixtures only.`);
 } finally {
   assert.equal(path.dirname(temp), path.resolve(os.tmpdir()));
-  assert.ok(path.basename(temp).startsWith('loginote-flow-save-'));
+  assert.ok(path.basename(temp).startsWith('studyassistant-flow-save-'));
   await fs.rm(temp, { recursive: true, force: true });
 }

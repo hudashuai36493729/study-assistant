@@ -38,13 +38,13 @@ try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 850 }, reducedMotion: 'reduce' });
   await context.route('**/*', (route: any) => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
   await context.addInitScript(file => { if (location.protocol === 'http:') {
-    localStorage.setItem('loginote-personal-cognition-v1', JSON.stringify(file)); localStorage.setItem('loginote_vault_notes', '[]');
+    localStorage.setItem('studyassistant-personal-cognition-v1', JSON.stringify(file)); localStorage.setItem('studyassistant_vault_notes', '[]');
   } }, fixture);
   const page = await context.newPage(), errors: string[] = []; page.on('pageerror', (error: Error) => errors.push(error.message));
   await page.goto(`${origin}/cognition.html`, { waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: '我的认知图谱', exact: true }).waitFor();
   await page.waitForFunction(() => document.querySelectorAll('.react-flow__node.cm-group').length === 12);
-  const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('loginote-personal-cognition-v1')!));
+  const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('studyassistant-personal-cognition-v1')!));
   const allInView = async () => {
     await page.waitForFunction(() => {
       const view = document.querySelector('.cm-map .react-flow')?.getBoundingClientRect();

@@ -15,7 +15,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { WindowControls } from './WindowControls';
-import { LogiNoteLogoMark } from './LogiNoteLogo';
+import { StudyAssistantLogoMark } from './StudyAssistantLogo';
 import { CommunityEntry } from './CommunityEntry';
 
 interface WorkspaceNavigationProps {
@@ -40,7 +40,7 @@ interface NavigationItem {
   action: () => void;
 }
 
-const WORKSPACE_NAV_EXPANDED_KEY = 'loginote_workspace_nav_expanded_v1';
+const WORKSPACE_NAV_EXPANDED_KEY = 'studyassistant_workspace_nav_expanded_v1';
 
 export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
   currentView,
@@ -81,9 +81,9 @@ export const WorkspaceNavigation: React.FC<WorkspaceNavigationProps> = ({
 
   return (
     <aside className={`workspace-navigation ${isExpanded ? 'is-expanded' : 'is-collapsed'}`} aria-label="全局功能导航">
-      <button className="workspace-brand app-no-drag" onClick={() => onSelectView('home')} aria-label="返回 LogiNote 首页">
-        <span className="workspace-brand-mark" aria-hidden="true"><LogiNoteLogoMark /></span>
-        <span className="workspace-brand-name">LogiNote</span>
+      <button className="workspace-brand app-no-drag" onClick={() => onSelectView('home')} aria-label="返回学习助手首页">
+        <span className="workspace-brand-mark" aria-hidden="true"><StudyAssistantLogoMark /></span>
+        <span className="workspace-brand-name">学习助手</span>
       </button>
       <button
         type="button"

@@ -21,7 +21,7 @@ import { experimentDefinition } from './fixtures/s2-experiment';
 import type { SceneInteractionPack, ScenePackConfig } from '../src/types/sceneInteractionPack';
 
 globalThis.fetch = async () => assert.fail('Interaction package acceptance forbids real IO/model calls');
-const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-scene-pack-'));
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-scene-pack-'));
 let host: S2PluginHost | undefined;
 try {
   const registry = new SceneInteractionPackRegistry();
@@ -190,6 +190,6 @@ try {
 } finally {
   host?.close();
   Reflect.deleteProperty(globalThis, 'window'); Reflect.deleteProperty(globalThis, 'document');
-  assert.equal(path.dirname(temp), os.tmpdir()); assert(path.basename(temp).startsWith('loginote-scene-pack-'));
+  assert.equal(path.dirname(temp), os.tmpdir()); assert(path.basename(temp).startsWith('studyassistant-scene-pack-'));
   await fs.rm(temp, { recursive: true, force: true });
 }

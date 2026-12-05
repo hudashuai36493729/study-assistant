@@ -15,11 +15,11 @@ const fixtures = [
   { file: 'true-false-question-34806.h5p', id: '088b932daf65e80fbd4bf79332634272ae81760463bf7191ad4aac1921239273', kind: 'true-false' },
 ] as const;
 async function main() {
-const root = process.env.LOGINOTE_H5P_REAL_ROOT!, output = process.env.LOGINOTE_H5P_REAL_OUTPUT!;
-const fixtureDir = process.env.LOGINOTE_H5P_REAL_FIXTURES!, phase = process.env.LOGINOTE_H5P_REAL_PHASE!;
+const root = process.env.STUDYASSISTANT_H5P_REAL_ROOT!, output = process.env.STUDYASSISTANT_H5P_REAL_OUTPUT!;
+const fixtureDir = process.env.STUDYASSISTANT_H5P_REAL_FIXTURES!, phase = process.env.STUDYASSISTANT_H5P_REAL_PHASE!;
 if (!root || !output || !fixtureDir || !['prepare', 'restore'].includes(phase)) throw Error('Use scripts/run-h5p-real-native.mjs with explicit fixture directory');
 assert.equal(path.dirname(path.dirname(path.resolve(root))), path.resolve(os.tmpdir()));
-assert.ok(path.basename(path.dirname(root)).startsWith('loginote-h5p-real-runner-'), 'never run acceptance against user data');
+assert.ok(path.basename(path.dirname(root)).startsWith('studyassistant-h5p-real-runner-'), 'never run acceptance against user data');
 app.setPath('userData', path.join(root, 'electron-profile'));
 app.on('window-all-closed', () => {});
 let host: ReturnType<typeof registerH5pHost> | undefined;

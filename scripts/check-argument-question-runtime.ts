@@ -25,7 +25,7 @@ import { fixedAcceptProjectionReview } from './argument-projection-build-fixture
 // No network, real user vault, production score, cognitive belief, parser or embedding is touched.
 const fetchBefore = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('No network allowed in question runtime checks');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-question-runtime-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-question-runtime-'));
 let checks = 0, fixtures = 0, reviews = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
 const OWNER = 77;
@@ -326,6 +326,6 @@ try {
 } finally {
   globalThis.fetch = fetchBefore;
   const absolute = path.resolve(temporary), intended = path.resolve(os.tmpdir());
-  assert.ok(path.dirname(absolute) === intended && path.basename(absolute).startsWith('loginote-question-runtime-'));
+  assert.ok(path.dirname(absolute) === intended && path.basename(absolute).startsWith('studyassistant-question-runtime-'));
   await fs.rm(absolute, { recursive: true, force: true });
 }

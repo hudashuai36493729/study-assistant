@@ -37,7 +37,7 @@ const redact = value => {
   for (const secret of privateValues) text = text.split(secret).join('[REDACTED]');
   return text;
 };
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'progressive-model-sample.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'progressive-model-sample.cjs'))('playwright');
 const root = await fs.mkdtemp(path.resolve('build/progressive-phase1-model-'));
 const appRoot = path.join(root, 'app'), state = path.join(root, 'state');
 await fs.mkdir(path.join(appRoot, 'dist-electron'), { recursive: true });
@@ -110,7 +110,7 @@ try {
   await fs.writeFile(configFile, JSON.stringify({ version: 1, settings: isolatedSettings }));
   const runtime = await prepareElectronRuntime(process.env.PROGRESSIVE_TEST_ELECTRON ? { executable: process.env.PROGRESSIVE_TEST_ELECTRON } : {});
   await fs.writeFile(processLog, '');
-  const env = { ...process.env, LOGINOTE_SAVE_NATIVE_ROOT: root, LOGINOTE_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_REAL_DIALOG: 'auto' };
+  const env = { ...process.env, STUDYASSISTANT_SAVE_NATIVE_ROOT: root, STUDYASSISTANT_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_REAL_DIALOG: 'auto' };
   delete env.ELECTRON_RUN_AS_NODE;
   child = spawn(runtime, [bootstrap, '--remote-debugging-port=0'], { cwd: process.cwd(), env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
   exited = new Promise(resolve => child.once('exit', code => resolve({ code })));

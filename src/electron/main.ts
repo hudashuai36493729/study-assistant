@@ -654,7 +654,7 @@ async function recoverProcessingDocs(): Promise<void> {
 // ===== 数据根目录：整体搬迁 userData =====
 // 锚点配置固定放在用户主目录（不受 userData 移动影响），启动最早阶段读取，
 // 通过 app.setPath('userData') 把 vault/user-state/缓存/localStorage/IndexedDB 一并落到自定义盘。
-const ANCHOR_DIR = path.join(os.homedir(), '.logi-note');
+const ANCHOR_DIR = path.join(os.homedir(), '.study-assistant');
 const ANCHOR_FILE = path.join(ANCHOR_DIR, 'storage-config.json');
 
 function readAnchorConfig(): { dataRoot?: string } {
@@ -1006,7 +1006,7 @@ async function spawnSttServer(): Promise<void> {
   }
 
   try {
-    const env = { ...process.env, LOGINOTE_MODELS_DIR: modelsDir };
+    const env = { ...process.env, STUDYASSISTANT_MODELS_DIR: modelsDir };
     const stdio: ('ignore' | number)[] = logFd !== null ? ['ignore', logFd, logFd] : ['ignore', 'ignore', 'ignore'];
     let child: ChildProcess;
     if (isPackaged) {
@@ -1039,8 +1039,8 @@ async function spawnSttServer(): Promise<void> {
 const communityImportFence=new CommunityImportFence();
 let communityHost:CommunityHost|null=null;
 function registerCommunityHost():void{
-  const api=process.env.LOGINOTE_COMMUNITY_API_URL?.replace(/\/$/,'')||(!app.isPackaged?'http://127.0.0.1:5180/api/community/v1':'');
-  const origin=process.env.LOGINOTE_COMMUNITY_WEB_ORIGIN||(api.startsWith('http://127.0.0.1:5180/')?'http://127.0.0.1:5174':api?new URL(api).origin:'');
+  const api=process.env.STUDYASSISTANT_COMMUNITY_API_URL?.replace(/\/$/,'')||(!app.isPackaged?'http://127.0.0.1:5180/api/community/v1':'');
+  const origin=process.env.STUDYASSISTANT_COMMUNITY_WEB_ORIGIN||(api.startsWith('http://127.0.0.1:5180/')?'http://127.0.0.1:5174':api?new URL(api).origin:'');
   communityHost=new CommunityHost({apiUrl:api,origin,
     environment:()=>{if(referenceEnvironmentSuspended||applicationExiting)throw Error('存储正在切换，请稍后操作。');return {vaultRoot:getVaultRoot(),userStateDir:getUserStateDir(),dataRoot:getDataRoot(),epoch:referenceSourceWriteEpoch};},
     loadNotes:loadMergedNotes,
@@ -1164,7 +1164,7 @@ function registerIpcHandlers(): void {
     if (!selection.canceled && selection.filePaths.length) {
       preparationCaller(event); const imported = await importRagDocumentPaths(selection.filePaths.slice(0, 8));
       if (!imported.ok) throw Error(imported.error || '教材入库未完成');
-      const resources: ResourceItem[] = (imported.documents || []).map(document => ({ title: document.fileName, documentId: document.id, kind: 'local', url: `loginote-document://${document.id}`, platform: '本地资料库', indexable: document.indexable }));
+      const resources: ResourceItem[] = (imported.documents || []).map(document => ({ title: document.fileName, documentId: document.id, kind: 'local', url: `studyassistant-document://${document.id}`, platform: '本地资料库', indexable: document.indexable }));
       await updatePreparedRoot(input.rootId, note => mergePreparationResources(note, resources), () => preparationCaller(event));
     }
     return learningPreparation!.command({ op: 'status', rootId: input.rootId });
@@ -3020,10 +3020,10 @@ function registerWindowControls(): void {
     if (!mainWindow || event.sender !== mainWindow.webContents || event.senderFrame !== event.sender.mainFrame
       || !isTrustedRendererLocation(event.senderFrame.url)) throw new Error('无权打开个人认知窗口');
     if (cognitionWindow && !cognitionWindow.isDestroyed()) { cognitionWindow.show(); cognitionWindow.focus(); return; }
-    const win = new BrowserWindow({ width: 1280, height: 850, minWidth: 720, minHeight: 560, title: '个人认知 · LogiNote',
+    const win = new BrowserWindow({ width: 1280, height: 850, minWidth: 720, minHeight: 560, title: '学习助手 · 个人认知',
       show: false, backgroundColor: windowThemeBackground(currentWindowTheme),
       webPreferences: { preload: path.join(app.getAppPath(), 'dist-electron', 'preload.cjs'), contextIsolation: true, nodeIntegration: false,
-        additionalArguments: windowThemeReady ? [`--loginote-theme=${currentWindowTheme}`] : [] } });
+        additionalArguments: windowThemeReady ? [`--studyassistant-theme=${currentWindowTheme}`] : [] } });
     cognitionWindow = win; cognitionWindowBusy = false; installMainWindowNavigationGuard(win);
     win.on('close', event => { if (cognitionWindowBusy) event.preventDefault(); });
     win.webContents.on('will-prevent-unload', event => {
@@ -3094,7 +3094,7 @@ function createArgumentWindow(): void {
     backgroundColor: windowThemeBackground(currentWindowTheme),
     webPreferences: {
       preload: path.join(app.getAppPath(), 'dist-electron', 'preload.cjs'),
-      additionalArguments: windowThemeReady ? [`--loginote-theme=${currentWindowTheme}`] : [],
+      additionalArguments: windowThemeReady ? [`--studyassistant-theme=${currentWindowTheme}`] : [],
       contextIsolation: true,
       nodeIntegration: false,
       webviewTag: true,
@@ -3196,7 +3196,7 @@ function createWindow(): void {
     resizable: true,
     webPreferences: {
       preload: path.join(app.getAppPath(), 'dist-electron', 'preload.cjs'),
-      additionalArguments: windowThemeReady ? [`--loginote-theme=${currentWindowTheme}`] : [],
+      additionalArguments: windowThemeReady ? [`--studyassistant-theme=${currentWindowTheme}`] : [],
       contextIsolation: true,
       nodeIntegration: false,
       webviewTag: true,
@@ -3370,7 +3370,7 @@ const applicationShutdown = createApplicationShutdown({
   },
   confirmBackgroundStop: async (count) => {
     const result = await dialog.showMessageBox(mainWindow && !mainWindow.isDestroyed() ? mainWindow : undefined, {
-      type: 'question', title: '退出 LogiNote',
+      type: 'question', title: '退出学习助手',
       message: `仍有 ${count} 项助手或资料后台任务，是否停止并退出？`,
       detail: '已保存的章节、批次和任务进度保留；下次打开后需要明确继续。关闭助手或切换页面不会触发这项停止操作。',
       buttons: ['继续运行', '停止并退出', '强制退出…'], defaultId: 0, cancelId: 0, noLink: true,
@@ -3427,7 +3427,7 @@ const applicationShutdown = createApplicationShutdown({
   quit: () => app.quit(),
   confirmForceQuit: async () => {
     const result = await dialog.showMessageBox(mainWindow && !mainWindow.isDestroyed() ? mainWindow : undefined, {
-      type: 'warning', title: '确认强制退出 LogiNote',
+      type: 'warning', title: '确认强制退出学习助手',
       message: '立即取消后台处理，并强制关闭本应用及其子进程？',
       detail: '不会等待生成、索引或保存完成。已保存的笔记与任务检查点保留；尚未保存的编辑、当前生成内容和正在写入的数据可能丢失或不完整。\n\n下次启动会恢复可用的已保存记录：支持检查点的任务需手动继续，未保存部分可能需要重跑；不能保证从中断瞬间无损恢复。',
       buttons: ['取消', '强制退出'], defaultId: 0, cancelId: 0, noLink: true,
@@ -3463,7 +3463,7 @@ const applicationShutdown = createApplicationShutdown({
     if (!stoppingStarted) applicationExiting = false;
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('application:exit-request', { requestId: `exit-cancel-${Date.now()}`, phase: 'cancel' });
     const result = await dialog.showMessageBox(mainWindow && !mainWindow.isDestroyed() ? mainWindow : undefined, {
-      type: 'info', title: '尚未退出 LogiNote',
+      type: 'info', title: '尚未退出学习助手',
       message: stoppingStarted ? '后台收尾或保存尚未完成，应用仍保持打开。请检查任务进度后重试退出。' : '还有保存或学习会话未完成，应用仍保持打开。请处理后再退出。',
       detail: `未完成阶段：${stage}\n${(error instanceof Error ? error.message : String(error)).slice(0,1000)}\n\n可返回处理后重试关闭；若不想继续等待，可选择强制退出并确认数据风险。`,
       buttons: ['返回应用', '强制退出…'], defaultId: 0, cancelId: 0, noLink: true,

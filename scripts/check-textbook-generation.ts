@@ -55,7 +55,7 @@ import { applyWorkspaceNoteChange } from '../src/services/agent/workspaceOperati
 import { KNOWLEDGE_PLACEHOLDER } from '../src/services/wikiKnowledge';
 import { visualTimeline, visualFence } from './fixtures/textbook-visuals';
 
-const temp = await mkdtemp(path.join(os.tmpdir(), 'loginote-textbook-generation-'));
+const temp = await mkdtemp(path.join(os.tmpdir(), 'studyassistant-textbook-generation-'));
 const vault = path.join(temp, 'vault'); const stateDir = path.join(temp, 'user-state');
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async () => { throw new Error('Live network forbidden'); };
@@ -63,7 +63,7 @@ const storage = new Map<string, string>();
 Object.assign(globalThis, { localStorage: { getItem: (key: string) => storage.get(key) || null, setItem: (key: string, value: string) => storage.set(key, value), removeItem: (key: string) => storage.delete(key) } });
 const llmSettings = { providers: [{ id: 'deepseek-default', name: '本地测试模型', apiType: 'ollama', baseUrl: 'http://127.0.0.1:11434', apiKey: '', models: ['mock'], selectedModel: 'mock', enabled: true, createdAt: '2026-10-01' }], defaultProviderId: 'deepseek-default', workflowBinding: {} };
 let fixtureThinkingPreferences: Record<string, LlmThinkingPreference> = {};
-storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
 let notes: NoteItem[] = [];
 const note = (id: string, title: string, content: string, noteType: NoteItem['noteType'] = 'project', parentId?: string): NoteItem => ({
   id, title, content, noteType, parentId, tags: [], links: [], backlinks: [], dueDates: [], createdAt: '2026-10-01', updatedAt: '2026-10-01' });
@@ -256,7 +256,7 @@ try {
   const originalManualProvider = structuredClone(llmSettings.providers[0]);
   Object.assign(llmSettings.providers[0], { apiType: 'openai-compatible', baseUrl: 'https://open.bigmodel.cn/api/paas/v4', models: ['glm-5.3'], selectedModel: 'glm-5.3' });
   fixtureThinkingPreferences = { 'textbook-blueprint': 'medium', 'textbook-chapter': 'high', 'textbook-quality': 'low' };
-  storage.set('loginote_llm_settings', JSON.stringify({ ...llmSettings, workflowThinking: fixtureThinkingPreferences }));
+  storage.set('studyassistant_llm_settings', JSON.stringify({ ...llmSettings, workflowThinking: fixtureThinkingPreferences }));
   await reset(); const manualThinkingJob = await prepared();
   const manualBefore = (await command({ op: 'get', jobId: manualThinkingJob.jobId })).job;
   assert.ok(manualBefore.spec.thinkingSnapshot);
@@ -288,7 +288,7 @@ try {
   const manualStopped = (await command({ op: 'get', jobId: manualThinkingJob.jobId })).job;
   assert.equal(manualStopped.checkpoint.chapters!.length, 1);
   pass('新完整教材批准时捕获手动档位与实际token上限，确认卡展示且先按真实额度落账，不修改旧modelPolicy');
-  storage.set('loginote_llm_settings', JSON.stringify({ ...llmSettings, workflowThinking: { 'textbook-blueprint': 'off', 'textbook-chapter': 'off', 'textbook-quality': 'off' } }));
+  storage.set('studyassistant_llm_settings', JSON.stringify({ ...llmSettings, workflowThinking: { 'textbook-blueprint': 'off', 'textbook-chapter': 'off', 'textbook-quality': 'off' } }));
   store = new TextbookStore(stateDir); mode = 'normal'; abortController = undefined;
   await freshlyApprovedGenerate(manualThinkingJob.jobId, undefined, manualThinkingDeps);
   const manualAfter = (await command({ op: 'get', jobId: manualThinkingJob.jobId })).job;
@@ -298,7 +298,7 @@ try {
   assert.ok(manualRequests.filter(request => request.workflow === 'textbook-chapter').every(request => request.thinkingPreference === 'high' && request.maxTokensOverride === 32768));
   pass('新手动教材中断后改UI档位并重开私有Store，仍按原批准档位和上限续写同任务，已完成章节零重做');
   Object.assign(llmSettings.providers[0], originalManualProvider); fixtureThinkingPreferences = {};
-  storage.set('loginote_llm_settings', JSON.stringify(llmSettings)); await reset();
+  storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings)); await reset();
   const prep = await prepared(); assert.equal(modelCalls, 0); assert.equal(savedCount, 0);
   assert.equal((await command({ op: 'get', jobId: prep.jobId })).job.spec.promptVersion, TEXTBOOK_PROMPT_VERSION);
   assert.ok(textbookConfirmation(prep.jobId).impacts.some(impact => impact.includes('费用独立于教材预算') && impact.includes('4096')));
@@ -545,18 +545,18 @@ try {
   const binding = await createAgentApprovalBinding(call, ctx);
   notes = notes.map((item) => item.id === 'project-a' ? { ...item, content: `${item.content}\n用户新增任务。` } : item);
   await assert.rejects(validateAgentApprovalBinding({ call, binding } as never, ctx), /发生变化/u);
-  notes = pristine(); llmSettings.providers[0].selectedModel = 'changed'; storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+  notes = pristine(); llmSettings.providers[0].selectedModel = 'changed'; storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
   await assert.rejects(validateAgentApprovalBinding({ call, binding } as never, ctx), /发生变化/u);
   assert.equal(modelCalls, 0); llmSettings.providers[0].selectedModel = 'mock';
-  llmSettings.providers[0].baseUrl = 'https://remote.invalid'; storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+  llmSettings.providers[0].baseUrl = 'https://remote.invalid'; storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
   await assert.rejects(textbookProviderSnapshot(false), /不是本机/u); await textbookProviderSnapshot(true);
-  llmSettings.providers[0].baseUrl = 'http://127.0.0.1:11434'; storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+  llmSettings.providers[0].baseUrl = 'http://127.0.0.1:11434'; storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
   pass('确认绑定实际项目/物料/模型配置；显式仅本机范围仍拒绝远程服务');
 
   await reset();
   const localProvider = structuredClone(llmSettings.providers[0]);
   Object.assign(llmSettings.providers[0], { name: '合成云端模型', baseUrl: 'https://cloud.example.invalid/v1' });
-  storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+  storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
   const prepDefinition = getTool('prepare_project_textbook')!;
   const cloudPrepared = await prepDefinition.execute({ allowedDocIds: ['doc-choice'], readBoundUrls: false }, ctx) as { jobId: string; status: string; allowCloud: boolean; message: string };
   assert.equal(cloudPrepared.status, 'prepared_requires_approval'); assert.equal(cloudPrepared.allowCloud, true);
@@ -592,19 +592,19 @@ try {
   const cloudBeforeChange = await prepDefinition.execute({ allowedDocIds: ['doc-choice'], readBoundUrls: false }, ctx) as { jobId: string };
   const cloudChangeCall = { id: 'cloud-change', name: 'generate_project_textbook', arguments: { jobId: cloudBeforeChange.jobId } };
   const cloudChangeBinding = await createAgentApprovalBinding(cloudChangeCall, ctx);
-  llmSettings.providers[0].baseUrl = 'https://another-cloud.example.invalid/v1'; storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+  llmSettings.providers[0].baseUrl = 'https://another-cloud.example.invalid/v1'; storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
   await assert.rejects(validateAgentApprovalBinding({ call: cloudChangeCall, binding: cloudChangeBinding } as never, ctx), /发生变化/u);
   await assert.rejects(generateTextbook(ctx, cloudBeforeChange.jobId, undefined, deps), /模型配置已变化/u);
   assert.equal(modelCalls, 0); assert.equal(savedCount, 0);
-  llmSettings.providers[0].baseUrl = 'https://cloud.example.invalid/v1'; storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+  llmSettings.providers[0].baseUrl = 'https://cloud.example.invalid/v1'; storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
   const notesAtSummaryRace = structuredClone(notes);
   await assert.rejects(prepareTextbook(ctx, { allowedDocIds: ['doc-choice'], readBoundUrls: false }, { ...deps, providerHash: async (cloud, policy) => {
     const hash = await textbookProviderSnapshot(cloud, policy);
-    llmSettings.providers[0].baseUrl = 'https://changed-during-prepare.example.invalid/v1'; storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+    llmSettings.providers[0].baseUrl = 'https://changed-during-prepare.example.invalid/v1'; storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
     return hash;
   } }), /准备期间模型配置已变化/u);
   assert.deepEqual(notes, notesAtSummaryRace); assert.equal(modelCalls, 0);
-  llmSettings.providers[0].baseUrl = 'https://cloud.example.invalid/v1'; storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+  llmSettings.providers[0].baseUrl = 'https://cloud.example.invalid/v1'; storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
   pass('合并许可不绕过本机限制；无效布尔参数、确认后换服务商、准备时模型展示范围变化都在模型请求前拒绝');
 
   await reset();
@@ -626,13 +626,13 @@ try {
   assert.equal(cloudResumeRequests.length, 2); assert.equal(cloudResumed.stage, 'published');
   assert.deepEqual(cloudResumed.checkpoint.chapters![0], cloudInterrupted.checkpoint.chapters![0]);
   assert.deepEqual(cloudResumed.spec, cloudInterrupted.spec);
-  Object.assign(llmSettings.providers[0], localProvider); storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+  Object.assign(llmSettings.providers[0], localProvider); storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
   pass('旧显式云端许可任务重启后自动准备仍复用同jobId/许可/用量；同一继续确认卡只恢复末章和复核，不再另建任务或重做前章');
 
   await reset();
   llmSettings.providers.push({ ...localProvider, id: 'fixture-cloud-quality', name: '合成云端复核', baseUrl: 'https://quality.example.invalid/v1' });
   (llmSettings.workflowBinding as Record<string, string>)['textbook-quality'] = 'fixture-cloud-quality';
-  storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+  storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
   const mixedCloudJob = await prepDefinition.execute({ allowedDocIds: ['doc-choice'], readBoundUrls: false }, ctx) as { jobId: string; allowCloud: boolean };
   assert.equal(mixedCloudJob.allowCloud, true);
   const mixedCard = JSON.stringify(textbookConfirmation(mixedCloudJob.jobId));
@@ -640,7 +640,7 @@ try {
   await assert.rejects(async () => prepDefinition.execute({ allowedDocIds: ['doc-choice'], allowCloud: false, readBoundUrls: false }, ctx), /仅允许本机模型/u);
   assert.equal(modelCalls, 0); assert.equal(savedCount, 0);
   llmSettings.providers.pop(); delete (llmSettings.workflowBinding as Record<string, string>)['textbook-quality'];
-  storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+  storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
   pass('混合模型配置逐阶段识别：即使默认模型在本机，远程复核也列入同一确认；仅本机限制不被默认模型掩盖');
 
   await reset(); const late = await prepared(); mode = 'late-stop'; abortController = new AbortController();
@@ -1297,7 +1297,7 @@ try {
 
   for (const complexIpc of [false, true]) {
   await reset();
-  storage.set('loginote_llm_settings', JSON.stringify({ ...llmSettings, providers: [{ ...llmSettings.providers[0], apiType: 'openai-compatible', baseUrl: 'https://api.deepseek.com', selectedModel: 'deepseek-flash' }] }));
+  storage.set('studyassistant_llm_settings', JSON.stringify({ ...llmSettings, providers: [{ ...llmSettings.providers[0], apiType: 'openai-compatible', baseUrl: 'https://api.deepseek.com', selectedModel: 'deepseek-flash' }] }));
   const hybridThinking = await prepareTextbook(ctx, { allowedDocIds: ['doc-choice'], allowCloud: true }, deps) as { jobId: string }; const ipcRequests: any[] = [];
   bridge.llm = { request: async (input: any) => {
     const blueprint = input.systemPrompt.includes('证据驱动的教学设计师') && !input.userInput.includes('"catalogs"');
@@ -1314,7 +1314,7 @@ try {
   await generateTextbook(ctx, hybridThinking.jobId, undefined, { ...deps, model: (request, signal, providerSnapshot) => callLLM(request, { signal, providerSnapshot }) });
   assert.equal(ipcRequests.length, 5); assert.equal(savedCount, 1);
   assert.ok(ipcRequests.some((input) => input.maxTokens === 8000)); assert.ok(ipcRequests.some((input) => input.maxTokens === 12000));
-  delete bridge.llm; storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+  delete bridge.llm; storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
   }
   pass('v4 经生产 callLLM→DeepSeek IPC：蓝图及明确复杂章启用，普通章节/选材/质检关闭，保持原额度与七节校验，无真实网络');
 
@@ -1375,7 +1375,7 @@ try {
       attempts++;
       if (stop === 'cancel') controller.abort();
       else if (stop === 'source') await writeFile(path.join(temp, 'documents', 'doc-choice.md'), '# 替换资料\n\n不同的资料内容。');
-      else if (stop === 'provider') storage.set('loginote_llm_settings', JSON.stringify({ ...llmSettings,
+      else if (stop === 'provider') storage.set('studyassistant_llm_settings', JSON.stringify({ ...llmSettings,
         providers: [{ ...llmSettings.providers[0], selectedModel: 'unapproved-model' }] }));
       else {
         const stored = (await command({ op: 'get', jobId: stopped.jobId })).job;
@@ -1386,7 +1386,7 @@ try {
     } };
     await assert.rejects(generateTextbook(ctx, stopped.jobId, controller.signal, boundaryDeps));
     assert.equal(attempts, 1); assert.equal(savedCount, 0);
-    storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+    storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
   }
   pass('截断重试前后核验取消、资料、模型配置及持久化任务策略，任一变化立即停止且不发下一次请求');
 
@@ -1396,7 +1396,7 @@ try {
     pinnedCalls++; assert.equal(providerSnapshot!.baseUrl, 'http://127.0.0.1:11434');
     assert.equal(providerSnapshot!.selectedModel, 'mock'); assert.equal(request.model, 'mock');
     // Settings change after the async approval check but before the actual LLM send.
-    storage.set('loginote_llm_settings', JSON.stringify({ ...llmSettings,
+    storage.set('studyassistant_llm_settings', JSON.stringify({ ...llmSettings,
       providers: [{ ...llmSettings.providers[0], baseUrl: 'https://unapproved.invalid', selectedModel: 'unapproved-model' }] }));
     let ipcCalls = 0;
     bridge.llm = { request: async (input: any) => {
@@ -1408,7 +1408,7 @@ try {
   } };
   await assert.rejects(generateTextbook(ctx, pinned.jobId, undefined, pinnedDeps), /模型配置已变化|不是本机服务/u);
   assert.equal(pinnedCalls, 1); assert.equal(savedCount, 0);
-  storage.set('loginote_llm_settings', JSON.stringify(llmSettings)); delete bridge.llm;
+  storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings)); delete bridge.llm;
   pass('异步配置检查与实际发送之间切换服务商，真实 callLLM 仍只发给批准的内存快照，随后停止不重试');
 
   for (const legacy of [true, false]) {
@@ -2023,7 +2023,7 @@ try {
     await reset();
     const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRscAAAAASUVORK5CYII=';
     await writeFile(path.join(temp, 'documents', 'doc-choice.md'), `${original}\n\n![原始公式图](${png})`);
-    storage.set('loginote_llm_settings', JSON.stringify({ ...llmSettings,
+    storage.set('studyassistant_llm_settings', JSON.stringify({ ...llmSettings,
       providers: [{ ...llmSettings.providers[0], visionModels: ['mock'] }] }));
     bridge.ragDocs.materialImage = (input: any) => materialResult(() => readMaterialImage(input));
     const imageJob = await prepared(); const ipcRequests: any[] = [];
@@ -2053,7 +2053,7 @@ try {
       assert.equal(imageState.checkpoint.visionFallbackModels!.length, 1);
       assert.ok(ipcRequests.slice(2).every(input => !input.images));
     }
-    storage.set('loginote_llm_settings', JSON.stringify(llmSettings)); delete bridge.llm;
+    storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings)); delete bridge.llm;
     await writeFile(path.join(temp, 'documents', 'doc-choice.md'), original);
     pass(rejectsImages ? '视觉接口明确拒绝后仅一次文字降级，后续阶段不再试图传图；请求预算照计，原图展示和已有章节保留'
       : '真实生成→callLLM→IPC独立附图；像素不进正文/检查点；纯文字章节自动保留原图展示且无额外识图阶段');
@@ -2063,7 +2063,7 @@ try {
     await reset();
     const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRscAAAAASUVORK5CYII=';
     await writeFile(path.join(temp, 'documents', 'doc-choice.md'), `${original}\n\n![原始公式图](${png})`);
-    storage.set('loginote_llm_settings', JSON.stringify({ ...llmSettings,
+    storage.set('studyassistant_llm_settings', JSON.stringify({ ...llmSettings,
       providers: [{ ...llmSettings.providers[0], visionModels: ['mock'] }] }));
     let imageReads = 0;
     bridge.ragDocs.materialImage = (input: any) => { if (!input.saveAttachment) imageReads++; return materialResult(() => readMaterialImage(input)); };
@@ -2139,7 +2139,7 @@ try {
       if (target === 'chapter') assert.deepEqual((await command({ op: 'get', jobId: imageJob.jobId })).job.checkpoint.chapters![0], before.checkpoint.chapters![0]);
       pass(`${recordMode}/${rejectAt}图片拒收→文字降级→${target}截断→${outcome}→重启：保留上限与次数、已有章节和完整费用，不重发图片`);
     } finally {
-      storage.set('loginote_llm_settings', JSON.stringify(llmSettings));
+      storage.set('studyassistant_llm_settings', JSON.stringify(llmSettings));
       await writeFile(path.join(temp, 'documents', 'doc-choice.md'), original);
     }
   }
@@ -2401,7 +2401,7 @@ try {
   pass('裸写不等式仅在组装正文时本地转义；发布预检失败零落盘、原稿/复核/用量保留，修复后同任务继续零额外模型请求');
   await reset();
   notes = notes.map(item => item.id === 'root-a' ? { ...item, resources: [
-    { title: '父项目整本教材', url: 'loginote-document://doc-choice', documentId: 'doc-choice', kind: 'local' as const },
+    { title: '父项目整本教材', url: 'studyassistant-document://doc-choice', documentId: 'doc-choice', kind: 'local' as const },
     { title: '父项目网页不继承', url: 'https://parent-only.invalid/book', kind: 'online' as const },
   ] } : item);
   await saveVaultSnapshot(vault, stateDir, notes);
@@ -2432,7 +2432,7 @@ try {
   pass('已发布教材按章重生成仍遵守父级资料解绑：运行时与原子Store均零请求拒绝，旧教材/预算/任务原样保留');
   await reset();
   notes = notes.map(item => item.id === 'root-a' ? { ...item, resources: [
-    { title: '父项目整本教材', url: 'loginote-document://doc-choice', documentId: 'doc-choice', kind: 'local' as const },
+    { title: '父项目整本教材', url: 'studyassistant-document://doc-choice', documentId: 'doc-choice', kind: 'local' as const },
   ] } : item);
   await saveVaultSnapshot(vault, stateDir, notes);
   const revokedInheritance = await prepareTextbook(ctx, {}, deps) as { jobId: string };
@@ -2498,7 +2498,7 @@ try {
   async function resetComposite(bound: boolean) {
     await reset();
     notes = notes.filter(note => note.noteType !== 'knowledge').map(note => note.id === 'project-a' ? { ...note, content: '原有手工备注，不得覆盖。' }
-      : note.id === 'root-a' && bound ? { ...note, resources: [{ title: '整本教材', url: 'loginote-document://doc-choice', documentId: 'doc-choice', kind: 'local' as const }] } : note);
+      : note.id === 'root-a' && bound ? { ...note, resources: [{ title: '整本教材', url: 'studyassistant-document://doc-choice', documentId: 'doc-choice', kind: 'local' as const }] } : note);
     await saveVaultSnapshot(vault, stateDir, notes);
   }
   await resetComposite(true);

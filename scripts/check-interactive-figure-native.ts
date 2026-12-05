@@ -12,9 +12,9 @@ import { buildInteractiveProbabilityFigure } from '../src/services/textbook/inte
 import { gateChemistryPrediction } from '../src/services/textbook/interactiveFigurePredictionGate';
 
 async function run() {
-  if (!process.env.LOGINOTE_FIGURE_TEST_ROOT) throw Error('missing isolated test root');
-  app.setPath('userData', process.env.LOGINOTE_FIGURE_TEST_ROOT);
-  app.setPath('sessionData', process.env.LOGINOTE_FIGURE_TEST_ROOT);
+  if (!process.env.STUDYASSISTANT_FIGURE_TEST_ROOT) throw Error('missing isolated test root');
+  app.setPath('userData', process.env.STUDYASSISTANT_FIGURE_TEST_ROOT);
+  app.setPath('sessionData', process.env.STUDYASSISTANT_FIGURE_TEST_ROOT);
   app.disableHardwareAcceleration(); await app.whenReady();
   const owner = new BrowserWindow({ show: false, width: 960, height: 720, webPreferences: { sandbox: true, nodeIntegration: false } });
   await owner.loadURL('data:text/html,<p>synthetic parent</p>');
@@ -64,7 +64,7 @@ async function run() {
     for (const [name, content] of [['threshold',threshold],['probability',probability]] as const) {
       const portable=new BrowserWindow({show:false,width:640,height:480,webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false}});
       try {
-        const file=path.join(process.env.LOGINOTE_FIGURE_TEST_ROOT!,`portable-shared-${name}.html`);
+        const file=path.join(process.env.STUDYASSISTANT_FIGURE_TEST_ROOT!,`portable-shared-${name}.html`);
         await writeFile(file,portableFigureDocument(content).html,'utf8'); await portable.loadFile(file);
         const frame=portable.webContents.mainFrame.frames[0]; assert.ok(frame);
         const result=await frame.executeJavaScript(`(()=>{const r=document.querySelector('.local-${name}'),p=r.querySelector('[data-figure=prediction]');p.value='${name === 'threshold' ? '1,0' : 'no'}';r.querySelector('[data-figure=check]').click();return {feedback:r.querySelector('[data-feedback]').textContent,node:typeof process,bridge:typeof electronAPI}})()`);
@@ -152,7 +152,7 @@ async function run() {
     const gateResult=await gateGuest.webContents.executeJavaScript(`(()=>{const d=document.querySelector('[data-local-prediction-disclosure]'),s=d.querySelector('summary'),visual=d.querySelector('svg');const before={closed:!d.open,hidden:getComputedStyle(visual.closest('div')).display==='none' || visual.getClientRects().length===0,escaped:document.querySelector('[data-local-prediction-gate] p').textContent.includes('<测试>'),injected:!!document.querySelector('测试')};s.click();return {before,open:d.open,visible:visual.getClientRects().length>0}})()`);
     assert.deepEqual(gateResult,{before:{closed:true,hidden:true,escaped:true,injected:false},open:true,visible:true});
     host.close();
-    const portableChemistryPath=path.join(process.env.LOGINOTE_FIGURE_TEST_ROOT,'old-chemistry-offline.html');
+    const portableChemistryPath=path.join(process.env.STUDYASSISTANT_FIGURE_TEST_ROOT,'old-chemistry-offline.html');
     await writeFile(portableChemistryPath,portableFigureDocument(gatedChemistry).html,'utf8');
     const portableChemistry=new BrowserWindow({show:false,width:600,height:500,webPreferences:{sandbox:true,nodeIntegration:false,contextIsolation:true}});
     try {
@@ -177,7 +177,7 @@ async function run() {
     host.close();
     const portableGear = new BrowserWindow({ show: false, width: 640, height: 480, webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false } });
     try {
-      const file = path.join(process.env.LOGINOTE_FIGURE_TEST_ROOT!, 'portable-gear-fixture.html');
+      const file = path.join(process.env.STUDYASSISTANT_FIGURE_TEST_ROOT!, 'portable-gear-fixture.html');
       await writeFile(file, portableFigureDocument(localGear).html, 'utf8');
       await portableGear.loadFile(file);
       const frame = portableGear.webContents.mainFrame.frames[0]; assert.ok(frame);
@@ -201,7 +201,7 @@ async function run() {
     host.close();
     const portableLru = new BrowserWindow({ show:false, width:640, height:480, webPreferences:{sandbox:true, contextIsolation:true, nodeIntegration:false} });
     try {
-      const file = path.join(process.env.LOGINOTE_FIGURE_TEST_ROOT!, 'portable-lru-fixture.html');
+      const file = path.join(process.env.STUDYASSISTANT_FIGURE_TEST_ROOT!, 'portable-lru-fixture.html');
       await writeFile(file, portableFigureDocument(localLru).html, 'utf8'); await portableLru.loadFile(file);
       const frame = portableLru.webContents.mainFrame.frames[0]; assert.ok(frame);
       const state = await frame.executeJavaScript(`(() => {document.querySelector('[data-access=B]').click();return {order:[...document.querySelectorAll('.local-lru .slot')].map(n=>n.textContent).join(','),bridge:typeof electronAPI,node:typeof process}})()`);
@@ -227,7 +227,7 @@ async function run() {
     host.close();
     const portableFunction = new BrowserWindow({ show:false, width:640, height:480, webPreferences:{sandbox:true, contextIsolation:true, nodeIntegration:false} });
     try {
-      const file = path.join(process.env.LOGINOTE_FIGURE_TEST_ROOT!, 'portable-function-fixture.html');
+      const file = path.join(process.env.STUDYASSISTANT_FIGURE_TEST_ROOT!, 'portable-function-fixture.html');
       await writeFile(file, portableFigureDocument(localFunction).html, 'utf8'); await portableFunction.loadFile(file);
       const frame = portableFunction.webContents.mainFrame.frames[0]; assert.ok(frame);
       const state = await frame.executeJavaScript(`(() => {const s=document.querySelector('input[type=range]');s.value='312';s.dispatchEvent(new Event('input',{bubbles:true}));return {x:document.querySelector('[data-x]').textContent,y:document.querySelector('[data-readout-value]').textContent,bridge:typeof electronAPI}})()`);
@@ -283,7 +283,7 @@ async function run() {
     assert.equal(repairedViewport.prediction,'0.3333333');
     assert.equal(await repairedGuest.webContents.executeJavaScript("document.querySelector('[data-prediction-relation]').textContent"),'≈');
     owner.showInactive();await new Promise(resolve=>setTimeout(resolve,150));
-    await writeFile(path.join(process.env.LOGINOTE_FIGURE_TEST_ROOT,'function-display-repaired.png'),(await repairedGuest.webContents.capturePage()).toPNG());
+    await writeFile(path.join(process.env.STUDYASSISTANT_FIGURE_TEST_ROOT,'function-display-repaired.png'),(await repairedGuest.webContents.capturePage()).toPNG());
     owner.hide();host.close();
     const html = `<h1>测试图</h1><input id="n" type="range" min="0" max="10" value="2"><output id="v">2</output>
       <script>document.querySelector('#n').oninput=e=>document.querySelector('#v').textContent=e.target.value;
@@ -341,7 +341,7 @@ async function run() {
     host.close();
     const sharedMath = new BrowserWindow({ show: false, width: 640, height: 480, webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false } });
     try {
-      const file = path.join(process.env.LOGINOTE_FIGURE_TEST_ROOT!, 'portable-math-fixture.html');
+      const file = path.join(process.env.STUDYASSISTANT_FIGURE_TEST_ROOT!, 'portable-math-fixture.html');
       await writeFile(file, portableFigureDocument(mathHtml).html, 'utf8');
       await sharedMath.loadFile(file);
       const frame = sharedMath.webContents.mainFrame.frames[0]; assert.ok(frame);
@@ -366,7 +366,7 @@ async function run() {
     assert.match(portable.license, /MIT License/u);
     const shared = new BrowserWindow({ show: false, width: 800, height: 600, webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false } });
     try {
-      const portablePath = path.join(process.env.LOGINOTE_FIGURE_TEST_ROOT!, 'portable-fixture.html');
+      const portablePath = path.join(process.env.STUDYASSISTANT_FIGURE_TEST_ROOT!, 'portable-fixture.html');
       await writeFile(portablePath, portable.html, 'utf8');
       await shared.loadFile(portablePath);
       const parentCheck = await shared.webContents.executeJavaScript(`(() => { const f=document.querySelector('iframe'); return {scripts:f.sandbox.contains('allow-scripts'),sameOrigin:f.sandbox.contains('allow-same-origin'),doc:f.contentDocument===null} })()`);
@@ -392,7 +392,7 @@ async function run() {
     host.close();
     const shared3d = new BrowserWindow({ show: false, width: 800, height: 600, webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false } });
     try {
-      const portable3dPath = path.join(process.env.LOGINOTE_FIGURE_TEST_ROOT!, 'portable-3d-fixture.html');
+      const portable3dPath = path.join(process.env.STUDYASSISTANT_FIGURE_TEST_ROOT!, 'portable-3d-fixture.html');
       await writeFile(portable3dPath, portableFigureDocument(threeDHtml).html, 'utf8');
       await shared3d.loadFile(portable3dPath);
       const frame = shared3d.webContents.mainFrame.frames[0]; assert.ok(frame);

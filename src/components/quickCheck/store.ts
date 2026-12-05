@@ -54,7 +54,7 @@ const defaults: QuickCheckAdapters = {
 const isBusy = (draft: QuickCheckDraft | null) => draft?.phase === 'evaluating' || draft?.phase === 'saving';
 export const hasQuickCheckAnswer = (draft: QuickCheckDraft) => Boolean(draft.formulaDraft?.trim())
   || draft.answers.some(answer => Boolean(answer.text?.trim() || answer.optionId || answer.skipped));
-const cacheKey = (scope: string) => `loginote:quick-check:v1:${scope}`;
+const cacheKey = (scope: string) => `studyassistant:quick-check:v1:${scope}`;
 const message = (error: unknown) => error instanceof Error ? error.message : '简测暂时未完成，请重试。';
 const previousQuestionStems = (draft: QuickCheckDraft) => [...new Set([
   ...(draft.previousQuestions || []), ...(draft.session?.questions.map(question => question.prompt) || []),

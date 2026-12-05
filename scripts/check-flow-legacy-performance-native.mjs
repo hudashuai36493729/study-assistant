@@ -14,7 +14,7 @@ import { prepareElectronRuntime } from './start-electron.mjs';
 import { readTextbookBody, writeTextbookRegion } from '../src/services/textbook/noteContent.ts';
 import { coldVisualBody, installColdWorkerProbe, runColdReadingScenario } from './cold-reading-scenario.mjs';
 
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'flow-diagnostic.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'flow-diagnostic.cjs'))('playwright');
 const root = await fsp.mkdtemp(path.resolve('build/flow-legacy-performance-'));
 const appRoot = path.join(root, 'app'), state = path.join(root, 'state');
 await fsp.mkdir(appRoot, { recursive: true });
@@ -84,7 +84,7 @@ utilityProcess.fork=()=>{const worker=new EventEmitter();worker.postMessage=mess
 const register=ipcMain.handle.bind(ipcMain);ipcMain.handle=(channel,handler)=>register(channel,async(...args)=>{if(channel.startsWith('llm:')){log({unexpectedModel:channel});throw Error('No model calls allowed');}if(channel==='progressive-learning:command')log({progressiveOp:args[1]?.op});return handler(...args);});
 require(${JSON.stringify(path.resolve('scripts/note-save-native-bootstrap.cjs'))});`);
 const logFile = path.join(root, 'process.log'), fd = fs.openSync(logFile, 'w');
-const env = { ...process.env, LOGINOTE_SAVE_NATIVE_ROOT: root, LOGINOTE_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_GPU: '1' };
+const env = { ...process.env, STUDYASSISTANT_SAVE_NATIVE_ROOT: root, STUDYASSISTANT_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_GPU: '1' };
 if (process.env.FLOW_LEGACY_WHEEL === '1') env.SAVE_NATIVE_REAL_DIALOG = '1';
 if (process.env.FLOW_LEGACY_GPU === '0') env.SAVE_NATIVE_GPU = '0';
 delete env.ELECTRON_RUN_AS_NODE;

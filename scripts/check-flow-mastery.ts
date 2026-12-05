@@ -126,7 +126,7 @@ assert.throws(() => parseMasteryShadowEvaluation({ ...badReference, evaluationId
 assert.equal(JSON.parse(buildMasteryShadowEvaluationRequest(directInput).userInput).assistance, 'independent');
 
 // The real persisted contract uses the existing transactional writer, then the usual vault/state readers.
-const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-flow-mastery-'));
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-flow-mastery-'));
 const vault = path.join(temp, 'vault'), stateDir = path.join(temp, 'user-state');
 await saveVaultSnapshot(vault, stateDir, second.notes);
 const md = new Map(await Promise.all((await fs.readdir(path.join(vault, 'notes'))).map(async name =>

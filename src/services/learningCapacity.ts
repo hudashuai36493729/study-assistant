@@ -13,7 +13,7 @@ export function personalWeeklyBudget(settings?: Partial<VaultSettings>): number 
 }
 /** Cache is only a UI default. Agent mutations use the live, hydrated settings port. */
 export function cachedCapacitySettings(): Partial<VaultSettings> {
-  try { return JSON.parse(globalThis.localStorage?.getItem('loginote_vault_settings_v1') || '{}'); } catch { return {}; }
+  try { return JSON.parse(globalThis.localStorage?.getItem('studyassistant_vault_settings_v1') || '{}'); } catch { return {}; }
 }
 export function planRootFor(note: NoteItem, notes: NoteItem[]): NoteItem | null {
   if (isReferenceProject(note)) return null;

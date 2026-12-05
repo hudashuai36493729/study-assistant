@@ -52,7 +52,7 @@ export class AuthService {
   private readonly verificationTtl:number;
   private readonly resetTtl:number;
   constructor(private readonly db:Database,config:AuthConfig,private readonly mailer:Mailer,private readonly clock:Clock=systemClock){
-    this.key=encryptionKey(config.encryptionKey);this.issuer=config.issuer||'LogiNote';
+    this.key=encryptionKey(config.encryptionKey);this.issuer=config.issuer||'StudyAssistant';
     this.sessionTtl=duration(config.sessionTtlMs,7*86400000);this.verificationTtl=duration(config.verificationTtlMs,24*60*MINUTE);this.resetTtl=duration(config.resetTtlMs,30*MINUTE);
   }
   private async issue(sql:Sql,accountId:string,purpose:MailMessage['purpose'],now:Date):Promise<{token:string;expiresAt:Date}> {

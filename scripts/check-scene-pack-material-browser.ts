@@ -16,7 +16,7 @@ const source = path.join(repository, 'examples/scene-packs/material-study');
 const output = path.join(repository, 'output/scene-pack-materials');
 await fs.mkdir(output, { recursive: true });
 const temporary = await fs.mkdtemp(path.join(output, 'browser-build-'));
-const modules = process.env.SCENE_BROWSER_MODULES || process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
+const modules = process.env.SCENE_BROWSER_MODULES || process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
 const { chromium } = createRequire(path.join(modules, 's2-material-browser.cjs'))('playwright');
 const errors: string[] = [], remote: string[] = [], served: string[] = [], modulePaths = new Set<string>();
 let browser: any, page: any, server: Awaited<ReturnType<typeof createServer>> | undefined, installed = true;

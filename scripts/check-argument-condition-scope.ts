@@ -23,7 +23,7 @@ import { createArgumentQuestionFrameService } from '../src/electron/rag/argument
 // visible. No old model response is repaired, and no semantic edge is inferred.
 const fetchBefore = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('Condition scope checks forbid network');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-condition-scope-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-condition-scope-'));
 const rootScopeId = 'synthetic-condition-scope-root';
 let checks = 0, fixtureNumber = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
@@ -191,6 +191,6 @@ try {
   globalThis.fetch = fetchBefore;
   const absolute = path.resolve(temporary);
   assert.equal(path.dirname(absolute), path.resolve(os.tmpdir()));
-  assert.ok(path.basename(absolute).startsWith('loginote-condition-scope-'));
+  assert.ok(path.basename(absolute).startsWith('studyassistant-condition-scope-'));
   await fs.rm(absolute, { recursive: true, force: true });
 }

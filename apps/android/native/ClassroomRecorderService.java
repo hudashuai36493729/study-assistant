@@ -1,4 +1,4 @@
-package app.loginote.mobile;
+package app.studyassistant.mobile;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -27,11 +27,11 @@ import java.util.UUID;
 
 /** User-started microphone foreground service. Capture survives Activity/WebView suspension. */
 public final class ClassroomRecorderService extends Service {
-    static final String START = "app.loginote.mobile.recorder.START";
-    static final String PAUSE = "app.loginote.mobile.recorder.PAUSE";
-    static final String RESUME = "app.loginote.mobile.recorder.RESUME";
-    static final String STOP = "app.loginote.mobile.recorder.STOP";
-    private static final String CHANNEL = "loginote_classroom_recording";
+    static final String START = "app.studyassistant.mobile.recorder.START";
+    static final String PAUSE = "app.studyassistant.mobile.recorder.PAUSE";
+    static final String RESUME = "app.studyassistant.mobile.recorder.RESUME";
+    static final String STOP = "app.studyassistant.mobile.recorder.STOP";
+    private static final String CHANNEL = "studyassistant_classroom_recording";
     private static final int NOTIFICATION_ID = 7301;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final Map<String, Result> PENDING = new HashMap<>();

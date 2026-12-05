@@ -20,8 +20,8 @@ try {
   await context.route('**/*', (route: any) => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
   await context.addInitScript((file: any) => {
     if (location.protocol !== 'http:') return;
-    if (!localStorage.getItem('loginote-personal-cognition-v1')) localStorage.setItem('loginote-personal-cognition-v1', JSON.stringify(file));
-    localStorage.setItem('loginote_vault_notes', '[]');
+    if (!localStorage.getItem('studyassistant-personal-cognition-v1')) localStorage.setItem('studyassistant-personal-cognition-v1', JSON.stringify(file));
+    localStorage.setItem('studyassistant_vault_notes', '[]');
   }, seed);
   const page = await context.newPage(), errors: string[] = [];
   page.on('pageerror', (error: Error) => errors.push(error.message));
@@ -33,7 +33,7 @@ try {
   assert.ok(await detail.getByText('共同支持依据（不表示每项单独充分）：', { exact: true }).first().isVisible());
   assert.equal(await page.getByLabel('节点类型', { exact: true }).count(), 0);
   const node = page.locator('.cm-node.selected');
-  const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('loginote-personal-cognition-v1')!));
+  const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('studyassistant-personal-cognition-v1')!));
   const before = await read();
   assert.equal(await detail.getByRole('button', { name: /更新这项理解|建立关联|删除这个认知块|编辑关系|删除关系/ }).count(), 0);
   await node.click({ button: 'right' });
@@ -82,7 +82,7 @@ try {
   assert.ok(await form.getByText('论证角色：主张 → 前提', { exact: true }).isVisible());
   await form.getByRole('button', { name: '确认更新理解', exact: true }).click();
   await detail.getByText('原始复盘论证结构 · 仅供溯源', { exact: true }).first().waitFor();
-  let saved = await page.evaluate(() => JSON.parse(localStorage.getItem('loginote-personal-cognition-v1')!));
+  let saved = await page.evaluate(() => JSON.parse(localStorage.getItem('studyassistant-personal-cognition-v1')!));
   assert.equal(saved.records[0].revisions.at(-1).branches[0].graph.nodes.find((n: any) => n.id === 'N6').role, 'premise');
   assert.deepEqual(saved.records[0].revisions.at(-1).branches[0].graph.flowStructure, source);
   assert.equal(saved.records[0].revisions.length, 2);
@@ -117,7 +117,7 @@ try {
   assert.ok(await dialog.getByText('论证角色：方法', { exact: true }).isVisible());
   await dialog.getByRole('button', { name: '确认保存变更', exact: true }).click();
   await dialog.waitFor({ state: 'hidden' });
-  saved = await page.evaluate(() => JSON.parse(localStorage.getItem('loginote-personal-cognition-v1')!));
+  saved = await page.evaluate(() => JSON.parse(localStorage.getItem('studyassistant-personal-cognition-v1')!));
   assert.equal(saved.records.length, 2);
   const added = saved.records[1].revisions.at(-1).branches[0].graph.nodes[0];
   assert.equal(added.role, 'method'); assert.equal(added.mainType, undefined);

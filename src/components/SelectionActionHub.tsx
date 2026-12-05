@@ -149,7 +149,7 @@ export const SelectionActionHub: React.FC<{
     document.addEventListener('keyup', showOnKeyboardSelection);
     window.addEventListener('scroll', close, true);
     window.addEventListener('resize', close);
-    window.addEventListener('loginote:knowledge-menu-open', close);
+    window.addEventListener('studyassistant:knowledge-menu-open', close);
     return () => {
       mounted.current = false;
       document.removeEventListener('mouseup', showFromSelection);
@@ -160,7 +160,7 @@ export const SelectionActionHub: React.FC<{
       document.removeEventListener('keyup', showOnKeyboardSelection);
       window.removeEventListener('scroll', close, true);
       window.removeEventListener('resize', close);
-      window.removeEventListener('loginote:knowledge-menu-open', close);
+      window.removeEventListener('studyassistant:knowledge-menu-open', close);
     };
   }, []);
 

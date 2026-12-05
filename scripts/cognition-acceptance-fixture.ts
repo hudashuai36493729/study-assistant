@@ -11,7 +11,7 @@ import type { CognitionMutation } from '../src/services/cognition/types';
 
 /** One fixture per process: production RAG services have process-scoped roots. */
 export async function createCognitionAcceptanceFixture() {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-cognition-acceptance-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-cognition-acceptance-'));
   const directory = path.join(root, 'user-state');
   const sourcePath = path.join(directory, COGNITION_FILE_NAME), indexPath = path.join(directory, COGNITION_INDEX_FILE_NAME);
   setDataRoot(root); setKnowledgeDataRoot(root); setModelsDir(path.resolve('models'));

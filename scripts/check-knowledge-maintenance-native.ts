@@ -10,7 +10,7 @@ import { compileElectron } from './build-electron.mjs';
 import { prepareElectronRuntime } from './start-electron.mjs';
 import { saveVaultNotesDelta } from '../src/electron/vaultNoteDelta';
 import type { NoteItem } from '../src/types';
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'knowledge-native.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'knowledge-native.cjs'))('playwright');
 const root = await fs.mkdtemp(path.resolve('build/knowledge-maintenance-native-'));
 const appRoot = path.join(root, 'app'), state = path.join(root, 'state'), at = '2026-11-02T00:00:00Z';
 await fs.mkdir(path.join(appRoot, 'dist-electron'), { recursive: true });
@@ -45,7 +45,7 @@ ipcMain.handle=(channel,handler)=>register(channel,async(event,...args)=>{
  if(channel==='llm:request'){const request=args[0];if(request.tools?.some(tool=>tool.name==='merge_knowledge_notes')){if(!merges++){return{content:'',toolCalls:[{id:'synthetic-merge',name:'merge_knowledge_notes',arguments:{sourceIds:['source-a','source-b'],targetTitle:'Agent合并极限'}}]};}return{content:'已合并指定知识点，保留项目正文。'};}return{content:JSON.stringify({intent:'general',confidence:1,reason:'笔记整理'})};}
  return handler(event,...args);
 });require(${JSON.stringify(path.resolve('scripts/note-save-native-bootstrap.cjs'))});`);
-const env: NodeJS.ProcessEnv = { ...process.env, LOGINOTE_SAVE_NATIVE_ROOT: root, LOGINOTE_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_GPU: '1' }; delete env.ELECTRON_RUN_AS_NODE;
+const env: NodeJS.ProcessEnv = { ...process.env, STUDYASSISTANT_SAVE_NATIVE_ROOT: root, STUDYASSISTANT_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_GPU: '1' }; delete env.ELECTRON_RUN_AS_NODE;
 const child = spawn(await prepareElectronRuntime(), [bootstrap, '--remote-debugging-port=0'], { env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
 let output = ''; child.stderr.on('data', bytes => output += bytes);
 const exited = new Promise<any>(resolve => child.once('exit', (code, signal) => resolve({ code, signal })));

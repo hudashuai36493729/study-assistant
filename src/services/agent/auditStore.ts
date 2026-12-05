@@ -106,7 +106,7 @@ export interface AgentHandoffAuditSummary {
   }>;
 }
 
-const STORAGE_KEY = 'loginote_agent_audit_v1';
+const STORAGE_KEY = 'studyassistant_agent_audit_v1';
 const MAX_RUNS = 100;
 const MAX_HANDOFF_EVENTS = 500;
 const RETENTION_MS = 180 * 24 * 60 * 60 * 1000;

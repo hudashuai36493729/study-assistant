@@ -38,12 +38,12 @@ const { SourceReference, readSourceEvidence } = await import('../src/components/
 
 let checks = 0;
 function pass(label: string) { checks++; console.log(`PASS ${label}`); }
-const temp = await mkdtemp(path.join(os.tmpdir(), 'loginote-textbook-web-'));
+const temp = await mkdtemp(path.join(os.tmpdir(), 'studyassistant-textbook-web-'));
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async () => { throw new Error('Live fetch forbidden'); };
 const storage = new Map<string, string>();
 Object.assign(globalThis, { localStorage: { getItem: (key: string) => storage.get(key) || null, setItem: (key: string, value: string) => storage.set(key, value) } });
-storage.set('loginote_llm_settings', JSON.stringify({ providers: [{ id: 'deepseek-default', name: '离线测试', apiType: 'ollama', baseUrl: 'http://127.0.0.1:11434', apiKey: '', models: ['fixture'], selectedModel: 'fixture', enabled: true, createdAt: '2026-10-01' }], defaultProviderId: 'deepseek-default', workflowBinding: {} }));
+storage.set('studyassistant_llm_settings', JSON.stringify({ providers: [{ id: 'deepseek-default', name: '离线测试', apiType: 'ollama', baseUrl: 'http://127.0.0.1:11434', apiKey: '', models: ['fixture'], selectedModel: 'fixture', enabled: true, createdAt: '2026-10-01' }], defaultProviderId: 'deepseek-default', workflowBinding: {} }));
 const text = '选择过载是选项数量增加后，在特定条件下决策更困难或满意度降低的现象。数量并非唯一条件，需要检查偏好清晰度、信息复杂度和时间压力。例子只用于说明检查方法，不表示任何确定的数量阈值。'.repeat(3);
 const html = `<!doctype html><html><head><meta name="description" content="FAKE_SNIPPET"></head><body><nav>NAV_GARBAGE</nav><article><h1>选择过载</h1><p>${text}</p><ul><li>先核对偏好</li><li>再检查条件</li></ul><table><tr><th>条件</th><th>判断</th></tr><tr><td>偏好明确</td><td>未必过载</td></tr></table><pre>if ready:\n    print("preserve indent")</pre><script>LEAK_SCRIPT</script><p hidden>HIDDEN</p></article><footer>FOOTER_GARBAGE</footer></body></html>`;
 const resource = { id: 'U1', title: '已筛选概念资料', url: 'https://example.org/choice', resourceType: 'article' };

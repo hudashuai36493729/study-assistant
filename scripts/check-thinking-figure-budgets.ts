@@ -27,7 +27,7 @@ const glm: LlmProvider = { id: 'synthetic-figure-glm', name: 'Synthetic GLM', ap
 const deepseek: LlmProvider = { ...glm, id: 'synthetic-figure-deepseek', name: 'Synthetic DeepSeek',
   baseUrl: 'https://api.deepseek.com/v1', models: ['deepseek-flash'], selectedModel: 'deepseek-flash' };
 let settings: LlmSettings = { providers: [glm], defaultProviderId: glm.id, workflowBinding: {} };
-const memory = new Map([['loginote_llm_settings', JSON.stringify(settings)]]);
+const memory = new Map([['studyassistant_llm_settings', JSON.stringify(settings)]]);
 const policy = defaultTextbookModelPolicy();
 const providers = { 'textbook-blueprint': glm, 'textbook-chapter': glm, 'textbook-quality': glm };
 const approvals = new Map<string, { allowCloud: boolean; providerHash: string; modelPolicy: typeof policy;

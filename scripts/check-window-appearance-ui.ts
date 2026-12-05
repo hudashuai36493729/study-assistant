@@ -110,6 +110,6 @@ for (const entry of ['src/resourceWorkbenchMain.tsx', 'src/argumentEditorMain.ts
   assert.ok(text.indexOf('connectWindowAppearance(') < text.indexOf('createRoot('));
   assert.match(text, /addEventListener\('pagehide', stopAppearance, \{ once: true \}\)/);
 }
-assert.match(readFileSync('src/electron/resourceBrowser.ts', 'utf8'), /additionalArguments: \[`--loginote-theme=\$\{resourceWorkbenchTheme\}`\]/);
-assert.match(main, /additionalArguments: windowThemeReady \? \[`--loginote-theme=\$\{currentWindowTheme\}`\] : \[\]/);
+assert.match(readFileSync('src/electron/resourceBrowser.ts', 'utf8'), /additionalArguments: \[`--studyassistant-theme=\$\{resourceWorkbenchTheme\}`\]/);
+assert.match(main, /additionalArguments: windowThemeReady \? \[`--studyassistant-theme=\$\{currentWindowTheme\}`\] : \[\]/);
 console.log('PASS window appearance: synchronous preload theme, live cross-window updates, stale read/unmount guards, single owner, semantic background and initial settings preservation (memory-only)');

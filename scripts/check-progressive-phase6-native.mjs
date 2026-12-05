@@ -13,7 +13,7 @@ import { writeTextbookRegion } from '../src/services/textbook/noteContent.ts';
 // Production Electron/main/preload/renderer and disk, isolated data only.
 // SSE is deterministic and all networking is blocked: this proves workflow,
 // persistence and failure handling, not the quality of an actual model's prose.
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'progressive-phase1-check.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'progressive-phase1-check.cjs'))('playwright');
 const pressure = !process.argv.includes('--baseline') && process.env.PHASE6_PRESSURE !== '0';
 const root = await fsp.mkdtemp(path.resolve('build/progressive-phase6-' + (pressure ? 'parallel-' : 'baseline-')));
 const appRoot = path.join(root, 'app'), state = path.join(root, 'state');
@@ -123,7 +123,7 @@ let child, browser, page, fd, exitPromise;
 async function launch() {
   const logFile = path.join(root, `process-${++proof.rendererRestarts}.log`);
   fd = fs.openSync(logFile, 'w');
-  const env = { ...process.env, LOGINOTE_SAVE_NATIVE_ROOT: root, LOGINOTE_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_REAL_DIALOG: 'auto' };
+  const env = { ...process.env, STUDYASSISTANT_SAVE_NATIVE_ROOT: root, STUDYASSISTANT_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_REAL_DIALOG: 'auto' };
   delete env.ELECTRON_RUN_AS_NODE;
   child = spawn(runtime, [bootstrap, '--remote-debugging-port=0'], { cwd: process.cwd(), env, windowsHide: true, stdio: ['ignore', fd, fd] });
   exitPromise = new Promise(resolve => child.once('exit', (code, signal) => resolve({ code, signal })));
@@ -198,7 +198,7 @@ try {
   let noteIndex;
   if(pressure){
     const upload=await page.evaluate(file=>window.electronAPI.ragDocs.upload([file]),path.join(root,'inputs/pressure-document.md'));assert.ok(upload.ok);proof.documentId=upload.documents[0].id;
-    const boundRoot={...parent,resources:[{title:'并行资料',kind:'local',url:'loginote-document://'+proof.documentId,documentId:proof.documentId,indexable:true}]};
+    const boundRoot={...parent,resources:[{title:'并行资料',kind:'local',url:'studyassistant-document://'+proof.documentId,documentId:proof.documentId,indexable:true}]};
     await page.evaluate(delta=>window.electronAPI.vault.saveNotesDelta(delta),{upserts:[{before:parent,note:boundRoot}],removed:[]});
     await control6({op:'refresh-resources',noteId:parent.id,resources:boundRoot.resources,updatedAt:parent.updatedAt});await new Promise(r=>setTimeout(r,300));
     await page.evaluate(id=>{window.phase6NoteIndex=window.electronAPI.noteRag.index({id}).then(()=>({ok:true}),error=>({ok:false,error:String(error)}));},knowledge.id);

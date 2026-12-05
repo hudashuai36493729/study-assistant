@@ -4,7 +4,7 @@ import { isRestorableAgentRunCheckpoint } from './runtime/checkpoint';
 import { isAgentApprovalBinding } from './approvalBinding';
 import { ABSOLUTE_MAX_AGENT_TOOL_ROUNDS, ABSOLUTE_MAX_AGENT_TOOL_CALLS, normalizeAgentExecutionMode, normalizeAgentToolCallLimit, resolveAgentExecutionPolicy } from './executionPolicy';
 
-const STORAGE_KEY = 'loginote_agent_checkpoints_v1';
+const STORAGE_KEY = 'studyassistant_agent_checkpoints_v1';
 const MAX_FILE_CHARS = 512_000;
 const MAX_MESSAGE_CHARS = 16_000;
 const SENSITIVE_KEY = /api.?key|token|password|secret|authorization|cookie/i;

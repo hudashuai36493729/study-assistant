@@ -36,7 +36,7 @@ async function resolveDataRoot(): Promise<string> {
   const explicit = argumentValue('--data-root');
   if (explicit) return path.resolve(explicit);
   const config = await readJson<{ dataRoot: string }>(
-    path.join(os.homedir(), '.logi-note', 'storage-config.json'),
+    path.join(os.homedir(), '.study-assistant', 'storage-config.json'),
   );
   return config.dataRoot;
 }

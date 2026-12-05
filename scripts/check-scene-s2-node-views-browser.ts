@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { createServer } from 'vite';
 import { s2BrowserIsolationConfig } from './vite-s2-browser.config';
 
-const modules = process.env.SCENE_BROWSER_MODULES || process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
+const modules = process.env.SCENE_BROWSER_MODULES || process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
 const { chromium } = createRequire(path.join(modules, 's2-node-views.cjs'))('playwright');
 const entry = '/scripts/fixtures/s2-node-views-browser.html', output = path.resolve('output/scene-s2-node-views');
 const config = s2BrowserIsolationConfig();

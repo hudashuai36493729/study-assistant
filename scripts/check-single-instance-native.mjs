@@ -18,7 +18,7 @@ await fs.writeFile(path.join(fixture, 'single-instance.cjs'), compiled.outputFil
 const bootstrap = path.join(fixture, 'bootstrap.cjs');
 await fs.writeFile(bootstrap, `
 const fs=require('node:fs'),path=require('node:path'),{app,BrowserWindow}=require('electron');
-const root=${JSON.stringify(fixture)},role=process.env.LOGINOTE_SINGLE_INSTANCE_TEST_ROLE;
+const root=${JSON.stringify(fixture)},role=process.env.STUDYASSISTANT_SINGLE_INSTANCE_TEST_ROLE;
 if(!/^run-[0-9]+$/.test(role||''))throw Error('Invalid synthetic role');
 app.setPath('userData',path.join(root,'isolated-profile'));
 const log=(type,extra={})=>fs.appendFileSync(path.join(root,'events.jsonl'),JSON.stringify({type,role,pid:process.pid,...extra})+'\\n');
@@ -43,7 +43,7 @@ if(instance.primary){
 const runtime = await prepareElectronRuntime();
 const processes = [];
 const launch = role => {
-  const env = { ...process.env, LOGINOTE_SINGLE_INSTANCE_TEST_ROLE: role }; delete env.ELECTRON_RUN_AS_NODE;
+  const env = { ...process.env, STUDYASSISTANT_SINGLE_INSTANCE_TEST_ROLE: role }; delete env.ELECTRON_RUN_AS_NODE;
   const child = spawn(runtime, [bootstrap], { env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
   let output = '';
   child.stdout.on('data', value => { output += value; }); child.stderr.on('data', value => { output += value; });

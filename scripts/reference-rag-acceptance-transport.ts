@@ -71,7 +71,7 @@ function answerConfig(provider: LlmProvider, fingerprint: string): ArgumentRefer
 export async function loadReferenceRagAcceptanceModels(): Promise<ReferenceRagAcceptanceModels> {
   if (!process.argv.includes('--execute') || !process.argv.includes('--allow-cloud')) fail('configuration_read_not_authorized');
   try {
-    const anchorPath = path.join(os.homedir(), '.logi-note', 'storage-config.json');
+    const anchorPath = path.join(os.homedir(), '.study-assistant', 'storage-config.json');
     const anchorBytes = await regularBytes(anchorPath), anchor = JSON.parse(anchorBytes.toString('utf8'));
     if (!anchor || typeof anchor.dataRoot !== 'string' || !path.isAbsolute(anchor.dataRoot)) fail('configuration_unavailable');
     const roots = { dataRoot: anchor.dataRoot, vaultRoot: path.join(anchor.dataRoot, 'vault'), userStateDir: path.join(anchor.dataRoot, 'user-state') };

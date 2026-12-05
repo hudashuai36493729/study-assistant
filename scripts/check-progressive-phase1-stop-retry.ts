@@ -73,7 +73,7 @@ controller.dispose();
 
 const payloads: any[] = [];
 const cache = new Map<string, string>();
-cache.set('loginote_llm_settings', JSON.stringify({ defaultProviderId: 'deepseek-default', workflowBinding: {}, providers: [{
+cache.set('studyassistant_llm_settings', JSON.stringify({ defaultProviderId: 'deepseek-default', workflowBinding: {}, providers: [{
   id: 'deepseek-default', name: 'Test provider', apiType: 'openai-compatible', baseUrl: 'https://example.invalid',
   apiKey: '', selectedModel: 'fixture-model', models: ['fixture-model'], enabled: true, createdAt: at,
 }] }));

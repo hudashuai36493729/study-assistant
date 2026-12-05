@@ -9,7 +9,7 @@ import os from 'node:os';
 import https from 'node:https';
 import net from 'node:net';
 
-app.setPath('userData', process.env.LOGINOTE_BROWSER_TEST_STATE!);
+app.setPath('userData', process.env.STUDYASSISTANT_BROWSER_TEST_STATE!);
 app.on('window-all-closed', () => {});
 const text = '心理账户是对金钱进行分类与记账的心理过程。它不意味着钱的客观价值改变，而是说明人们可能按账户标签作出不同判断。核对案例时必须保留情境条件，不把假设例子当作实证数据。'.repeat(3);
 const target = 'https://8.8.8.8/approved-lesson';
@@ -17,7 +17,7 @@ let checks = 0; const pass = (label: string) => { checks++; console.log(`PASS ${
 async function main() {
   await app.whenReady();
   let staleSession: Electron.Session | undefined, writes = 0, fixtureMode = 'dynamic'; const destinations: string[] = [];
-  const fixture = https.createServer({ key: await readFile(process.env.LOGINOTE_BROWSER_TEST_KEY!), cert: await readFile(process.env.LOGINOTE_BROWSER_TEST_CERT!) }, (request, response) => {
+  const fixture = https.createServer({ key: await readFile(process.env.STUDYASSISTANT_BROWSER_TEST_KEY!), cert: await readFile(process.env.STUDYASSISTANT_BROWSER_TEST_CERT!) }, (request, response) => {
     if (request.method !== 'GET') writes++;
     if (request.url === '/api/body') { response.writeHead(200, { 'Content-Type': 'application/json' }); response.end(JSON.stringify({ text })); return; }
     if (request.url === '/slow-script') { const timer = setTimeout(() => { response.writeHead(200, { 'Content-Type': 'text/javascript' }); response.end(''); }, 5000); response.once('close', () => clearTimeout(timer)); return; }
@@ -93,7 +93,7 @@ async function main() {
   pass('已提交 DOM 后页面停止加载，仍只校验当前批准 URL 的稳定实际正文，不因附属加载中断丢弃可读来源');
   } finally { fixture.closeAllConnections(); await new Promise<void>(resolve => fixture.close(() => resolve())); }
   if (process.argv.includes('--live')) {
-    const anchor = JSON.parse(await readFile(path.join(os.homedir(), '.logi-note', 'storage-config.json'), 'utf8'));
+    const anchor = JSON.parse(await readFile(path.join(os.homedir(), '.study-assistant', 'storage-config.json'), 'utf8'));
     const metadata = JSON.parse(await readFile(path.join(anchor.dataRoot, 'vault', 'metadata.json'), 'utf8'));
     const urls = [...new Set(Object.values(metadata.notesMeta).flatMap((raw: any) => (raw.resources || [])
       .filter((item: any) => !item.documentId && /https?:\/\/baike\.baidu\.com\//u.test(item.url || '')).map((item: any) => item.url)))] as string[];
@@ -130,7 +130,7 @@ async function main() {
       const result = { url, directChars, directError, browserChars, browserError, browserResponses, browserEvents, milliseconds: Date.now() - start };
       results.push(result); console.log(JSON.stringify(result));
     }
-    const directory = path.join(process.env.LOGINOTE_BROWSER_TEST_ROOT!, 'data', 'textbook-browser-tests', new Date().toISOString().replace(/[:.]/gu, '-'));
+    const directory = path.join(process.env.STUDYASSISTANT_BROWSER_TEST_ROOT!, 'data', 'textbook-browser-tests', new Date().toISOString().replace(/[:.]/gu, '-'));
     await mkdir(directory, { recursive: true }); await writeFile(path.join(directory, 'results.json'), JSON.stringify({ method: 'same bound URL, direct versus unique anonymous Chromium; no LLM/search/user vault writes', results }, null, 2));
     console.log(`REPORT ${path.join(directory, 'results.json')}`);
   }

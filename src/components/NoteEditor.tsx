@@ -1858,7 +1858,7 @@ export const NoteEditor: React.FC<NoteEditorProps> = ({
             onClick={(e) => e.stopPropagation()}
             onMouseDown={(e) => e.stopPropagation()}
           >
-            {communityWebsiteUrl()&&window.electronAPI?.community&&<button type="button" role="menuitem" className="note-editor-more-item" onClick={()=>{closeMoreMenu();onUpdateNote({...note,content:latestContentRef.current});window.dispatchEvent(new CustomEvent('loginote:community-share',{detail:{noteId:note.id}}));}}><span>分享到社区</span></button>}
+            {communityWebsiteUrl()&&window.electronAPI?.community&&<button type="button" role="menuitem" className="note-editor-more-item" onClick={()=>{closeMoreMenu();onUpdateNote({...note,content:latestContentRef.current});window.dispatchEvent(new CustomEvent('studyassistant:community-share',{detail:{noteId:note.id}}));}}><span>分享到社区</span></button>}
             <button
               type="button"
               role="menuitem"

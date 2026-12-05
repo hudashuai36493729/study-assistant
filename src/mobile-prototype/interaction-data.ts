@@ -24,7 +24,7 @@ export function initialState(): State {
     { id: 'sample-recap', title: '关于主动回忆的理解', at: new Date(Date.now() - 86400000).toISOString(), duration: 0, kind: '复述', segments: [{ id: 's3', time: 0, text: '复述让我发现了理解中的空白。先尝试回忆，再回看资料。' }], photos: [] },
   ] };
 }
-const KEY = 'loginote.interactions.v2';
+const KEY = 'studyassistant.interactions.v2';
 export function loadState(): { state: State; error: string; damaged?: string } {
   let raw: string | null = null;
   try {
@@ -60,7 +60,7 @@ export function persistState(state: State, damaged?: string) {
 let database: Promise<IDBDatabase> | undefined;
 function db() {
   return database ||= new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open('loginote-interaction-media', 1);
+    const request = indexedDB.open('studyassistant-interaction-media', 1);
     request.onupgradeneeded = () => request.result.createObjectStore('media');
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => { database = undefined; reject(request.error); };

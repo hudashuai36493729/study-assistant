@@ -20,7 +20,7 @@ const deferred = () => {
   let resolve!: () => void;
   const promise = new Promise<void>(yes => { resolve = yes; }); return { promise, resolve };
 };
-const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-cleanup-recovery-'));
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-cleanup-recovery-'));
 const note = (id: string): NoteItem => ({ id, title: id, noteType: 'knowledge', content: `合成原文：${id}`,
   tags: [], links: [], backlinks: [], dueDates: [], createdAt: '2026-10-23T00:00:00Z', updatedAt: '2026-10-23T00:00:00Z' });
 const a = note('a'), b = note('b'), keep = note('keep');
@@ -252,6 +252,6 @@ try {
 
   console.log(`Note cleanup recovery passed (${checks} groups; isolated synthetic disk and native-handler fixtures only).`);
 } finally {
-  assert.ok(path.resolve(temp).startsWith(path.resolve(os.tmpdir()) + path.sep + 'loginote-cleanup-recovery-'));
+  assert.ok(path.resolve(temp).startsWith(path.resolve(os.tmpdir()) + path.sep + 'studyassistant-cleanup-recovery-'));
   await fs.rm(temp, { recursive: true, force: true });
 }

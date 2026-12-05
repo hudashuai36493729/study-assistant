@@ -186,7 +186,7 @@ try {
   globalThis.fetch = originalFetch;
   if (priorWindow) Object.defineProperty(globalThis, 'window', priorWindow); else Reflect.deleteProperty(globalThis, 'window');
 }
-const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-cognition-editing-'));
+const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-cognition-editing-'));
 try {
   let stored: CognitionFile = await loadCognition(directory);
   for (const record of cognitionManagementFixture().records) {

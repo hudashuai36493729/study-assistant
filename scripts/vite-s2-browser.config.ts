@@ -144,7 +144,7 @@ export function s2BrowserIsolationConfig(onModule?: (id: string) => void): UserC
     server: { host: '127.0.0.1', port: S2_BROWSER_PORT, strictPort: true, hmr: false, watch: null, open: false,
       cors: false, allowedHosts: ['127.0.0.1'], proxy: undefined,
       fs: { strict: true, allow: [path.join(repo, 'src'), path.join(repo, 'node_modules'), path.join(repo, 'scripts/fixtures')],
-        deny: ['.env', '.env.*', '**/.git/**', '**/.ui-preview/**', '**/.logi-note/**'] } },
+        deny: ['.env', '.env.*', '**/.git/**', '**/.ui-preview/**', '**/.study-assistant/**'] } },
     optimizeDeps: { entries: [path.join(repo, S2_BROWSER_ENTRY.slice(1))],
       include: ['react', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime', '@xyflow/react'] },
     build: { emptyOutDir: false, rollupOptions: { input: path.join(repo, S2_BROWSER_ENTRY.slice(1)) } },

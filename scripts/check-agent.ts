@@ -2883,7 +2883,7 @@ assert.equal(confirmedWorkbenchMutation.summary.localResourceCount, 1);
 assert.equal(confirmedProjectResources.some((resource) => resource.url === 'https://example.com/private-arrays'), true,
   '用户明确确认的受限/非免费资源不应再被 Agent 自动推荐门禁拦截');
 assert.equal(confirmedProjectResources.some((resource) => resource.documentId === 'doc-arrays-pdf'
-  && resource.url === 'loginote-document://doc-arrays-pdf'), true);
+  && resource.url === 'studyassistant-document://doc-arrays-pdf'), true);
 const automaticSelection = selectResourcesForAutomaticCollection([
   {
     title: '数组 PDF 公开讲义', url: 'https://good.example/arrays.pdf', kind: 'online',

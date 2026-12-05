@@ -11,7 +11,7 @@ import { assertInstallerOutputIntegrity } from './installer-output-integrity.mjs
 const [executableInput, parentInput] = process.argv.slice(2);
 assert.ok(executableInput && parentInput, 'Usage: node scripts/check-installed-startup.mjs <installed.exe> <evidence-parent>');
 const executable = await fs.realpath(executableInput);
-assert.equal(path.basename(executable).toLowerCase(), 'loginote.exe');
+assert.equal(path.basename(executable).toLowerCase(), 'studyassistant.exe');
 await assertInstallerOutputIntegrity([executable]);
 const parent = await fs.realpath(parentInput);
 const root = await fs.mkdtemp(path.join(parent, 'installed-startup-'));
@@ -20,15 +20,15 @@ const dataRoot = path.join(root, 'synthetic-data');
 const temporary = path.join(root, 'temporary');
 const roaming = path.join(profile, 'AppData/Roaming');
 const local = path.join(profile, 'AppData/Local');
-for (const directory of [path.join(profile, '.logi-note'), dataRoot, temporary, roaming, local]) await fs.mkdir(directory, { recursive: true });
-await fs.writeFile(path.join(profile, '.logi-note/storage-config.json'), JSON.stringify({ dataRoot }));
+for (const directory of [path.join(profile, '.study-assistant'), dataRoot, temporary, roaming, local]) await fs.mkdir(directory, { recursive: true });
+await fs.writeFile(path.join(profile, '.study-assistant/storage-config.json'), JSON.stringify({ dataRoot }));
 let chromium;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); }
 catch {
-  const moduleDirectory = process.env.LOGINOTE_PLAYWRIGHT_MODULES
+  const moduleDirectory = process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES
     || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
   try { ({ chromium } = createRequire(path.join(moduleDirectory, 'package.json'))('playwright')); }
-  catch { throw new Error('Installed startup acceptance requires a development Playwright runtime; set LOGINOTE_PLAYWRIGHT_MODULES to its node_modules directory. Packaging itself does not require it.'); }
+  catch { throw new Error('Installed startup acceptance requires a development Playwright runtime; set STUDYASSISTANT_PLAYWRIGHT_MODULES to its node_modules directory. Packaging itself does not require it.'); }
 }
 const proof = { executable, root, dataRoot, launches: [], ok: false };
 const env = Object.fromEntries(['SystemRoot', 'WINDIR', 'PATH', 'PATHEXT', 'COMSPEC', 'NUMBER_OF_PROCESSORS', 'PROCESSOR_ARCHITECTURE']

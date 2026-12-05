@@ -16,7 +16,7 @@ import type { NoteItem, UploadedDocument } from '../src/types.ts';
 // All files are disposable, synthetic fixtures. No configured vault, cloud, model or production data.
 const fetchBefore = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('Network forbidden in learning-scope checks');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-argument-learning-scope-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-argument-learning-scope-'));
 const rootsFor = (dataRoot: string) => ({ dataRoot, vaultRoot: path.join(dataRoot, 'vault'), userStateDir: path.join(dataRoot, 'user-state') });
 const rootA = rootsFor(path.join(temporary, 'A')), rootB = rootsFor(path.join(temporary, 'B'));
 let checks = 0;
@@ -255,6 +255,6 @@ try {
   globalThis.fetch = fetchBefore;
   const checked = path.resolve(temporary);
   assert.equal(path.dirname(checked), path.resolve(os.tmpdir()));
-  assert.ok(path.basename(checked).startsWith('loginote-argument-learning-scope-'));
+  assert.ok(path.basename(checked).startsWith('studyassistant-argument-learning-scope-'));
   await fs.rm(checked, { recursive: true, force: true });
 }

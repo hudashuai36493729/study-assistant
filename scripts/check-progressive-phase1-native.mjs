@@ -12,7 +12,7 @@ import { writeTextbookRegion } from '../src/services/textbook/noteContent.ts';
 // Production Electron/main/preload/renderer and disk, isolated data only.
 // SSE is deterministic and all networking is blocked: this proves workflow,
 // persistence and failure handling, not the quality of an actual model's prose.
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'progressive-phase1-check.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'progressive-phase1-check.cjs'))('playwright');
 const root = await fsp.mkdtemp(path.resolve('build/progressive-phase1-native-'));
 const appRoot = path.join(root, 'app'), state = path.join(root, 'state');
 await fsp.writeFile(path.join(root, 'ipc.jsonl'), '');
@@ -100,7 +100,7 @@ let child, browser, page, fd, exitPromise;
 async function launch() {
   const logFile = path.join(root, `process-${++proof.rendererRestarts}.log`);
   fd = fs.openSync(logFile, 'w');
-  const env = { ...process.env, LOGINOTE_SAVE_NATIVE_ROOT: root, LOGINOTE_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_REAL_DIALOG: 'auto' };
+  const env = { ...process.env, STUDYASSISTANT_SAVE_NATIVE_ROOT: root, STUDYASSISTANT_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_REAL_DIALOG: 'auto' };
   delete env.ELECTRON_RUN_AS_NODE;
   child = spawn(runtime, [bootstrap, '--remote-debugging-port=0'], { cwd: process.cwd(), env, windowsHide: true, stdio: ['ignore', fd, fd] });
   exitPromise = new Promise(resolve => child.once('exit', (code, signal) => resolve({ code, signal })));

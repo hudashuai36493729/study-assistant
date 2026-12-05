@@ -9,7 +9,7 @@ import { searchNotes } from '../src/electron/noteRag.ts';
 // Mock embeddings and synthetic temporary index only; no real note root or model load.
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('No network allowed in scoped note search checks');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-argument-note-scope-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-argument-note-scope-'));
 let checks = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
 function vector(cosine = 1): number[] {
@@ -87,6 +87,6 @@ try {
 } finally {
   globalThis.fetch = originalFetch;
   assert.equal(path.dirname(path.resolve(temporary)), path.resolve(os.tmpdir()));
-  assert.ok(path.basename(temporary).startsWith('loginote-argument-note-scope-'));
+  assert.ok(path.basename(temporary).startsWith('studyassistant-argument-note-scope-'));
   await fs.rm(temporary, { recursive: true, force: true });
 }

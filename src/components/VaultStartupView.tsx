@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { AlertTriangle, Loader2, RefreshCw } from 'lucide-react';
 import { WindowControls } from './WindowControls';
-import { LogiNoteLogoMark } from './LogiNoteLogo';
+import { StudyAssistantLogoMark } from './StudyAssistantLogo';
 import type { VaultStartupState } from './useVaultStartup';
 
 export function VaultStartupView({ status, error, onRetry }: VaultStartupState & { onRetry: () => void }) {
@@ -15,7 +15,7 @@ export function VaultStartupView({ status, error, onRetry }: VaultStartupState &
   const failed = status === 'error';
   return <section className="vault-startup">
     <header className="vault-startup-header app-drag-region">
-      <span><LogiNoteLogoMark className="vault-startup-logo" /> LogiNote</span>
+      <span><StudyAssistantLogoMark className="vault-startup-logo" /> 学习助手</span>
       <WindowControls />
     </header>
     <main className="vault-startup-main">

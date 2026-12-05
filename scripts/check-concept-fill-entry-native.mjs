@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { compileElectron, electronFiles } from './build-electron.mjs';
 import { prepareElectronRuntime } from './start-electron.mjs';
 
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'concept-entry.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'concept-entry.cjs'))('playwright');
 await fsp.mkdir('build', { recursive: true });
 const root = await fsp.mkdtemp(path.resolve('build/concept-fill-entry-native-'));
 const appRoot = path.join(root, 'app'), state = path.join(root, 'state');
@@ -77,7 +77,7 @@ async function openConcept(id) {
 }
 async function generate() { await dialog().getByRole('button', { name: '检索并生成', exact: true }).click(); await dialog().getByRole('button', { name: '确认写入笔记', exact: true }).waitFor(); await until(() => dialog().getByRole('button', { name: '确认写入笔记', exact: true }).isEnabled(), Boolean, 'generated draft'); }
 try {
-  const processFile = path.join(root, 'process.log'); fd = fs.openSync(processFile, 'w'); const env = { ...process.env, LOGINOTE_SAVE_NATIVE_ROOT: root, SAVE_NATIVE_REAL_DIALOG: 'auto' }; delete env.ELECTRON_RUN_AS_NODE; delete env.NODE_OPTIONS;
+  const processFile = path.join(root, 'process.log'); fd = fs.openSync(processFile, 'w'); const env = { ...process.env, STUDYASSISTANT_SAVE_NATIVE_ROOT: root, SAVE_NATIVE_REAL_DIALOG: 'auto' }; delete env.ELECTRON_RUN_AS_NODE; delete env.NODE_OPTIONS;
   child = spawn(executable, [bootstrap, '--remote-debugging-port=0'], { cwd: process.cwd(), env, windowsHide: true, stdio: ['ignore', fd, fd] }); exited = new Promise(resolve => child.once('exit', (code, signal) => resolve({ code, signal })));
   const endpoint = await until(async () => { const log = await fsp.readFile(processFile, 'utf8'); if (child.exitCode !== null) throw Error(log.slice(-2000)); return log.match(/DevTools listening on (ws:\/\/[^\s]+)/u)?.[1]; }, Boolean, 'native startup', 40000);
   browser = await chromium.connectOverCDP(endpoint); page = browser.contexts()[0].pages()[0]; page.setDefaultTimeout(15000); page.on('pageerror', error => proof.errors.push(error.message));

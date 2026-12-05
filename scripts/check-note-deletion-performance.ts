@@ -31,7 +31,7 @@ const vector = () => [1, ...Array<number>(383).fill(0)];
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
 const originalIndexedDb = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB');
 const setApi = (api: unknown) => Object.defineProperty(globalThis, 'window', { configurable: true, value: { electronAPI: { noteRag: api } } });
-const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-delete-regression-'));
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-delete-regression-'));
 const source = await fs.readFile('src/App.tsx', 'utf8');
 const ast = ts.createSourceFile('App.tsx', source, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TSX);
 const nodes: ts.Node[] = [];
@@ -227,6 +227,6 @@ try {
 } finally {
   if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow); else Reflect.deleteProperty(globalThis, 'window');
   if (originalIndexedDb) Object.defineProperty(globalThis, 'indexedDB', originalIndexedDb); else Reflect.deleteProperty(globalThis, 'indexedDB');
-  assert.ok(path.resolve(temp).startsWith(path.resolve(os.tmpdir()) + path.sep + 'loginote-delete-regression-'));
+  assert.ok(path.resolve(temp).startsWith(path.resolve(os.tmpdir()) + path.sep + 'studyassistant-delete-regression-'));
   await fs.rm(temp, { recursive: true, force: true });
 }

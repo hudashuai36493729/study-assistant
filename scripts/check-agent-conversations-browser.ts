@@ -97,7 +97,7 @@ try {
   await more.click(); await page.getByRole('button', { name: '查看收起的对话' }).click(); await page.getByRole('button', { name: '恢复：教材修订' }).click();
   assert.equal(await page.getByRole('tab').count(), 2);
   await page.getByRole('tab', { name: '认知校订', exact: true }).click();
-  await page.waitForFunction(() => JSON.parse(localStorage.getItem('loginote_agent_sessions_v1') || '{}').conversations?.activeId !== 'default');
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('studyassistant_agent_sessions_v1') || '{}').conversations?.activeId !== 'default');
   await page.waitForTimeout(500); await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByText('完成：认知任务二', { exact: true }).waitFor();
   assert.equal(await page.getByRole('tab').count(), 2); assert.equal(await page.evaluate(() => (window as any).__conversationCalls?.length || 0), 0, 'restart must not replay requests');
@@ -125,7 +125,7 @@ try {
   assert(!JSON.stringify(followup.history).includes('认知任务二'));
   await finish('这个教材接下来怎么读');
   await page.waitForFunction(() => {
-    const file = JSON.parse(localStorage.getItem('loginote_agent_sessions_v1') || '{}');
+    const file = JSON.parse(localStorage.getItem('studyassistant_agent_sessions_v1') || '{}');
     const session = file.sessions?.[file.conversations?.activeId];
     return session?.contextVersion === 1 && session.previousMessages?.some((message: any) => message.content.includes('认知任务二'))
       && session.messages?.some((message: any) => message.content.includes('这个教材接下来怎么读'));
@@ -147,15 +147,15 @@ try {
   // Existing installations may have already persisted a mixed history under
   // the new object's key. Legacy records must be view-only after migration.
   await page.waitForFunction(() => {
-    const file = JSON.parse(localStorage.getItem('loginote_agent_sessions_v1') || '{}');
+    const file = JSON.parse(localStorage.getItem('studyassistant_agent_sessions_v1') || '{}');
     return file.sessions?.[file.conversations?.activeId]?.messages?.some((message: any) => message.content.includes('检查这个项目的教材状态'));
   });
   await page.evaluate(() => {
-    const file = JSON.parse(localStorage.getItem('loginote_agent_sessions_v1')!);
+    const file = JSON.parse(localStorage.getItem('studyassistant_agent_sessions_v1')!);
     const session = file.sessions[file.conversations.activeId]; delete session.contextVersion;
     session.activeSkillId = 'personalized-textbook';
     session.messages.push({ role: 'assistant', content: '旧项目遗留状态：三章教材已完成，OLD_JOB_A 不应带入新请求。' });
-    localStorage.setItem('loginote_agent_sessions_v1', JSON.stringify(file));
+    localStorage.setItem('studyassistant_agent_sessions_v1', JSON.stringify(file));
   });
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByText('旧项目遗留状态：三章教材已完成，OLD_JOB_A 不应带入新请求。', { exact: true }).waitFor();

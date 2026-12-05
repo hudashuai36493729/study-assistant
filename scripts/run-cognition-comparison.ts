@@ -18,7 +18,7 @@ async function main() {
   console.log(JSON.stringify(preflight));
   if (!args.includes('--execute')) return; // Dry run never reads credentials or contacts a provider.
 
-  const anchor = JSON.parse(await readFile(path.join(os.homedir(), '.logi-note/storage-config.json'), 'utf8'));
+  const anchor = JSON.parse(await readFile(path.join(os.homedir(), '.study-assistant/storage-config.json'), 'utf8'));
   if (typeof anchor.dataRoot !== 'string' || !anchor.dataRoot) throw new Error('Missing configured data root');
   const settings: LlmSettings = JSON.parse(await readFile(path.join(anchor.dataRoot, 'user-state/llm.json'), 'utf8')).settings;
   const providerId = settings.workflowBinding['agent-personalized-qa'] || settings.defaultProviderId;

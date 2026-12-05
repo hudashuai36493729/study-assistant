@@ -1,4 +1,4 @@
-# LogiNote 移动端 · 第一阶段交付
+# StudyAssistant 移动端 · 第一阶段交付
 
 最近更新：2026-11-07。范围：产品方案、同步架构、官方规则与开源参考、可操作原型，以及 Android 首版调试安装包。真实私人同步、AI 服务和商店发布尚未完成。
 
@@ -12,7 +12,7 @@ Android 使用本机入口，已接入原生课堂录音、通知控制、系统
 
 ## 查看原型
 
-已启动的本机地址：[LogiNote 移动端原型](http://127.0.0.1:5182/design/mobile-prototype/index.html)。该服务只监听本机，不是手机可直接访问的公网服务；浏览器可以调整窄屏查看移动布局。
+已启动的本机地址：[StudyAssistant 移动端原型](http://127.0.0.1:5182/design/mobile-prototype/index.html)。该服务只监听本机，不是手机可直接访问的公网服务；浏览器可以调整窄屏查看移动布局。
 
 在项目根目录重新构建和启动：
 
@@ -37,7 +37,7 @@ node node_modules/vite/bin/vite.js preview --config scripts/vite-mobile-prototyp
 - **我的**：基础账号、仅展示已收藏资料的收藏入口、同步说明与隐私入口。收藏阅读返回原收藏列表。该页视觉稿仍待进一步确认。
 - **平板**：左侧全局导航，记录/消息列表和详情分栏；手机聊天与记录详情进入全屏，返回列表。软键盘改变可视高度时收起手机导航。
 
-元数据使用 `loginote.interactions.v2`，照片使用 `loginote-interaction-media` IndexedDB；旧版 `loginote.mobile-prototype.v1` 不覆盖。元数据异常原串在首次覆盖前备份至新键前缀 `.recovery.*`。保存失败保留输入和课堂状态，允许重试。会话登录标志仅存在 sessionStorage。原先单个 `assistant` 消息数组和助手草稿会迁移成一条历史对话；新会话使用 `assistantThreads` 与 `activeAssistantId`，保留旧数据。
+元数据使用 `studyassistant.interactions.v2`，照片使用 `studyassistant-interaction-media` IndexedDB；旧版 `studyassistant.mobile-prototype.v1` 不覆盖。元数据异常原串在首次覆盖前备份至新键前缀 `.recovery.*`。保存失败保留输入和课堂状态，允许重试。会话登录标志仅存在 sessionStorage。原先单个 `assistant` 消息数组和助手草稿会迁移成一条历史对话；新会话使用 `assistantThreads` 与 `activeAssistantId`，保留旧数据。
 
 浏览器原型中的录音、回听进度、转写、Agent 及云同步均为明确标识的前端演示，不进行麦克风采集或后台持续录音。Android 原生实现见上方说明。照片与本机草稿保存是真实浏览器存储；清理浏览器会影响这些本地数据。
 
@@ -58,7 +58,7 @@ node node_modules/vite/bin/vite.js preview --config scripts/vite-mobile-prototyp
 当前入口使用 `InteractiveApp.tsx`；既有 `MobilePrototype.tsx` 和旧交互组件保留，旧检查脚本只对应早期方案。
 
 ```powershell
-$env:LOGINOTE_BROWSER_MODULES='实际已有的 node_modules 绝对路径'
+$env:STUDYASSISTANT_BROWSER_MODULES='实际已有的 node_modules 绝对路径'
 node scripts/run-tsx-safe.cjs scripts/check-mobile-interactions.ts
 node scripts/run-tsx-safe.cjs scripts/check-recap-assistant-links.ts
 ```

@@ -149,7 +149,7 @@ try {
     const dom = document.querySelector('.mdxeditor-content-editable'), lexical = dom.__lexicalEditor;
     if (!lexical) throw Error('real Lexical root identity unavailable');
     window.editorSaveIdentity = { dom, lexical };
-    lexical.registerUpdateListener(payload => { if (payload.tags.has('loginote-markdown-import')) window.editorSaveAudit.imports++; });
+    lexical.registerUpdateListener(payload => { if (payload.tags.has('studyassistant-markdown-import')) window.editorSaveAudit.imports++; });
   });
   const identity = () => page.evaluate(() => {
     const dom = document.querySelector('.mdxeditor-content-editable'), a = window.editorSaveAudit, before = window.editorSaveIdentity;

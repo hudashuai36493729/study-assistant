@@ -48,7 +48,7 @@ export function preparationGoal(root: NoteItem): string {
 }
 export function plannedPreparationDocuments(documents: PlanMeta['preparationDocuments']): ResourceItem[] {
   return (Array.isArray(documents) ? documents : []).slice(0, 8).filter(document => document && /^doc-[a-zA-Z0-9_-]+$/u.test(document.id) && typeof document.title === 'string' && document.title.trim())
-    .map(document => ({ title: document.title.slice(0, 300), kind: 'local', documentId: document.id, url: `loginote-document://${document.id}`, indexable: document.indexable, platform: '本地资料库' }));
+    .map(document => ({ title: document.title.slice(0, 300), kind: 'local', documentId: document.id, url: `studyassistant-document://${document.id}`, indexable: document.indexable, platform: '本地资料库' }));
 }
 /** A closed projection of actual public search hits; no cookies, partitions,
  * filesystem pointers, private descriptions or invented download targets. */

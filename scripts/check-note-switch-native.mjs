@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { compileElectron } from './build-electron.mjs';
 import { prepareElectronRuntime } from './start-electron.mjs';
 import { writeTextbookRegion } from '../src/services/textbook/noteContent.ts';
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'switch-native.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'switch-native.cjs'))('playwright');
 const pressure = process.argv.includes('--pressure');
 const diagnostic = process.argv.includes('--trace') || process.env.SWITCH_TRACE === '1';
 const root = await fs.mkdtemp(path.resolve(pressure ? 'build/note-switch-pressure-' : 'build/note-switch-native-'));
@@ -47,7 +47,7 @@ const realFork=utilityProcess.fork.bind(utilityProcess);utilityProcess.fork=(...
 const mockWorkers = `utilityProcess.fork=()=>{const worker=new EventEmitter();worker.postMessage=()=>{};worker.kill=()=>{setImmediate(()=>worker.emit('exit',0));return true;};return worker;};`;
 await fs.writeFile(bootstrap, `globalThis.fetch=async()=>{throw Error('cloud disabled in switch regression');};const {utilityProcess}=require('electron'),{EventEmitter}=require('node:events');${pressure ? realWorkers : mockWorkers}require(${JSON.stringify(path.resolve('scripts/note-save-native-bootstrap.cjs'))});`);
 const runtime = await prepareElectronRuntime();
-const env = { ...process.env, LOGINOTE_SAVE_NATIVE_ROOT: root, LOGINOTE_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_GPU: '1', SAVE_NATIVE_REAL_DIALOG: '1' }; delete env.ELECTRON_RUN_AS_NODE;
+const env = { ...process.env, STUDYASSISTANT_SAVE_NATIVE_ROOT: root, STUDYASSISTANT_SAVE_NATIVE_PACKAGE: appRoot, SAVE_NATIVE_GPU: '1', SAVE_NATIVE_REAL_DIALOG: '1' }; delete env.ELECTRON_RUN_AS_NODE;
 const child = spawn(runtime, [bootstrap, '--remote-debugging-port=0'], { env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
 let output = ''; child.stderr.on('data', bytes => { output += bytes; });
 const exited = new Promise(resolve => child.once('exit', (code, signal) => resolve({ code, signal })));

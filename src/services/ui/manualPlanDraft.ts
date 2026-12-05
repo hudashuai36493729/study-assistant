@@ -1,6 +1,6 @@
 import type { PlanBuilderDraftValue } from '../../components/PlanBuilder';
 interface SavedDraft { version: 1; base: string; value: PlanBuilderDraftValue }
-export const planDraftKey = (id?: string) => `loginote_manual_plan_draft_v1:${id || 'new'}`;
+export const planDraftKey = (id?: string) => `studyassistant_manual_plan_draft_v1:${id || 'new'}`;
 export function loadManualPlanDraft(key: string | undefined, base: string): PlanBuilderDraftValue | null {
   if (!key) return null;
   try {

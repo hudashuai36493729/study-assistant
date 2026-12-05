@@ -1,11 +1,11 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "app.loginote.mobile"
+    namespace = "app.studyassistant.mobile"
     compileSdk = rootProject.ext.compileSdkVersion
     buildToolsVersion '36.0.0'
     defaultConfig {
-        applicationId "app.loginote.mobile"
+        applicationId "app.studyassistant.mobile"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

@@ -6,7 +6,7 @@ import './ConceptBatchProgress.css';
 const labels: Record<string, string> = { queued: '排队中', running: '执行中', stopping: '正在停止', paused: '已暂停', completed: '已保存',
   partial: '部分完成', failed: '未完成', archived: '已归档', pending: '待处理', retrieving: '检索中', generating: '生成中', saving: '保存中', conflict: '编辑冲突', skipped: '已跳过' };
 const activeStatuses = new Set(['queued', 'running', 'stopping']);
-const DISMISSED_PROGRESS_KEY = 'loginote.agent-background-progress-dismissed.v1';
+const DISMISSED_PROGRESS_KEY = 'studyassistant.agent-background-progress-dismissed.v1';
 
 function loadDismissedJobs(): Set<string> {
   if (typeof window === 'undefined') return new Set();

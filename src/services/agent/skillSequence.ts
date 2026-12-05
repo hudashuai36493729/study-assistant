@@ -26,7 +26,7 @@ export interface AgentSkillSequence {
   /** An interrupted operation needs an artifact/scope check before re-entry. */
   interruptedStep?: number;
 }
-const SESSION_KEY = 'loginote.agent-skill-sequence.v1';
+const SESSION_KEY = 'studyassistant.agent-skill-sequence.v1';
 const ORDER: AgentSequenceSkill[] = ['plan-planning', 'study-task-generation', 'resource-curation'];
 export const AGENT_SEQUENCE_LABELS: Record<AgentSequenceSkill, string> = {
   'plan-planning': '制定或调整计划', 'study-task-generation': '生成末级任务', 'resource-curation': '统筹学习资源',

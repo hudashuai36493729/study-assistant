@@ -1,7 +1,7 @@
 import type { ReviewAnalysis, SceneRunState, SceneSpec } from '../../types';
 import type { AgentTurnResult, AgentWorkflowAction, AgentWorkflowHandoff } from './types';
 
-const SESSION_KEY = 'loginote-agent-workflow-handoff-v1';
+const SESSION_KEY = 'studyassistant-agent-workflow-handoff-v1';
 const MAX_KNOWLEDGE_POINTS = 12;
 const MAX_ACTIONS = 3;
 

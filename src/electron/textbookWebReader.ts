@@ -62,7 +62,7 @@ export async function fetchTextbookPublicBody(raw: string, signal?: AbortSignal,
       let responseFailure: ((error: unknown) => void) | undefined;
       const request = (dependencies?.request || (url.protocol === 'https:' ? https : http).request)(url, {
         method: 'GET', signal: abort,
-        headers: { 'User-Agent': 'LogiNote-Textbook/1.0', Accept: 'text/html,application/pdf,text/plain,*/*;q=0.5', 'Accept-Encoding': 'gzip, deflate, br' },
+        headers: { 'User-Agent': 'StudyAssistant-Textbook/1.0', Accept: 'text/html,application/pdf,text/plain,*/*;q=0.5', 'Accept-Encoding': 'gzip, deflate, br' },
         lookup: (_name, options, callback) => {
           // Node's autoSelectFamily requests an array; still return only the pinned address.
           if (options.all) (callback as unknown as (error: null, values: typeof addresses) => void)(null, [pinned]);
@@ -181,7 +181,7 @@ export async function readTextbookBoundBody(resource: TextbookBoundUrl, signal?:
     : type.includes('presentationml') || extension === '.pptx' ? 'pptx'
     : type.includes('wordprocessingml') || extension === '.docx' ? 'docx' : undefined;
   if (fileType) {
-    const directory = await mkdtemp(path.join(tmpdir(), 'loginote-textbook-'));
+    const directory = await mkdtemp(path.join(tmpdir(), 'studyassistant-textbook-'));
     try {
       const file = path.join(directory, `source.${fileType}`); await writeFile(file, body.bytes);
       const parsed = await extractStructuredDocument(file, fileType, resource.id);

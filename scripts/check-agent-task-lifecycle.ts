@@ -71,9 +71,9 @@ assert(!recoveredSequenceNeedsInspection({...sequence,interruptedStep:1}),'bound
 assert.equal((await restoreAgentSequence('other-role')).sequence,null);
 await persistAgentSequence('browser','default',null);assert.equal((await restoreAgentSequence('default')).sequence,null);
 assert.equal((await loadAgentTaskState()).state.documents.length,1,'clearing chat sequence does not clear background jobs');
-cache.set('loginote-agent-task-state-v1','damaged');await assert.rejects(loadAgentTaskState);
-await assert.rejects(saveAgentTaskState('browser',{kind:'documents',jobs:[]}));assert.equal(cache.get('loginote-agent-task-state-v1'),'damaged');
-cache.delete('loginote-agent-task-state-v1');
+cache.set('studyassistant-agent-task-state-v1','damaged');await assert.rejects(loadAgentTaskState);
+await assert.rejects(saveAgentTaskState('browser',{kind:'documents',jobs:[]}));assert.equal(cache.get('studyassistant-agent-task-state-v1'),'damaged');
+cache.delete('studyassistant-agent-task-state-v1');
 Object.defineProperty(globalThis,'window',{configurable:true,value:{electronAPI:{userState:{}}}});
 await assert.rejects(agentTaskScope,/重启/);await assert.rejects(loadAgentTaskState,/重启/);
 Reflect.deleteProperty(globalThis,'window');
@@ -92,7 +92,7 @@ const pending=documentBackgroundJobs.enqueue({docId:doc.id,fileName:doc.fileName
 documentBackgroundJobs.cancel(pending.id);await tick();
 let documents=[doc],mode:'local-only'|'allow-cloud'='allow-cloud',generation='generation-1';
 const provider={id:'fixture-provider',name:'合成模型',apiType:'openai-compatible',baseUrl:'https://fixture.invalid/v1',enabled:true,apiKey:'synthetic-secret',models:['fixture-model'],selectedModel:'fixture-model'};
-cache.set('loginote:llm-settings',JSON.stringify({providers:[provider],defaultProviderId:provider.id,workflowBinding:{'document-knowledge-extract':provider.id}}));
+cache.set('studyassistant:llm-settings',JSON.stringify({providers:[provider],defaultProviderId:provider.id,workflowBinding:{'document-knowledge-extract':provider.id}}));
 // Use the actual setting key, without loading any real settings file.
 const {saveLlmSettings}=await import('../src/services/llmStorage');
 Object.defineProperty(globalThis,'window',{configurable:true,value:{electronAPI:{ragDocs:{list:async()=>documents,processingContext:async()=>generation},ragKnowledge:{getSettings:async()=>({enabled:true,processingMode:mode})}}}});

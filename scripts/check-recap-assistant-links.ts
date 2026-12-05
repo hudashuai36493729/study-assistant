@@ -5,12 +5,12 @@ import { createRequire } from 'node:module';
 import { preview } from 'vite';
 
 // Independent synthetic browser contexts: never read the user's current tab or vault.
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.cwd(), 'recap-assistant-check.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.cwd(), 'recap-assistant-check.cjs'))('playwright');
 const server = await preview({ configFile: 'scripts/vite-mobile-prototype.config.ts', logLevel: 'error', preview: { host: '127.0.0.1', port: 0, strictPort: false } });
 const address = server.httpServer.address();
 assert.ok(address && typeof address !== 'string');
 const origin = `http://127.0.0.1:${address.port}`;
-const storageKey = 'loginote.interactions.v2';
+const storageKey = 'studyassistant.interactions.v2';
 const output = 'docs/artifacts/mobile/interactions';
 const checks: string[] = [], pageErrors: string[] = [], externalRequests: string[] = [];
 await fs.mkdir(output, { recursive: true });
@@ -27,7 +27,7 @@ async function makePage(seed?: Record<string, unknown>, width = 390) {
     else await route.continue();
   });
   await context.addInitScript(({ key, seed }: { key: string; seed?: Record<string, unknown> }) => {
-    sessionStorage.setItem('loginote.demo-session', 'yes');
+    sessionStorage.setItem('studyassistant.demo-session', 'yes');
     if (seed && !sessionStorage.getItem('recap-fixture-seeded')) {
       localStorage.setItem(key, JSON.stringify(seed));
       sessionStorage.setItem('recap-fixture-seeded', 'yes');
@@ -73,7 +73,7 @@ async function failMetadataWrites(page: any) {
     const original = Storage.prototype.setItem;
     (window as any).__recapStorageOriginal = original;
     Storage.prototype.setItem = function (key, value) {
-      if (key === 'loginote.interactions.v2') throw Error('test quota');
+      if (key === 'studyassistant.interactions.v2') throw Error('test quota');
       return original.call(this, key, value);
     };
   });

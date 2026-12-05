@@ -25,7 +25,7 @@ import type { SourceAdmissionReview } from '../src/electron/rag/argumentSourceAd
 // Fixed review votes do not measure a model's semantics or certify source truth.
 const previousFetch = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('Network forbidden in projection runtime checks');
-const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-argument-runtime-'));
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-argument-runtime-'));
 let checks = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
 const deferred = () => { let resolve!: () => void; const promise = new Promise<void>(done => { resolve = done; }); return { promise, resolve }; };
@@ -395,6 +395,6 @@ try {
   globalThis.fetch = previousFetch;
   const checked = path.resolve(temp);
   assert.equal(path.dirname(checked), path.resolve(os.tmpdir()));
-  assert.ok(path.basename(checked).startsWith('loginote-argument-runtime-'));
+  assert.ok(path.basename(checked).startsWith('studyassistant-argument-runtime-'));
   await fs.rm(checked, { recursive: true, force: true });
 }

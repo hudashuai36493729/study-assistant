@@ -11,7 +11,7 @@ import { searchCurrentPersonalCognition } from '../src/services/cognition/store.
 
 let passed = 0;
 async function test(name: string, run: () => Promise<void>) { await run(); passed++; console.log(`PASS ${name}`); }
-const root = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-cognition-hybrid-'));
+const root = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-cognition-hybrid-'));
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async () => { throw new Error('Network forbidden in cognition tests'); };
 const n = (id: string, text: string) => ({ id, text, mainType: '事实陈述' as const });

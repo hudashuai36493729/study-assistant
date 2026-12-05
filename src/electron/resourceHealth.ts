@@ -50,8 +50,8 @@ async function requestOnce(url: URL, method: 'HEAD' | 'GET'): Promise<Response> 
     redirect: 'manual',
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     headers: method === 'GET'
-      ? { 'User-Agent': 'Loginote-LinkChecker/1.0', Range: 'bytes=0-0' }
-      : { 'User-Agent': 'Loginote-LinkChecker/1.0' },
+      ? { 'User-Agent': 'StudyAssistant-LinkChecker/1.0', Range: 'bytes=0-0' }
+      : { 'User-Agent': 'StudyAssistant-LinkChecker/1.0' },
   });
   if (method === 'GET') await response.body?.cancel().catch(() => {});
   return response;

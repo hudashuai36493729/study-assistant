@@ -6,7 +6,7 @@ import { InteractiveFigureSandbox, preflightInteractiveFigure, diagnoseInteracti
   portableFigureDocument, setInteractiveFigureTheme } from '../src/electron/interactiveFigureSandbox';
 import { INTERACTIVE_TEACHING_MODE_FIXTURES } from './fixtures/interactive-teaching-modes';
 
-const root = process.env.LOGINOTE_TEACHING_MODE_TEST_ROOT;
+const root = process.env.STUDYASSISTANT_TEACHING_MODE_TEST_ROOT;
 if (!root) throw Error('missing isolated teaching mode directory');
 const delay = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 let externalRequests = 0;

@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 import { electronFiles } from './build-electron.mjs';
 import { prepareElectronRuntime } from './start-electron.mjs';
 
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'stream-tools-native.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'stream-tools-native.cjs'))('playwright');
 const plotNotation = process.argv.includes('--plot-notation');
 await fsp.mkdir('build', { recursive: true }); const root = await fsp.mkdtemp(path.resolve('build/llm-stream-tools-native-'));
 const appRoot = path.join(root, 'app'), state = path.join(root, 'state');
@@ -47,7 +47,7 @@ const hash = buffer => createHash('sha256').update(buffer).digest('hex');
 const proof = { passed: false, root, checks: [], errors: [], realModelRequests: 0, networkCalls: 0,
   renderer: { entry: renderer, sha256: hash(await fsp.readFile(path.join('dist/assets', renderer))) }, nativeSha256: Object.fromEntries([...nativeFiles].map(([name, buffer]) => [name, hash(buffer)])) };
 const executable = await prepareElectronRuntime(); const outputFile = path.join(root, 'process.log'); const fd = fs.openSync(outputFile, 'w');
-const env = { ...process.env, LOGINOTE_SAVE_NATIVE_ROOT: root, SAVE_NATIVE_REAL_DIALOG: 'auto' }; delete env.ELECTRON_RUN_AS_NODE; delete env.NODE_OPTIONS;
+const env = { ...process.env, STUDYASSISTANT_SAVE_NATIVE_ROOT: root, SAVE_NATIVE_REAL_DIALOG: 'auto' }; delete env.ELECTRON_RUN_AS_NODE; delete env.NODE_OPTIONS;
 const child = spawn(executable, [bootstrap, '--remote-debugging-port=0'], { cwd: process.cwd(), env, windowsHide: true, stdio: ['ignore', fd, fd] });
 const exited = new Promise(resolve => child.once('exit', (code, signal) => resolve({ code, signal })));
 let browser, page;

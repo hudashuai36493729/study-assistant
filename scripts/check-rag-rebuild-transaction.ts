@@ -5,7 +5,7 @@ import path from 'node:path';
 import { captureRebuildSnapshot, commitPreparedRebuild, type PreparedRebuild } from './rag-rebuild-transaction.ts';
 import { DOCUMENT_SEMANTIC_CHUNKING_VERSION } from '../src/electron/rag/chunking.ts';
 
-const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-rebuild-'));
+const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-rebuild-'));
 const prepared: PreparedRebuild = {
   document: { id: 'doc-1', fileName: 'test.pdf', fileType: 'pdf', extension: '.pdf', indexable: true, status: 'ready',
     size: 1, chunkCount: 1, totalChars: 3, uploadAt: '2026-01-01T00:00:00Z', indexSchemaVersion: 1 },
@@ -67,7 +67,7 @@ try {
   await assert.rejects(captureRebuildSnapshot(concurrent.index, ['doc-1']), /Pause knowledge/u);
 } finally {
   assert.equal(path.dirname(path.resolve(tempRoot)), path.resolve(os.tmpdir()));
-  assert.ok(path.basename(tempRoot).startsWith('loginote-rebuild-'));
+  assert.ok(path.basename(tempRoot).startsWith('studyassistant-rebuild-'));
   await fs.rm(tempRoot, { recursive: true, force: true });
 }
 console.log('RAG rebuild backup, quarantine, rollback and concurrency checks passed');

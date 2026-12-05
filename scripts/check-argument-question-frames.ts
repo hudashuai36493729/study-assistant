@@ -19,7 +19,7 @@ import { fixedAcceptProjectionReview } from './argument-projection-build-fixture
 // Contract/race checks with explicit synthetic review votes. No production vault, model or scores.
 const oldFetch = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('No network allowed in question frame checks');
-const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-question-frames-'));
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-question-frames-'));
 let checks = 0, fixtures = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
 const ROOT = 'synthetic-question-root';
@@ -277,6 +277,6 @@ try {
 } finally {
   globalThis.fetch = oldFetch;
   const absolute = path.resolve(temp), intended = path.resolve(os.tmpdir());
-  assert.ok(path.dirname(absolute) === intended && path.basename(absolute).startsWith('loginote-question-frames-'));
+  assert.ok(path.dirname(absolute) === intended && path.basename(absolute).startsWith('studyassistant-question-frames-'));
   await fs.rm(absolute, { recursive: true, force: true });
 }

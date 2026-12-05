@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { createSceneInteractionPackStore } from '../src/electron/sceneInteractionPackStore';
 import { SCENE_PACK_SEED_RECEIPT, SCENE_PACK_SEED_EXCLUSIONS } from '../src/electron/sceneInteractionPackSeed';
 
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-seed-protection-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-seed-protection-'));
 const seed = path.join(temporary, 'seed');
 const alpha = { id: 'alpha-lab', version: '1.0.0' }, beta = { id: 'beta-lab', version: '1.0.0' };
 const version = (root: string, ref = alpha) => path.join(root, ref.id, ref.version);
@@ -137,6 +137,6 @@ try {
   console.log('PASS metadata transactions: exclusion write failure blocks first-copy completion, retry works, explicit replacement receipt failure rolls back and can retry');
 } finally {
   fs.rename = nativeRename; fs.readFile = nativeRead; globalThis.fetch = previousFetch;
-  assert.equal(path.dirname(temporary), path.resolve(os.tmpdir())); assert(path.basename(temporary).startsWith('loginote-seed-protection-'));
+  assert.equal(path.dirname(temporary), path.resolve(os.tmpdir())); assert(path.basename(temporary).startsWith('studyassistant-seed-protection-'));
   await fs.rm(temporary, { recursive: true, force: true });
 }

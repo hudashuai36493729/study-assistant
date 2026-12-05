@@ -19,7 +19,7 @@ import type { NoteItem } from '../src/types.ts';
 // fixed protocol fixtures, not measured semantic quality or real provider calls.
 const fetchBefore = globalThis.fetch, clockBefore = Date.now;
 globalThis.fetch = async () => assert.fail('Network forbidden in combined reference RAG build checks');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-reference-rag-build-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-reference-rag-build-'));
 let fixture = 0, checks = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
 const deferred = () => { let resolve!: () => void; const promise = new Promise<void>(done => { resolve = done; }); return { promise, resolve }; };
@@ -408,6 +408,6 @@ try {
 } finally {
   globalThis.fetch = fetchBefore; Date.now = clockBefore;
   const absolute = path.resolve(temporary), parent = path.resolve(os.tmpdir());
-  assert.ok(absolute.startsWith(parent + path.sep) && path.basename(absolute).startsWith('loginote-reference-rag-build-'));
+  assert.ok(absolute.startsWith(parent + path.sep) && path.basename(absolute).startsWith('studyassistant-reference-rag-build-'));
   await fs.rm(absolute, { recursive: true, force: true });
 }

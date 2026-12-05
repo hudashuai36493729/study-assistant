@@ -11,7 +11,7 @@ import { SYNTHETIC_EXPERIMENT_PNG } from './fixtures/s2-experiment';
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const entry = '/scripts/fixtures/s2-prompt-inline-browser.html';
 const output = path.join(repository, 'output/scene-s2-prompt-inline');
-const modules = process.env.SCENE_BROWSER_MODULES || process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
+const modules = process.env.SCENE_BROWSER_MODULES || process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
 const { chromium } = createRequire(path.join(modules, 's2-prompt-inline-browser.cjs'))('playwright');
 await fs.mkdir(output, { recursive: true });
 const errors: string[] = [], remote: string[] = [], modulePaths = new Set<string>(), checks: string[] = [];

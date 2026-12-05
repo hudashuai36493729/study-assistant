@@ -215,7 +215,7 @@ assert.deepEqual(merged.learningReviewRecords, jsonSnapshot(managed.learningRevi
 assert.deepEqual(merged.argumentDocs, managed.argumentDocs);
 pass('教材分享白名单不带新复述/标题/个人展开状态；完整个人状态序列化重载保留图文关系');
 
-const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'loginote-textbook-records-'));
+const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'studyassistant-textbook-records-'));
 const vault = path.join(tempRoot, 'vault'), states = path.join(tempRoot, 'user-state');
 async function diskNotes(): Promise<NoteItem[]> {
   const metadata = await readFile(path.join(vault, 'metadata.json'), 'utf8');

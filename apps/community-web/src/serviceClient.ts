@@ -9,7 +9,7 @@ export type EmailCodeCredentials={email:string;password:string;code:string;verif
 import type {OwnLearningStatistics,LearningStatisticsPolicy} from '../../community-api/src/learningStatisticsContract';
 export type ServiceProfile={accountId:string;displayName:string;bio:string;interests:string[];avatarUrl?:string;learningStatistics?:OwnLearningStatistics};
 export const SESSION_CHANGED='community-session-changed';
-const identityChannel=typeof window!=='undefined'&&typeof BroadcastChannel!=='undefined'?new BroadcastChannel('loginote-community-identity'):null;
+const identityChannel=typeof window!=='undefined'&&typeof BroadcastChannel!=='undefined'?new BroadcastChannel('studyassistant-community-identity'):null;
 identityChannel?.addEventListener('message',event=>{if(event.data==='changed')window.dispatchEvent(new Event(SESSION_CHANGED));});
 function sessionChanged(){window.dispatchEvent(new Event(SESSION_CHANGED));identityChannel?.postMessage('changed');}
 

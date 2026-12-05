@@ -15,7 +15,7 @@ import type { ArgumentProjectionAuthorityHost, ArgumentProjectionSourceRef } fro
 import type { ArgumentProjectionBuildInput } from '../src/services/argumentContext/buildTypes.ts';
 
 const oldFetch = globalThis.fetch; globalThis.fetch = async () => assert.fail('Persistent source proposition tests forbid network');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-source-proposition-store-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-source-proposition-store-'));
 const clone = <T>(value: T): T => structuredClone(value);
 let checks = 0, directoryCount = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };

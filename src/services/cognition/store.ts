@@ -8,8 +8,8 @@ import { readNotesForCognition } from '../storage';
 import { savedFlowReviewGraphs, retrieveFlowReviewGraphs } from './flowReviewMaterials';
 import type { NoteItem } from '../../types';
 
-const KEY = 'loginote-personal-cognition-v1';
-const EVENT = 'loginote:cognition-changed';
+const KEY = 'studyassistant-personal-cognition-v1';
+const EVENT = 'studyassistant:cognition-changed';
 type CognitionApi = {
   loadCognition?: () => Promise<CognitionFile>;
   searchCognition?: (query: string) => Promise<CognitionRetrieval>;

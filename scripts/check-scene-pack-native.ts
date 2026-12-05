@@ -34,9 +34,9 @@ const state = path.join(runRoot, 'terminal-a');
 await fs.mkdir(state, { recursive: true });
 const native = require('electron');
 const run = (scenario: string, stateRoot = state, useSeed = true) => new Promise<void>((resolve, reject) => {
-  const env: NodeJS.ProcessEnv = { ...process.env, LOGINOTE_PACK_NATIVE_STATE: stateRoot, LOGINOTE_PACK_NATIVE_BUILD: buildRoot,
-    LOGINOTE_PACK_NATIVE_PROOF: path.join(runRoot, scenario), LOGINOTE_PACK_NATIVE_SEED: useSeed ? seed : '',
-    LOGINOTE_PACK_NATIVE_CASE: scenario };
+  const env: NodeJS.ProcessEnv = { ...process.env, STUDYASSISTANT_PACK_NATIVE_STATE: stateRoot, STUDYASSISTANT_PACK_NATIVE_BUILD: buildRoot,
+    STUDYASSISTANT_PACK_NATIVE_PROOF: path.join(runRoot, scenario), STUDYASSISTANT_PACK_NATIVE_SEED: useSeed ? seed : '',
+    STUDYASSISTANT_PACK_NATIVE_CASE: scenario };
   delete env.ELECTRON_RUN_AS_NODE; delete env.NODE_OPTIONS;
   const child = spawn(native, [path.join(buildRoot, 'main.cjs')], { cwd: root, env, windowsHide: scenario !== 'inspect', stdio: 'inherit' });
   const timer = scenario === 'inspect' ? undefined : setTimeout(() => { child.kill(); reject(new Error('Native client timed out: ' + scenario)); }, 90000);

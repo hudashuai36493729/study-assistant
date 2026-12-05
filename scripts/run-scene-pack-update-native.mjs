@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { build } from 'esbuild';
 import { zipSync, strToU8 } from 'fflate';
-const require = createRequire(import.meta.url), root = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-s2-update-'));
+const require = createRequire(import.meta.url), root = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-s2-update-'));
 try {
   const source = await build({ entryPoints: ['scripts/fixtures/s2-arithmetic-pack.ts'], bundle: true, format: 'esm', platform: 'browser', write: false });
   const original = source.outputFiles[0].text;
@@ -28,12 +28,12 @@ try {
   await fs.writeFile(path.join(root, 'client.html'), '<!doctype html><html><meta charset="utf-8"><link rel="stylesheet" href="client.css"><div id="app" style="height:820px;padding:24px"></div><script type="module" src="client.js"></script></html>');
   for (const [entry, outfile] of [['src/electron/preload.ts', 'preload.cjs'], ['scripts/check-scene-pack-update-native.ts', 'main.cjs']])
     await build({ entryPoints: [entry], bundle: true, platform: 'node', format: 'cjs', external: ['electron'], outfile: path.join(root, outfile) });
-  const env = { ...process.env, LOGINOTE_S2_UPDATE_TEST_ROOT: root }; delete env.ELECTRON_RUN_AS_NODE;
+  const env = { ...process.env, STUDYASSISTANT_S2_UPDATE_TEST_ROOT: root }; delete env.ELECTRON_RUN_AS_NODE;
   const child = spawn(require('electron'), [path.join(root, 'main.cjs')], { env, windowsHide: true, stdio: 'inherit' });
   const timer = setTimeout(() => { console.error('S2 update test timeout'); child.kill(); }, 60000);
   try { process.exitCode = await new Promise((resolve, reject) => { child.once('error', reject); child.once('exit', code => resolve(code ?? 1)); }); }
   finally { clearTimeout(timer); }
 } finally {
-  if (path.dirname(root) !== path.resolve(os.tmpdir()) || !path.basename(root).startsWith('loginote-s2-update-')) throw Error('invalid test root');
+  if (path.dirname(root) !== path.resolve(os.tmpdir()) || !path.basename(root).startsWith('studyassistant-s2-update-')) throw Error('invalid test root');
   await fs.rm(root, { recursive: true, force: true });
 }

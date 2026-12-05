@@ -8,7 +8,7 @@ import {
   Search, Layers, X, PanelLeftClose, PanelLeftOpen,
 } from "lucide-react";
 
-const NOTE_NAVIGATOR_COLLAPSED_KEY = 'loginote.note-navigator-collapsed.v1';
+const NOTE_NAVIGATOR_COLLAPSED_KEY = 'studyassistant.note-navigator-collapsed.v1';
 
 /** Owned by the workspace so visiting another page does not reset the tree. */
 export interface SidebarTreeSnapshot {
@@ -207,8 +207,8 @@ function NoteStatusMenu({ position, note, onClose, onToggleFavorite }: {
       }}>
       <span className="note-status-menu-title">{note.title || '未命名项目'}</span>
       {note.noteType === 'knowledge' && <>
-        <button type="button" role="menuitem" onClick={() => { closeAndRestoreFocus(); window.dispatchEvent(new CustomEvent('loginote:knowledge-maintenance', { detail: { kind: 'merge', ids: [note.id] } })); }}>合并知识点笔记…</button>
-        <button type="button" role="menuitem" onClick={() => { closeAndRestoreFocus(); window.dispatchEvent(new CustomEvent('loginote:knowledge-maintenance', { detail: { kind: 'delete', ids: [note.id] } })); }}>删除知识点笔记…</button>
+        <button type="button" role="menuitem" onClick={() => { closeAndRestoreFocus(); window.dispatchEvent(new CustomEvent('studyassistant:knowledge-maintenance', { detail: { kind: 'merge', ids: [note.id] } })); }}>合并知识点笔记…</button>
+        <button type="button" role="menuitem" onClick={() => { closeAndRestoreFocus(); window.dispatchEvent(new CustomEvent('studyassistant:knowledge-maintenance', { detail: { kind: 'delete', ids: [note.id] } })); }}>删除知识点笔记…</button>
       </>}
       <button type="button" role="menuitemcheckbox" aria-checked={Boolean(note.isFavorite)} onClick={(event) => { closeAndRestoreFocus(); onToggleFavorite(note.id, event); }}>
         <span>{note.isFavorite ? '取消收藏' : '收藏'}</span><span aria-hidden="true">{note.isFavorite ? '✓' : ''}</span>

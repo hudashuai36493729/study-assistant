@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { electronFiles } from './build-electron.mjs';
 import { prepareElectronRuntime } from './start-electron.mjs';
 
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'llm-route-native.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'llm-route-native.cjs'))('playwright');
 await fsp.mkdir('build', { recursive: true }); const root = await fsp.mkdtemp(path.resolve('build/llm-route-settings-native-'));
 const appRoot = path.join(root, 'app'), state = path.join(root, 'state'), at = '2026-11-08T00:00:00Z', glmId = 'synthetic-glm';
 for (const directory of ['app/dist-electron', 'state/vault/notes', 'state/user-state']) await fsp.mkdir(path.join(root, directory), { recursive: true });
@@ -53,7 +53,7 @@ async function until(read, accepts, label, timeout = 20000) { const deadline = D
 const events = async () => (await fsp.readFile(eventsFile, 'utf8')).trim().split('\n').filter(Boolean).map(line => JSON.parse(line));
 const streamEvents = async () => (await events()).filter(event => event.phase === 'progressive-stream');
 const readSettings = async () => JSON.parse(await fsp.readFile(path.join(state, 'user-state/llm.json'), 'utf8')).settings;
-async function launch() { const filename = path.join(root, 'process-' + (++proof.launches) + '.log'); fd = fs.openSync(filename, 'w'); const env = { ...process.env, LOGINOTE_SAVE_NATIVE_ROOT: root, SAVE_NATIVE_REAL_DIALOG: 'auto' }; delete env.ELECTRON_RUN_AS_NODE; delete env.NODE_OPTIONS; child = spawn(executable, [bootstrap, '--remote-debugging-port=0'], { cwd: process.cwd(), env, windowsHide: true, stdio: ['ignore', fd, fd] }); exited = new Promise(resolve => child.once('exit', (code, signal) => resolve({ code, signal }))); const endpoint = await until(async () => { const log = await fsp.readFile(filename, 'utf8'); if (child.exitCode !== null) throw Error(log.slice(-2000)); return log.match(/DevTools listening on (ws:\/\/[^\s]+)/u)?.[1]; }, Boolean, 'native startup', 40000); browser = await chromium.connectOverCDP(endpoint); page = browser.contexts()[0].pages()[0]; page.setDefaultTimeout(18000); page.on('pageerror', error => proof.errors.push(error.message)); await page.getByRole('button', { name: '设置', exact: true }).waitFor({ timeout: 45000 }); }
+async function launch() { const filename = path.join(root, 'process-' + (++proof.launches) + '.log'); fd = fs.openSync(filename, 'w'); const env = { ...process.env, STUDYASSISTANT_SAVE_NATIVE_ROOT: root, SAVE_NATIVE_REAL_DIALOG: 'auto' }; delete env.ELECTRON_RUN_AS_NODE; delete env.NODE_OPTIONS; child = spawn(executable, [bootstrap, '--remote-debugging-port=0'], { cwd: process.cwd(), env, windowsHide: true, stdio: ['ignore', fd, fd] }); exited = new Promise(resolve => child.once('exit', (code, signal) => resolve({ code, signal }))); const endpoint = await until(async () => { const log = await fsp.readFile(filename, 'utf8'); if (child.exitCode !== null) throw Error(log.slice(-2000)); return log.match(/DevTools listening on (ws:\/\/[^\s]+)/u)?.[1]; }, Boolean, 'native startup', 40000); browser = await chromium.connectOverCDP(endpoint); page = browser.contexts()[0].pages()[0]; page.setDefaultTimeout(18000); page.on('pageerror', error => proof.errors.push(error.message)); await page.getByRole('button', { name: '设置', exact: true }).waitFor({ timeout: 45000 }); }
 async function close() { await page.evaluate(() => window.llmRouteTest.command({ op: 'exit' })); const result = await exited; proof.exits.push(result); await browser.close().catch(() => {}); browser = undefined; fs.closeSync(fd); fd = undefined; assert.equal(result.code, 0); }
 async function settings() { await page.getByRole('button', { name: '设置', exact: true }).click(); await groupSelect().waitFor(); }
 const groupSelect = () => page.getByRole('combobox', { name: '教材生成的模型供应商', exact: true });
@@ -181,9 +181,9 @@ try {
   proof.checks.push('Legacy configurations without a route still use the first enabled GLM and show it directly; no default/follow selector is exposed, no settings migration, no disabled supplier revival');
   // No synthetic default object is injected here: removing only this isolated
   // profile's settings lets the production renderer create its actual defaults.
-  await page.evaluate(async () => { await window.llmRouteTest.command({ op: 'seed-first-run' }); localStorage.removeItem('loginote_llm_settings'); });
+  await page.evaluate(async () => { await window.llmRouteTest.command({ op: 'seed-first-run' }); localStorage.removeItem('studyassistant_llm_settings'); });
   await page.reload(); await page.getByRole('button', { name: '设置', exact: true }).waitFor(); await settings(); await directControls(true);
-  const freshDefaults = await page.evaluate(() => JSON.parse(localStorage.getItem('loginote_llm_settings')));
+  const freshDefaults = await page.evaluate(() => JSON.parse(localStorage.getItem('studyassistant_llm_settings')));
   assert.deepEqual(freshDefaults, { providers: [], defaultProviderId: '', workflowBinding: {} });
   assert.equal(await groupSelect().inputValue(), '');
   await assert.rejects(fsp.stat(path.join(state, 'user-state/llm.json')), { code: 'ENOENT' }, 'read-only first-run setup cannot persist defaults by merely opening settings');

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { InteractiveFigureSandbox, diagnoseInteractiveFigure, preflightInteractiveFigure, portableFigureDocument } from '../src/electron/interactiveFigureSandbox';
 
 async function run() {
-  const root=process.env.LOGINOTE_FIGURE_TEST_ROOT, folder=process.env.LOGINOTE_FIGURE_OUTPUT;
+  const root=process.env.STUDYASSISTANT_FIGURE_TEST_ROOT, folder=process.env.STUDYASSISTANT_FIGURE_OUTPUT;
   if(!root||!folder)throw Error('missing synthetic test paths');
   app.setPath('userData',root); app.setPath('sessionData',root); app.disableHardwareAcceleration(); await app.whenReady();
   const owner=new BrowserWindow({show:false,width:960,height:780,webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false}});

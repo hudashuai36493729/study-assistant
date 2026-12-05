@@ -199,7 +199,7 @@ try {
 
   // Exercise the actual developer command in a clean process. Runtime methods are
   // tripwires: validation may activate/describe/validate but must never execute.
-  cliRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-pack-contract-cli-'));
+  cliRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-pack-contract-cli-'));
   const cliManifest = { ...payloads.get(reference.id)!.manifest, id: 'contract-cli-arithmetic' };
   const cliDirectory = path.join(cliRoot, cliManifest.id, cliManifest.version);
   await fs.mkdir(cliDirectory, { recursive: true });
@@ -243,7 +243,7 @@ try {
   if (previousWindow) Object.defineProperty(globalThis, 'window', previousWindow); else Reflect.deleteProperty(globalThis, 'window');
   if (previousDocument) Object.defineProperty(globalThis, 'document', previousDocument); else Reflect.deleteProperty(globalThis, 'document');
   if (cliRoot) {
-    assert.equal(path.dirname(cliRoot), os.tmpdir()); assert(path.basename(cliRoot).startsWith('loginote-pack-contract-cli-'));
+    assert.equal(path.dirname(cliRoot), os.tmpdir()); assert(path.basename(cliRoot).startsWith('studyassistant-pack-contract-cli-'));
     await fs.rm(cliRoot, { recursive: true, force: true });
   }
 }

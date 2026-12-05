@@ -432,7 +432,7 @@ try {
     // real settings persistence and all vault/profile writes remain forbidden.
     const settingsCache = new Map<string, string>();
     Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: (key: string) => settingsCache.get(key) ?? null,
-      setItem: (key: string, value: string) => { assert.equal(key, 'loginote_llm_settings'); settingsCache.set(key, value); } } });
+      setItem: (key: string, value: string) => { assert.equal(key, 'studyassistant_llm_settings'); settingsCache.set(key, value); } } });
     Object.defineProperty(globalThis, 'window', { configurable: true, value: { electronAPI: {
       llm: { request: async (request: Record<string, unknown>) => {
         ipc.push(request);

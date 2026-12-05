@@ -38,7 +38,7 @@ import { argumentContextHash } from '../src/services/argumentContext/hash.ts';
 const previousFetch = globalThis.fetch;
 let networkRequests = 0, modelRequests = 0, checks = 0, fixtureNumber = 0;
 globalThis.fetch = async () => { networkRequests++; return assert.fail('Roundtrip checks forbid network'); };
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-reference-roundtrip-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-reference-roundtrip-'));
 const clone = <T>(value: T): T => structuredClone(value);
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
 const rootScopeId = 'synthetic-reference-roundtrip-root';
@@ -189,7 +189,7 @@ try {
     // A separate process has no retained store/provider objects or result cache.
     const originalTemporary = path.resolve(process.argv[3]);
     assert.equal(path.dirname(originalTemporary), path.resolve(os.tmpdir()));
-    assert.ok(path.basename(originalTemporary).startsWith('loginote-reference-roundtrip-'));
+    assert.ok(path.basename(originalTemporary).startsWith('studyassistant-reference-roundtrip-'));
     const snapshot = JSON.parse(await fs.readFile(path.join(originalTemporary, 'restart-snapshot.json'), 'utf8'));
     assert.deepEqual(Object.keys(snapshot).sort(), ['frames', 'input', 'propositionProof', 'result', 'sourceReviewed']);
     assert.equal(snapshot.input.source.entityId, saved.id); assert.equal(snapshot.input.source.rootScopeId, rootScopeId);
@@ -411,6 +411,6 @@ try {
 } finally {
   globalThis.fetch = previousFetch;
   const absolute = path.resolve(temporary);
-  assert.equal(path.dirname(absolute), path.resolve(os.tmpdir())); assert.ok(path.basename(absolute).startsWith('loginote-reference-roundtrip-'));
+  assert.equal(path.dirname(absolute), path.resolve(os.tmpdir())); assert.ok(path.basename(absolute).startsWith('studyassistant-reference-roundtrip-'));
   await fs.rm(absolute, { recursive: true, force: true });
 }

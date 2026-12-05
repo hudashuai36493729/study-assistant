@@ -2,7 +2,7 @@ import type { LearningEpisode, LearningEpisodeFile } from './types';
 import { emptyLearningEpisodeFile, normalizeLearningEpisodeFile, profileWritebackPacketKey, upsertEpisodeInFile } from './types';
 import { evaluateEpisodeMemory } from './interactionMemoryPolicy.ts';
 
-const WEB_STORAGE_KEY = 'loginote-learning-episodes-v1';
+const WEB_STORAGE_KEY = 'studyassistant-learning-episodes-v1';
 let mutationQueue: Promise<void> = Promise.resolve();
 
 type EpisodeApi = {

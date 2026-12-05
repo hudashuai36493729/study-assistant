@@ -1,4 +1,4 @@
-# LogiNote 多端协同架构设计
+# StudyAssistant 多端协同架构设计
 
 日期：2026-10-30。阶段：产品方案与可操作原型。
 
@@ -8,7 +8,7 @@
 
 ### 桌面数据以本机为权威
 
-- `src/services/storage.ts` 将 Electron 保存委托给原生 IPC；浏览器单独使用 IndexedDB `LogiNoteVaultDB`。不同设备上的 IndexedDB 不互通。
+- `src/services/storage.ts` 将 Electron 保存委托给原生 IPC；浏览器单独使用 IndexedDB `StudyAssistantVaultDB`。不同设备上的 IndexedDB 不互通。
 - `src/electron/main.ts`、`src/electron/vaultNoteDelta.ts` 将笔记正文保存到 `vault/notes/*.md`，目录及内容元数据保存到 `vault/metadata.json`；个人状态另存 `user-state/`。增量保存已具备基线检查、串行提交与环境切换保护。
 - `src/services/userStateService.ts` 明确区分内容与个人状态。复习、阅读位置、个人认知、模型设置等分布于多种独立文件，不能通过复制单一笔记文件实现完整同步。
 - `src/electron/cognitionStore.ts` 保存 `personal-cognition.json`，现有认知修改有 revision 并发检查。浏览器认知库则使用本机 localStorage。
@@ -43,7 +43,7 @@
 
 现有数据是 Markdown 正文加分离的私人状态，移动端又限制长文编辑，因此适合先借鉴 Joplin 风格的对象/变更增量思路：稳定对象标识、可重试同步、删除传播及明确冲突，再为复述/作答追加不可变活动事件。这里指架构思路，不表示直接兼容其同步协议、服务端或插件。
 
-优先验证成熟底座能否承担持久化、离线队列和增量读取；例如调研文档中的 RxDB/PowerSync 候选需要核对许可、部署、原生存储、冲突策略和数据隔离。领域权限、计划 revision、原话留存及桌面文件归档仍由 LogiNote 负责，不能因为引入同步库而省略。
+优先验证成熟底座能否承担持久化、离线队列和增量读取；例如调研文档中的 RxDB/PowerSync 候选需要核对许可、部署、原生存储、冲突策略和数据隔离。领域权限、计划 revision、原话留存及桌面文件归档仍由 StudyAssistant 负责，不能因为引入同步库而省略。
 
 第一版不急于对整库引入 CRDT：当前没有手机与桌面同时逐字编辑长文的需求，CRDT 无法替代权限、业务冲突或计划确认，且需额外解决 Markdown 文件与编辑操作模型的映射。若以后支持真正的多人长文共编，再对独立文档域验证 CRDT；不用它管理设备令牌、作答事实或计划授权。
 

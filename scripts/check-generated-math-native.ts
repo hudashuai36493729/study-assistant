@@ -10,7 +10,7 @@ import { ProgressiveLearningStore } from '../src/electron/progressiveLearningSto
 import type { NoteItem } from '../src/types';
 
 // Isolated production Electron app. Synthetic teaching/answers only, cloud blocked.
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'progressive-phase1-check.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'progressive-phase1-check.cjs'))('playwright');
 const root = await fs.mkdtemp(path.resolve('build/generated-math-native-'));
 const appRoot=path.join(root,'app'), state=path.join(root,'state'), at=new Date().toISOString();
 for (const dir of ['vault/notes','user-state']) await fs.mkdir(path.join(state,dir),{recursive:true});
@@ -56,7 +56,7 @@ const register=ipcMain.handle.bind(ipcMain);ipcMain.handle=(channel,handler)=>re
  return handler(event,...args);
 });require(${JSON.stringify(path.resolve('scripts/note-save-native-bootstrap.cjs'))});`);
 const runtime=await prepareElectronRuntime(process.env.PROGRESSIVE_TEST_ELECTRON?{executable:process.env.PROGRESSIVE_TEST_ELECTRON}:{});
-const env:NodeJS.ProcessEnv={...process.env,LOGINOTE_SAVE_NATIVE_ROOT:root,LOGINOTE_SAVE_NATIVE_PACKAGE:appRoot,SAVE_NATIVE_GPU:'1'};delete env.ELECTRON_RUN_AS_NODE;
+const env:NodeJS.ProcessEnv={...process.env,STUDYASSISTANT_SAVE_NATIVE_ROOT:root,STUDYASSISTANT_SAVE_NATIVE_PACKAGE:appRoot,SAVE_NATIVE_GPU:'1'};delete env.ELECTRON_RUN_AS_NODE;
 const child=spawn(runtime,[bootstrap,'--remote-debugging-port=0'],{env,windowsHide:true,stdio:['ignore','pipe','pipe']});
 let output='',browser:any,page:any; child.stderr.on('data',bytes=>output+=bytes);
 const exited=new Promise(resolve=>child.once('exit',(code,signal)=>resolve({code,signal})));

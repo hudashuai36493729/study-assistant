@@ -23,7 +23,7 @@ import type { NoteItem } from '../src/types';
 
 const originalFetch = globalThis.fetch, originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
 globalThis.fetch = async () => assert.fail('No network/model in statistics checks');
-const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-statistics-'));
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-statistics-'));
 const legacy: any = { version: 1, weeks: [{ weekStart: '2026-08-31', weekEnd: '2026-09-06', errorRate: .5,
   reasoning: { conceptScore: 40, judgmentScore: 50, logicScore: 60, vulnerabilityCount: 2 },
   study: { activeDays: 2, dailyMinutes: [20, 30, 0, 0, 0, 0, 0] }, newMastered: 1, masteredCount: 2 }] };
@@ -101,7 +101,7 @@ try {
   await assert.rejects(recordFlowStatistics(temp, { ...input, sampleChars: input.sampleChars + 1 }), /不一致/u);
 
   // Historical episode has no complete issues payload: retain unknown errors, recover only stored scores/words.
-  const historical = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-statistics-history-'));
+  const historical = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-statistics-history-'));
   await fs.writeFile(path.join(historical, 'profile.json'), profileText);
   await fs.writeFile(path.join(historical, 'learning-episodes.json'), serializeLearningEpisodeState({ version: 2,
     episodes: [{ ...episodes[0], flowStatistics: undefined }] }));
@@ -153,7 +153,7 @@ try {
   assert.equal(await fs.readFile(path.join(temp, FLOW_STATISTICS_FILE), 'utf8'), beforeCorrupt, 'Corrupt statistics fail visibly, never reset or overwrite');
 
   if (process.argv.includes('--read-current')) {
-    const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.logi-note', 'storage-config.json'),'utf8'));
+    const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.study-assistant', 'storage-config.json'),'utf8'));
     const source = await fs.readFile(path.join(anchor.dataRoot,'user-state/mastery-timeline.json'),'utf8');
     const normalized = normalizeMasteryTimeline(JSON.parse(source));
     assert.equal(validateProfileRead('timeline', normalized), true);

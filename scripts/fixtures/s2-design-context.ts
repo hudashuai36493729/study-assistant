@@ -1,7 +1,7 @@
 /** Offline model-capacity declaration. Never reads or writes the user's settings. */
 export async function withS2DesignContext<T>(contextWindowTokens: number, run: () => Promise<T>): Promise<T> {
   const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
-  const values = new Map<string, string>([['loginote_llm_settings', JSON.stringify({
+  const values = new Map<string, string>([['studyassistant_llm_settings', JSON.stringify({
     providers: [{ id: 'deepseek-default', name: 'Synthetic design fixture', apiType: 'openai-compatible',
       baseUrl: 'https://fixture.invalid', apiKey: '', models: ['synthetic'], selectedModel: 'synthetic',
       enabled: true, createdAt: '', contextWindowTokens }],

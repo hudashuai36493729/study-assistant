@@ -19,7 +19,7 @@ import {
 import type { RagKnowledgeChunkExtraction } from '../src/types.ts';
 import { normalizeEntityKey } from '../src/electron/rag/knowledgeValidation.ts';
 
-const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'loginote-knowledge-'));
+const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'studyassistant-knowledge-'));
 const testEmbedding = async (text: string): Promise<number[]> => [
   text.includes('实体') ? 1 : 0,
   text.includes('论证') || text.includes('定义') ? 1 : 0,

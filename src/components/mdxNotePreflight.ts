@@ -31,7 +31,7 @@ export function assertMdxNoteImportable(source: string): void {
     const syntaxExtensions = realm.getValue(mdx.syntaxExtensions$), mdastExtensions = realm.getValue(adapter.mdastExtensions$);
     const visitors = realm.getValue(mdx.importVisitors$);
     let failure: Error | undefined;
-    const editor = createEditor({ namespace: 'loginote-mdx-preflight', nodes: realm.getValue(mdx.usedLexicalNodes$), onError(error) { failure = error; } });
+    const editor = createEditor({ namespace: 'studyassistant-mdx-preflight', nodes: realm.getValue(mdx.usedLexicalNodes$), onError(error) { failure = error; } });
     editor.update(() => adapter.importMarkdownToLexical({ root: $getRoot(), markdown, visitors,
       syntaxExtensions, mdastExtensions, ...descriptors }), { discrete: true });
     if (failure) throw failure;

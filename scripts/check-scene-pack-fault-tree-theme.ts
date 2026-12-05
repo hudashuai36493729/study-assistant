@@ -8,7 +8,7 @@ import { buildScenePack } from './build-scene-pack-example.mjs';
 import { s2BrowserIsolationConfig } from './vite-s2-browser.config';
 
 await buildScenePack({ sourceDir: path.resolve('examples/scene-packs/fault-tree') });
-const modules = process.env.SCENE_BROWSER_MODULES || process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
+const modules = process.env.SCENE_BROWSER_MODULES || process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
 const { chromium } = createRequire(path.join(modules, 'fta-theme.cjs'))('playwright');
 const output = path.resolve('output/fault-tree-theme'), entry = '/scripts/fixtures/s2-fault-tree-browser.html';
 const config = s2BrowserIsolationConfig();

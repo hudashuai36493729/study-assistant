@@ -1,4 +1,4 @@
-package app.loginote.mobile;
+package app.studyassistant.mobile;
 
 import android.content.Context;
 import android.util.AtomicFile;
@@ -20,7 +20,7 @@ import java.util.Set;
 
 /** Small native metadata index. Audio is never stored in WebView localStorage. */
 final class RecorderStore {
-    private static final String PREFS = "loginote_classroom_recorder";
+    private static final String PREFS = "studyassistant_classroom_recorder";
     private static final String AUDIO_UNAVAILABLE = "录音文件不存在或为空，未生成可播放音频。";
     private final Context context;
     private final File directory;

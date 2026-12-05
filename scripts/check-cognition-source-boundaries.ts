@@ -130,7 +130,7 @@ for (const target of ['private', 'metadata'] as const) {
 }
 pass('actual main-process migration retains newer/explicit-empty private state, is reload-idempotent and keeps a valid source across write failures and retry');
 
-const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-source-boundary-'));
+const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-source-boundary-'));
 try {
   const vault = path.join(directory, 'vault'), state = path.join(directory, 'user-state');
   await assert.rejects(saveVaultSnapshot(vault, state, [edited], async (file, text) => {
@@ -148,7 +148,7 @@ try {
   assert.equal(serializeMetadata(loaded).includes(phrase), false);
 } finally {
   assert.equal(path.dirname(path.resolve(directory)), path.resolve(os.tmpdir()));
-  assert.ok(path.basename(directory).startsWith('loginote-source-boundary-'));
+  assert.ok(path.basename(directory).startsWith('studyassistant-source-boundary-'));
   await fs.rm(directory, { recursive: true, force: true });
 }
 pass('actual atomic vault transaction and journal recovery separate private source from shared files and restore it after reload');

@@ -56,9 +56,9 @@ MAX_END_SILENCE_MS = 3000
 FALLBACK_ENERGY_THRESHOLD = 300
 
 # 模型目录解析优先级：
-# 1) 环境变量 LOGINOTE_MODELS_DIR（由 Electron 主进程 spawn 时注入，打包模式下必需）
+# 1) 环境变量 STUDYASSISTANT_MODELS_DIR（由 Electron 主进程 spawn 时注入，打包模式下必需）
 # 2) 源码运行时按 __file__ 推导（python/stt_server.py → 上级 models/）
-_ENV_MODELS_DIR = os.environ.get("LOGINOTE_MODELS_DIR", "")
+_ENV_MODELS_DIR = os.environ.get("STUDYASSISTANT_MODELS_DIR", "")
 if _ENV_MODELS_DIR:
     MODELS_DIR = _ENV_MODELS_DIR
 else:

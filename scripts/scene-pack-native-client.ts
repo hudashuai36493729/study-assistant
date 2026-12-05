@@ -4,10 +4,10 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { registerSceneInteractionPackIpc } from '../src/electron/sceneInteractionPackIpc';
 
-const stateRoot = path.resolve(process.env.LOGINOTE_PACK_NATIVE_STATE!);
-const bundleRoot = path.resolve(process.env.LOGINOTE_PACK_NATIVE_BUILD!);
-const proof = path.resolve(process.env.LOGINOTE_PACK_NATIVE_PROOF!);
-const scenario = process.env.LOGINOTE_PACK_NATIVE_CASE || 'installed';
+const stateRoot = path.resolve(process.env.STUDYASSISTANT_PACK_NATIVE_STATE!);
+const bundleRoot = path.resolve(process.env.STUDYASSISTANT_PACK_NATIVE_BUILD!);
+const proof = path.resolve(process.env.STUDYASSISTANT_PACK_NATIVE_PROOF!);
+const scenario = process.env.STUDYASSISTANT_PACK_NATIVE_CASE || 'installed';
 app.setPath('userData', stateRoot);
 app.disableHardwareAcceleration();
 // CI/desktop hosts can lack the native GPU subprocess dependencies.
@@ -50,7 +50,7 @@ void app.whenReady().then(async () => {
     return nativeRename(from, to);
   };
   const store = registerSceneInteractionPackIpc(ipcMain, { root: path.join(stateRoot, 'scene-interaction-packs'),
-    seed: process.env.LOGINOTE_PACK_NATIVE_SEED || undefined });
+    seed: process.env.STUDYASSISTANT_PACK_NATIVE_SEED || undefined });
   const sceneRoot = path.join(stateRoot, 'vault/scene-skills');
   await fs.mkdir(path.join(sceneRoot, 'scenes'), { recursive: true });
   const sceneFile = (id: string) => {

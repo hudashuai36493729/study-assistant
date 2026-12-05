@@ -4,8 +4,8 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { registerSceneInteractionPackIpc } from '../src/electron/sceneInteractionPackIpc';
 async function main() {
-  const root = process.env.LOGINOTE_S2_UPDATE_TEST_ROOT!;
-  assert(root && path.basename(root).startsWith('loginote-s2-update-'));
+  const root = process.env.STUDYASSISTANT_S2_UPDATE_TEST_ROOT!;
+  assert(root && path.basename(root).startsWith('studyassistant-s2-update-'));
   app.setPath('userData', path.join(root, 'profile')); await app.whenReady();
   console.log('S2 update: isolated Electron ready');
   let win: BrowserWindow;

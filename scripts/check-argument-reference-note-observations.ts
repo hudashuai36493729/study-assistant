@@ -15,7 +15,7 @@ import type { NoteItem } from '../src/types.ts';
 // reads the user's vault, invokes a model provider or changes production scores.
 const previousFetch = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('Network forbidden in note observation checks');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-reference-observations-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-reference-observations-'));
 const deferred = <T,>() => { let resolve!: (value: T) => void; const promise = new Promise<T>(done => { resolve = done; }); return { promise, resolve }; };
 const config: ArgumentReferenceModelConfig = { fingerprint: 'a'.repeat(64), providerLabel: 'Synthetic provider', modelName: 'synthetic-model',
   isRemote: true, provider: { apiType: 'openai-compatible', baseUrl: 'https://example.org/synthetic', apiKey: 'synthetic-only',
@@ -135,6 +135,6 @@ try {
 } finally {
   globalThis.fetch = previousFetch;
   const resolved = path.resolve(temporary), prefix = path.resolve(os.tmpdir()) + path.sep;
-  assert.ok(resolved.startsWith(prefix) && path.basename(resolved).startsWith('loginote-reference-observations-'));
+  assert.ok(resolved.startsWith(prefix) && path.basename(resolved).startsWith('studyassistant-reference-observations-'));
   await fs.rm(resolved, { recursive: true, force: true });
 }

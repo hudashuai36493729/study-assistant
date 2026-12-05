@@ -67,7 +67,7 @@ async function readRegular(filename: string) {
   } finally { await handle.close(); }
 }
 async function loadAuthorizedProvider() {
-  const anchorPath = path.join(os.homedir(), '.logi-note', 'storage-config.json');
+  const anchorPath = path.join(os.homedir(), '.study-assistant', 'storage-config.json');
   const anchorBytes = await readRegular(anchorPath), anchor = JSON.parse(anchorBytes.toString('utf8'));
   assert.ok(typeof anchor.dataRoot === 'string' && path.isAbsolute(anchor.dataRoot));
   const settingsPath = path.join(anchor.dataRoot, 'user-state', 'llm.json');

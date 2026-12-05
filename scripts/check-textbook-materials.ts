@@ -18,7 +18,7 @@ import { MaterialError } from '../src/services/textbook/materialScope.ts';
 import { readLocalMaterialCatalog, readLocalMaterialPage } from '../src/services/documentRagClient.ts';
 import { setBackgroundRagCompute, getBackgroundRagCompute } from '../src/electron/rag/backgroundComputeBridge.ts';
 
-const temp = await mkdtemp(path.join(os.tmpdir(), 'loginote-textbook-materials-'));
+const temp = await mkdtemp(path.join(os.tmpdir(), 'studyassistant-textbook-materials-'));
 const scope = { allowedDocIds: ['doc-lesson'] };
 const original = ['# 选择过载', '选择过载不等于选项越多一定越差。', '## 条件与边界',
   ...Array.from({ length: 140 }, (_, i) => `条件 ${i}：需要结合难度、偏好清晰度与信息负荷。`),
@@ -253,7 +253,7 @@ try {
   pass('素材比章节多时仍可分页，80 块上限可续读；组装结束复核变化、空原文解析失败均不伪报成功');
 } finally {
   assert.equal(path.dirname(temp), os.tmpdir());
-  assert.ok(path.basename(temp).startsWith('loginote-textbook-materials-'));
+  assert.ok(path.basename(temp).startsWith('studyassistant-textbook-materials-'));
   await rm(temp, { recursive: true, force: true });
 }
 process.stdout.write(`\n${checks} local textbook material checks passed (synthetic temporary disk; no cloud/user vault writes; native IPC and generation not tested).\n`);

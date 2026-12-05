@@ -23,7 +23,7 @@ export function useReviewExitGuard() {
   useEffect(() => {
     if (!state) return;
     const token = crypto.randomUUID();
-    const marker = 'loginoteReviewSaveLock';
+    const marker = 'studyassistantReviewSaveLock';
     window.history.pushState({ ...window.history.state, [marker]: token }, '');
     const onPop = () => {
       if (getSnapshot() && window.history.state?.[marker] !== token) {

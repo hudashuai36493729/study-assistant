@@ -231,7 +231,7 @@ await test('无个人命中或无资料时不浪费审核调用、不编造缺�
   }
 });
 
-const root = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-alignment-'));
+const root = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-alignment-'));
 const previousWindow = Object.getOwnPropertyDescriptor(globalThis, 'window'), previousFetch = globalThis.fetch;
 let privateReads = 0, docReads = 0, writes = 0;
 try {

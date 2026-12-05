@@ -52,7 +52,7 @@ async function storageScenario(options: { desktop?: any; cache?: string | null; 
       return { initialized: options.canonical || false, notes: options.indexed || [] }; },
     useStorageOwner() {}, noteSaveBaseline: { acknowledge() {} }, browserVaultInitialized: false, browserDirectoryInitialized: false,
     vaultSaveQueue: Promise.resolve(), storageOwner: vault, unconfirmedNativeSave: undefined,
-    LEGACY_NOTES_KEY: 'loginote_vault_notes',
+    LEGACY_NOTES_KEY: 'studyassistant_vault_notes',
     createInitialNotes: () => ['synthetic-seed'], saveAllNotesToStorage: async () => { writes++; if (options.saveError) throw new Error('save failure'); },
   });
   let result: any, failed = false; try { result = await load(); } catch { failed = true; }

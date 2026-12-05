@@ -15,7 +15,7 @@ import { AGENT_CAPABILITY_DOMAINS } from '../src/services/agent/capabilities';
 import type { AgentRuntimeContext } from '../src/services/agent/types';
 import type { NoteItem } from '../src/types';
 
-const temp = await mkdtemp(path.join(os.tmpdir(), 'loginote-textbook-cache-'));
+const temp = await mkdtemp(path.join(os.tmpdir(), 'studyassistant-textbook-cache-'));
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async () => { throw new Error('Live network forbidden'); };
 const project = { id: 'project-cache', title: '隔离缓存验收', noteType: 'project', content: 'MANUAL_NOTE_KEEP',

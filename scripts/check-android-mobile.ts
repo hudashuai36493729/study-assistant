@@ -12,7 +12,7 @@ import {createRoot} from 'react-dom/client';
 import {configureMobilePlatform} from '/src/mobile-prototype/mobile-platform.ts';
 import '/src/styles/design-tokens.css';
 import '@fontsource-variable/noto-serif-sc';
-const nativeKey='loginote.test.native-recorder';
+const nativeKey='studyassistant.test.native-recorder';
 let store=JSON.parse(localStorage.getItem(nativeKey)||'{"recordings":[],"active":null}');
 let restoredPhoto;
 const controls={failStart:false,failStop:false,failDelete:false,deferPhoto:false,photoPending:null,calls:{start:0,pause:0,resume:0,stop:0,photo:0,delete:0},
@@ -29,7 +29,7 @@ function setCurrent(state){const current=status();if(!current.id)throw Error('�
 function photo(){const data=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3ioAAAAASUVORK5CYII='),c=>c.charCodeAt(0));return new File([data],'课堂板书.png',{type:'image/png'});}
 const wav=new Uint8Array(44+800);const view=new DataView(wav.buffer);function word(offset,text){for(let i=0;i<text.length;i++)wav[offset+i]=text.charCodeAt(i);}word(0,'RIFF');view.setUint32(4,wav.length-8,true);word(8,'WAVE');word(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,8000,true);view.setUint32(28,8000,true);view.setUint16(32,1,true);view.setUint16(34,8,true);word(36,'data');view.setUint32(40,800,true);wav.fill(128,44);const audioUrl=URL.createObjectURL(new Blob([wav],{type:'audio/wav'}));
 configureMobilePlatform({isNative:true,recorder:{
- async start(options){controls.calls.start++;if(controls.failStart)throw Error('麦克风权限未授予');const record={id:options.id,title:options.title,state:'recording',durationMs:0,fileUri:'file:///data/user/0/app.loginote.mobile/files/'+options.id+'.m4a',startedAt:Date.now()};store.recordings=[...store.recordings.filter(r=>r.id!==record.id),record];store.active=record.id;save();return {...record};},
+ async start(options){controls.calls.start++;if(controls.failStart)throw Error('麦克风权限未授予');const record={id:options.id,title:options.title,state:'recording',durationMs:0,fileUri:'file:///data/user/0/app.studyassistant.mobile/files/'+options.id+'.m4a',startedAt:Date.now()};store.recordings=[...store.recordings.filter(r=>r.id!==record.id),record];store.active=record.id;save();return {...record};},
  async pause(){controls.calls.pause++;return setCurrent('paused');},
  async resume(){controls.calls.resume++;return setCurrent('recording');},
  async stop(){controls.calls.stop++;if(controls.failStop)throw Error('录音文件暂时无法关闭');return setCurrent('stopped');},
@@ -41,7 +41,7 @@ const {InteractiveApp}=await import('/src/mobile-prototype/InteractiveApp.tsx');
 createRoot(document.getElementById('root')).render(React.createElement(InteractiveApp));
 </script></body></html>`;
 
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.cwd(), 'android-mobile-check.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.cwd(), 'android-mobile-check.cjs'))('playwright');
 const server = await createServer({
   configFile: 'scripts/vite-mobile-prototype.config.ts',
   appType: 'custom', logLevel: 'error',
@@ -57,7 +57,7 @@ const server = await createServer({
 await server.listen();
 const address = server.httpServer!.address(); assert.ok(address && typeof address !== 'string');
 const origin = `http://127.0.0.1:${address.port}`;
-const key = 'loginote.interactions.v2';
+const key = 'studyassistant.interactions.v2';
 const output = 'docs/artifacts/mobile/android';
 await fs.mkdir(output, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -68,7 +68,7 @@ try {
   const page = await context.newPage(); page.on('pageerror', (error: Error) => errors.push(error.message)); page.on('dialog', (dialog: any) => dialog.accept());
   const state = () => page.evaluate((key: string) => JSON.parse(localStorage.getItem(key) || '{}'), key);
   const open = async () => { await page.goto(`${origin}/__android_test.html`); await page.waitForFunction(() => document.querySelector('nav[aria-label="主导航"]') || [...document.querySelectorAll('button')].some(button => button.textContent === '开始本机使用')); const entry = page.getByRole('button', { name: '开始本机使用', exact: true }); if (await entry.isVisible()) await entry.click(); await page.getByRole('navigation', { name: '主导航' }).waitFor(); };
-  const back = () => page.evaluate(() => { const detail = { handled: false }; window.dispatchEvent(new CustomEvent('loginote:native-back', { detail })); return detail.handled; });
+  const back = () => page.evaluate(() => { const detail = { handled: false }; window.dispatchEvent(new CustomEvent('studyassistant:native-back', { detail })); return detail.handled; });
   const nav = async (name: string) => {
     const navigation = page.getByRole('navigation', { name: '主导航' });
     for (let step = 0; step < 5 && !await navigation.isVisible(); step++) {
@@ -131,8 +131,8 @@ try {
   checks.push('原生停止失败可重试，成功归档音频 URI 与照片并提供回听');
 
   const restored = [
-    { id: 'stopped-class', title: '已结束的课堂', state: 'stopped', durationMs: 64000, fileUri: 'file:///data/user/0/app.loginote.mobile/files/stopped-class.m4a' },
-    { id: 'interrupted-class', title: '中断后恢复的课堂', state: 'interrupted', durationMs: 72000, fileUri: 'file:///data/user/0/app.loginote.mobile/files/interrupted-class.m4a' },
+    { id: 'stopped-class', title: '已结束的课堂', state: 'stopped', durationMs: 64000, fileUri: 'file:///data/user/0/app.studyassistant.mobile/files/stopped-class.m4a' },
+    { id: 'interrupted-class', title: '中断后恢复的课堂', state: 'interrupted', durationMs: 72000, fileUri: 'file:///data/user/0/app.studyassistant.mobile/files/interrupted-class.m4a' },
     { id: recorded.id, title: recorded.title, state: 'stopped', durationMs: recorded.duration * 1000, fileUri: recorded.audioUri },
   ];
   await page.evaluate((records: any[]) => (window as any).__nativeHarness.setRecordings(records), restored);
@@ -149,7 +149,7 @@ try {
   await page.getByRole('button', { name: '记录更多操作', exact: true }).click();
   await page.getByRole('button', { name: '删除记录', exact: true }).click();
   const beforeDeleteCalls = await page.evaluate(() => (window as any).__nativeHarness.calls.delete);
-  await page.evaluate(() => { const original = Storage.prototype.setItem; (window as any).__storageOriginal = original; Storage.prototype.setItem = function (key, value) { if (key === 'loginote.interactions.v2') throw Error('test quota'); return original.call(this, key, value); }; });
+  await page.evaluate(() => { const original = Storage.prototype.setItem; (window as any).__storageOriginal = original; Storage.prototype.setItem = function (key, value) { if (key === 'studyassistant.interactions.v2') throw Error('test quota'); return original.call(this, key, value); }; });
   await page.getByRole('button', { name: '确认删除', exact: true }).click();
   assert.equal(await page.evaluate(() => (window as any).__nativeHarness.calls.delete), beforeDeleteCalls, 'failed deletion-intent persistence must not delete the native recording');
   assert.ok((await state()).notes.some((note: any) => note.id === 'stopped-class'));
@@ -194,10 +194,10 @@ try {
   assert.ok(await back()); await page.getByRole('button', { name: '打开学习助手', exact: true }).waitFor();
   await openAssistant();
   assert.equal(await page.getByLabel('问问助手').inputValue(), '尚未发送的学习问题');
-  await page.evaluate(() => window.dispatchEvent(new CustomEvent('loginote:native-keyboard', { detail: { visible: true, height: 300 } })));
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent('studyassistant:native-keyboard', { detail: { visible: true, height: 300 } })));
   await page.waitForFunction(() => document.querySelector('.ix-root')?.getAttribute('data-keyboard') === 'true');
   assert.equal(await page.getByRole('navigation', { name: '主导航' }).isVisible(), false);
-  await page.evaluate(() => window.dispatchEvent(new CustomEvent('loginote:native-keyboard', { detail: { visible: false, height: 0 } })));
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent('studyassistant:native-keyboard', { detail: { visible: false, height: 0 } })));
   await page.waitForFunction(() => document.querySelector('.ix-root')?.getAttribute('data-keyboard') === 'false');
   assert.ok(await page.getByLabel('问问助手').isVisible());
   assert.ok(await back()); await page.getByRole('navigation', { name: '主导航' }).waitFor();

@@ -1,7 +1,7 @@
 import { applyAgentTaskStatePatch, normalizeAgentTaskState, type AgentTaskState, type AgentTaskStatePatch } from './taskStateCodec';
 type TaskApi={getAgentTaskScope?:()=>Promise<string>;loadAgentTaskState?:()=>Promise<{scopeId:string;state:unknown}>;
   saveAgentTaskState?:(scopeId:string,patch:AgentTaskStatePatch)=>Promise<void>};
-const KEY='loginote-agent-task-state-v1';
+const KEY='studyassistant-agent-task-state-v1';
 function native():TaskApi|undefined{
   const electron=typeof window==='undefined'?undefined:(window as unknown as {electronAPI?:{userState?:TaskApi}}).electronAPI;
   if(electron&&(!electron.userState?.getAgentTaskScope||!electron.userState.loadAgentTaskState||!electron.userState.saveAgentTaskState))

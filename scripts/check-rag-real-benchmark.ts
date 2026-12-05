@@ -7,7 +7,7 @@ import {
   inspectAnonymousRagCorpus,
 } from '../src/electron/rag/realCorpusBenchmark.ts';
 
-const root = await mkdtemp(path.join(os.tmpdir(), 'loginote-rag-benchmark-'));
+const root = await mkdtemp(path.join(os.tmpdir(), 'studyassistant-rag-benchmark-'));
 const indexDir = path.join(root, 'rag-index');
 await mkdir(indexDir, { recursive: true });
 

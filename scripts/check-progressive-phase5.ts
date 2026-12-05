@@ -113,7 +113,7 @@ Object.defineProperty(globalThis, 'window', { configurable: true, value: { elect
   materialRead: async (request: any) => ({ ok: true, value: { docId:request.docId,fileName: request.docId, version: 'v1', excerpts: [{ blockId:request.docId+':block:1',kind:'paragraph',sectionPath:'函数',textStart:0,textEnd:256,text: '函数将允许输入对应到唯一输出，根资料为子项目提供讲解依据。'.repeat(8) }] } }),
 } } } });
 try {
-  const documents = Array.from({ length: 4 }, (_, index) => ({ ...local[0], title: `函数教材${index + 1}`, documentId: `doc-material-${index + 1}`, url: `loginote-document://doc-material-${index + 1}` }));
+  const documents = Array.from({ length: 4 }, (_, index) => ({ ...local[0], title: `函数教材${index + 1}`, documentId: `doc-material-${index + 1}`, url: `studyassistant-document://doc-material-${index + 1}` }));
   const packets = await loadProgressiveMaterials(leaf, [{ ...root, resources: documents }, leaf]);
   assert.equal(packets.length, 4); assert.ok(readIds.includes('doc-material-4')); assert.ok(!readIds.includes('doc-other'));
 } finally { if (previousWindow) Object.defineProperty(globalThis, 'window', previousWindow); else delete (globalThis as any).window; }
@@ -127,7 +127,7 @@ await waitFor(() => healthStarted); const cancelledProbe = assert.rejects(probe,
 checks.push('附件探测尚未返回时可立即取消，关闭或迁移不等待网络健康检查，无迟到下载或入库');
 
 const before = note('rebase', '编辑中的根项目', { resources: [resource('函数')] });
-const docResource: ResourceItem = { title: '函数教材', kind: 'local', documentId: 'doc-background', url: 'loginote-document://doc-background', sourceUrl: resource('函数').url };
+const docResource: ResourceItem = { title: '函数教材', kind: 'local', documentId: 'doc-background', url: 'studyassistant-document://doc-background', sourceUrl: resource('函数').url };
 const update = { noteId: before.id, before: before.resources!, resources: [docResource], updatedAt: '2026-11-01T01:00:00Z' };
 const current = { ...before, content: 'PRIVATE_UNSAVED_BODY', title: '未保存标题', updatedAt: '2026-11-01T00:30:00Z' };
 const rebased = rebasePreparedResources(current, before, update)!;

@@ -45,7 +45,7 @@ import { ReviewMasteryResults } from './ReviewMasteryResults';
 import { ReviewPerformanceSummary } from './ReviewPerformanceSummary';
 import { ReviewFeedbackSummary } from './ReviewFeedbackSummary';
 import { ReviewResultHeading } from './ReviewResultHeading';
-import { LogiNoteLogoMark } from './LogiNoteLogo';
+import { StudyAssistantLogoMark } from './StudyAssistantLogo';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -878,8 +878,8 @@ export const ReviewChat: React.FC<ReviewChatProps> = ({
     <div className="review-session-page">
       <header className="review-session-header">
         <div className="review-session-brand">
-          <span className="review-session-brand-mark"><LogiNoteLogoMark /></span>
-          <strong>LogiNote</strong>
+          <span className="review-session-brand-mark"><StudyAssistantLogoMark /></span>
+          <strong>学习助手</strong>
           <i aria-hidden="true" />
           <button type="button" onClick={() => void handleExitAndSave()} disabled={materialOpen.pending || isScoring || isTutorResponding || isSavingCognition}
             aria-label={isSavingCognition ? '正在保存复习' : exitSaveError ? '重试保存并退出复习' : '退出复习并保存'}

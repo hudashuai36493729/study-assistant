@@ -21,7 +21,7 @@ export async function loadEvidenceEpisodes(): Promise<LearningEpisode[]> {
     if (!desktop.userState?.loadLearningEpisodes) throw new Error('学习事件读取服务不可用');
     value = await desktop.userState.loadLearningEpisodes(true);
   } else if (typeof localStorage !== 'undefined') {
-    const raw = localStorage.getItem('loginote-learning-episodes-v1');
+    const raw = localStorage.getItem('studyassistant-learning-episodes-v1');
     if (raw !== null) {
       value = JSON.parse(raw);
       if (value === null) throw new Error('学习事件文件格式无效');

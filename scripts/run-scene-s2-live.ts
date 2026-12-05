@@ -100,7 +100,7 @@ console.log('Dry run: --execute --run-id UNIQUE_ID [--continue-after PRIOR_ID] [
   assert(!reviewOnlyId || safeId.test(reviewOnlyId) && reviewOnlyId !== runId && args[4] === reviewOnlyId,
     'Review-only must continue the exact prior approval ledger');
   assert(!scopeSourceId || safeId.test(scopeSourceId) && scopeSourceId !== runId);
-  const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.logi-note', 'storage-config.json'), 'utf8'));
+  const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.study-assistant', 'storage-config.json'), 'utf8'));
   const settings = JSON.parse(await fs.readFile(path.join(anchor.dataRoot, 'user-state', 'llm.json'), 'utf8')).settings;
   const selectedId = settings.workflowBinding['scene-general-turn'] || settings.defaultProviderId;
   const selected = settings.providers.find((p: LlmProvider) => p.id === selectedId && p.enabled);
@@ -408,7 +408,7 @@ console.log('Dry run: --execute --run-id UNIQUE_ID [--continue-after PRIOR_ID] [
     count.calls++; count.tokens += tokens;
     await fs.appendFile(path.join(output, 'dispatch.jsonl'), JSON.stringify({ kind, tokens, usage: usage(), at: new Date().toISOString() }) + '\n');
   };
-  const cache = new Map([['loginote_llm_settings', JSON.stringify({ ...settings, providers: [provider] })]]);
+  const cache = new Map([['studyassistant_llm_settings', JSON.stringify({ ...settings, providers: [provider] })]]);
   Object.assign(globalThis, { localStorage: { getItem: (key: string) => cache.get(key) ?? null, setItem: (key: string, value: string) => cache.set(key, value) } });
   let activeSignal: AbortSignal | undefined, stoppedTransport = false, index = 0;
   const controller = new AbortController(), overallTimer = setTimeout(() => controller.abort(), 600000);

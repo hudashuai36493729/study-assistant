@@ -110,7 +110,7 @@ for (const args of [['--unknown'], ['--predictions'], ['--export-inputs', '--pre
   assert.notEqual(spawnSync(process.execPath, ['--experimental-strip-types', cli, ...args]).status, 0);
 }
 // End-to-end offline CLI check with generated test data, never touching a user vault.
-const tempDirectory = mkdtempSync(path.join(os.tmpdir(), 'loginote-argument-eval-'));
+const tempDirectory = mkdtempSync(path.join(os.tmpdir(), 'studyassistant-argument-eval-'));
 try {
   const predictionFile = path.join(tempDirectory, 'predictions.json');
   writeFileSync(predictionFile, JSON.stringify({ datasetFingerprint: inventory.datasetFingerprint, predictions: oracle }));
@@ -125,7 +125,7 @@ try {
 } finally {
   // Exact directory returned by mkdtemp, checked before recursive cleanup.
   assert.equal(path.dirname(tempDirectory), path.resolve(os.tmpdir()));
-  assert.ok(path.basename(tempDirectory).startsWith('loginote-argument-eval-'));
+  assert.ok(path.basename(tempDirectory).startsWith('studyassistant-argument-eval-'));
   rmSync(tempDirectory, { recursive: true, force: true });
 }
 console.log('Argument relation evaluation checks passed (32 synthetic cases; evaluator self-tests only, no model calls).');

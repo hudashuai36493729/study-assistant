@@ -6,7 +6,7 @@ import { build } from 'esbuild';
 import { readFileSync } from 'node:fs';
 
 // Compile the actual React/Lexical nodes, stripping styles only. No browser, vault or model is involved.
-if (!process.env.LOGINOTE_EDITOR_TEST_BUNDLE) {
+if (!process.env.STUDYASSISTANT_EDITOR_TEST_BUNDLE) {
   const workspace = fileURLToPath(new URL('../', import.meta.url));
   const cacheRoot = path.join(workspace, 'node_modules', '.cache');
   await mkdir(cacheRoot, { recursive: true });
@@ -19,8 +19,8 @@ if (!process.env.LOGINOTE_EDITOR_TEST_BUNDLE) {
         builder.onResolve({ filter: /\.css$/ }, args => ({ path: args.path, namespace: 'empty-style' }));
         builder.onLoad({ filter: /.*/, namespace: 'empty-style' }, () => ({ contents: '', loader: 'js' }));
       } }],
-      define: { 'process.env.LOGINOTE_EDITOR_TEST_BUNDLE': '"1"',
-        'process.env.LOGINOTE_EDITOR_TEST_ROOT': JSON.stringify(workspace) }, logLevel: 'silent' });
+      define: { 'process.env.STUDYASSISTANT_EDITOR_TEST_BUNDLE': '"1"',
+        'process.env.STUDYASSISTANT_EDITOR_TEST_ROOT': JSON.stringify(workspace) }, logLevel: 'silent' });
     await import(pathToFileURL(outfile).href);
   } finally {
     assert.ok(path.resolve(temporary).startsWith(path.resolve(cacheRoot) + path.sep));
@@ -32,7 +32,7 @@ if (!process.env.LOGINOTE_EDITOR_TEST_BUNDLE) {
   const { prepareMarkdownForMdx } = await import('../src/services/markdownMdxCompatibility');
   const { assertMdxNoteImportable, insertMdxMarkdownSafely, prepareMdxEditorInput, MdxNoteCompatibilityError } = await import('../src/components/mdxNotePreflight');
   const { mdxMarkdownCompatibilityPlugin } = await import('../src/components/MdxMarkdownCompatibilityPlugin');
-  const workspace = process.env.LOGINOTE_EDITOR_TEST_ROOT!;
+  const workspace = process.env.STUDYASSISTANT_EDITOR_TEST_ROOT!;
   const library = (name: string) => import(pathToFileURL(path.join(workspace, 'node_modules/@mdxeditor/editor/dist', name)).href);
   const [{ Realm }, lexical, mdx, core, importer, exporter, mathNodes, footnotes, codeEditors, mathSyntax, mathAst, gfmSyntax, gfmAst, mdast] = await Promise.all([
     import('@mdxeditor/gurx'), import('lexical'), import('@mdxeditor/editor'), library('plugins/core/index.js'),

@@ -1,4 +1,4 @@
-/* 论证画布专属设计 token（作用域限定在 .argument-canvas-scope 内，不污染 loginote 全局） */
+/* 论证画布专属设计 token（作用域限定在 .argument-canvas-scope 内，不污染 studyassistant 全局） */
 .argument-canvas-scope {
   --color-primary: var(--ln-accent, #2f5743);
   --color-secondary: var(--ln-accent-muted, #a9cdb0);

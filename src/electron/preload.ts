@@ -55,8 +55,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     respond: (reply: { requestId: string; ok: boolean; backgroundTasks?: number; error?: string }) => ipcRenderer.send('application:exit-ready', reply),
   },
   appearance: {
-    initialTheme: process.argv.includes('--loginote-theme=dark') ? 'dark'
-      : process.argv.includes('--loginote-theme=light') ? 'light' : undefined,
+    initialTheme: process.argv.includes('--studyassistant-theme=dark') ? 'dark'
+      : process.argv.includes('--studyassistant-theme=light') ? 'light' : undefined,
     getTheme: () => ipcRenderer.invoke('window:theme-get'),
     updateTheme: (theme: 'light' | 'dark') => ipcRenderer.invoke('window:theme-update', theme),
     onThemeChanged: (callback: (theme: unknown) => void) => {

@@ -149,7 +149,7 @@ const history = { state: {} as any, replaceState(value: any) { this.state = valu
 class FakeElement {}
 const contextHook = execute(hook.getText(context).replace('export function', 'function'), {
   immediately: (commit: () => void) => commit(),
-  EMPTY_CONTEXT_NAVIGATION, openContextNote, moveContextNavigation, allowCognitionLeave, HISTORY_KEY: 'loginoteNoteVisit',
+  EMPTY_CONTEXT_NAVIGATION, openContextNote, moveContextNavigation, allowCognitionLeave, HISTORY_KEY: 'studyassistantNoteVisit',
   useRef: (value: any) => slots[cursor++] ||= { current: value },
   useState: (value: any) => { const i = cursor++; slots[i] ||= { value }; return [slots[i].value, (next: any) => { slots[i].value = next; }]; },
   useCallback: (fn: any) => { cursor++; return fn; },
@@ -163,10 +163,10 @@ allowed = false; navigation.open('a'); assert.equal(pushes, 0); assert.equal(nav
 allowed = true; navigation.open('a'); const currentMarker = history.state; assert.equal(pushes, 1);
 allowed = false; navigation.move(-1); assert.deepEqual(moves, []);
 const pop = (state: any) => { history.state = state; listeners.get('popstate')!({ state }); };
-pop({ loginoteNoteVisit: { session: 'session-fixture', cursor: -1 } });
+pop({ studyassistantNoteVisit: { session: 'session-fixture', cursor: -1 } });
 assert.deepEqual(moves, [1]); assert.equal(navigation.getSnapshot().cursor, 0);
 pop(currentMarker); assert.deepEqual(moves, [1], 'restored marker cannot create a rollback loop');
-allowed = true; pop({ loginoteNoteVisit: { session: 'session-fixture', cursor: -1 } });
+allowed = true; pop({ studyassistantNoteVisit: { session: 'session-fixture', cursor: -1 } });
 assert.equal(navigation.getSnapshot().cursor, -1);
 // Same production context hook with an asynchronous note-save gate: native
 // back must retain the editor on failure and restore the browser history marker.
@@ -180,7 +180,7 @@ const guarded = contextHook((commit: () => void, cancel?: () => void) => saveGat
 }, cancel));
 guarded.open('a'); const savedMarker = history.state;
 dirty = true; failWrite = true; write = new Promise<void>(yes => { complete = yes; });
-pop({ loginoteNoteVisit: { session: 'session-fixture', cursor: -1 } });
+pop({ studyassistantNoteVisit: { session: 'session-fixture', cursor: -1 } });
 assert.equal(guarded.getSnapshot().cursor, 0, 'native back cannot hide the dirty editor before acknowledgement');
 complete(); for (let i = 0; i < 20; i++) await Promise.resolve();
 assert.equal(guarded.getSnapshot().cursor, 0); assert.equal(moves.at(-1), 1, 'failed native back rolls browser history forward');
@@ -190,6 +190,6 @@ for (let i = 0; i < 20; i++) await Promise.resolve();
 assert.equal(moves.length, beforeBack + 1, 'repeated back requests during a save must issue only one native traversal');
 guarded.move(-1); assert.equal(moves.length, beforeBack + 1, 'await native popstate before allowing another history.go');
 assert.equal(moves.at(-1), -1, 'manual back begins only after a successful save');
-pop({ loginoteNoteVisit: { session: 'session-fixture', cursor: -1 } });
+pop({ studyassistantNoteVisit: { session: 'session-fixture', cursor: -1 } });
 assert.equal(guarded.getSnapshot().cursor, -1);
 console.log('PASS cognition leave: actual App routes, Agent close/Escape/audit/clear, argument exit/delete/quality and context/browser back rollback; all memory-only.');

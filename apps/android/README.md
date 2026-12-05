@@ -1,6 +1,6 @@
-# LogiNote Android
+# StudyAssistant Android
 
-Android 首版工程，复用已确认的手机与平板界面。应用 ID 为 `app.loginote.mobile`，版本 `0.1.0`，最低 Android 7 / API 24，需 Android System WebView / Chrome 100+，编译与目标 API 36。Capacitor、Android 运行时及 CLI 固定为 8.6.0；依赖使用独立 lockfile，不更改桌面端依赖。
+Android 首版工程，复用已确认的手机与平板界面。应用 ID 为 `app.studyassistant.mobile`，版本 `0.1.0`，最低 Android 7 / API 24，需 Android System WebView / Chrome 100+，编译与目标 API 36。Capacitor、Android 运行时及 CLI 固定为 8.6.0；依赖使用独立 lockfile，不更改桌面端依赖。
 
 ## 当前范围
 
@@ -54,7 +54,7 @@ SDK 许可由执行者明确确认；脚本不伪造许可哈希或静默回答�
 
 ```powershell
 # 项目根目录，复用已有 Playwright + Chrome
-$env:LOGINOTE_BROWSER_MODULES='包含 playwright 的 node_modules 绝对路径'
+$env:STUDYASSISTANT_BROWSER_MODULES='包含 playwright 的 node_modules 绝对路径'
 node scripts/run-tsx-safe.cjs scripts/check-android-mobile.ts
 node scripts/run-tsx-safe.cjs scripts/check-mobile-interactions.ts
 node scripts/run-tsx-safe.cjs scripts/check-recap-assistant-links.ts

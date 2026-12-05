@@ -1,11 +1,11 @@
 # Android 课堂录音原生桥接
 
-将本目录的三个 `.java` 文件复制到生成工程的 `android/app/src/main/java/app/loginote/mobile/`。将 `AndroidManifest.fragment.xml` 中权限合并到 `<manifest>`，服务声明合并到 `<application>`。
+将本目录的三个 `.java` 文件复制到生成工程的 `android/app/src/main/java/app/studyassistant/mobile/`。将 `AndroidManifest.fragment.xml` 中权限合并到 `<manifest>`，服务声明合并到 `<application>`。
 
 `MainActivity` 在 `super.onCreate()` 前注册插件：
 
 ```java
-package app.loginote.mobile;
+package app.studyassistant.mobile;
 
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;

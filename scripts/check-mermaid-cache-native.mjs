@@ -10,7 +10,7 @@ import { build, preview } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const require = createRequire(import.meta.url);
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'mermaid-cache.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'mermaid-cache.cjs'))('playwright');
 const parent = path.resolve('.tmp-textbook-check'); await fs.mkdir(parent, { recursive: true });
 const directory = await fs.mkdtemp(path.join(parent, 'mermaid-cache-native-'));
 const assets = path.join(directory, 'assets');

@@ -27,8 +27,8 @@ await writeManifest([entry('doc-lesson'),entry('doc-outside')]);
 await fs.writeFile(path.join(root,'documents/doc-lesson.md'),original);
 await prepareMaterial({allowedDocIds:['doc-lesson']},'doc-lesson');
 const version=(await getMaterialCatalog({allowedDocIds:['doc-lesson'],docId:'doc-lesson',limit:1})).document.version!;
-const note:NoteItem={id:'leaf',title:'荷马时代的心灵观与斯内尔的发现之争',noteType:'project',projectRole:'learning',content:'PRIVATE_NOTE_BODY',tags:[],links:[],backlinks:[],dueDates:[],createdAt:'a',updatedAt:'a',resources:[{title:'心理学史教材',kind:'local',documentId:'doc-lesson',url:'loginote-document://doc-lesson'}]};
-const outside={...note,id:'other-root',resources:[{title:'别的根项目资料',kind:'local' as const,documentId:'doc-outside',url:'loginote-document://doc-outside'}]};
+const note:NoteItem={id:'leaf',title:'荷马时代的心灵观与斯内尔的发现之争',noteType:'project',projectRole:'learning',content:'PRIVATE_NOTE_BODY',tags:[],links:[],backlinks:[],dueDates:[],createdAt:'a',updatedAt:'a',resources:[{title:'心理学史教材',kind:'local',documentId:'doc-lesson',url:'studyassistant-document://doc-lesson'}]};
+const outside={...note,id:'other-root',resources:[{title:'别的根项目资料',kind:'local' as const,documentId:'doc-outside',url:'studyassistant-document://doc-outside'}]};
 const focus='荷马的身体词汇：没有统一灵魂的人，说明斯内尔的论证与反例';
 let ticks=0;const timer=setInterval(()=>ticks++,1);
 const searched=await searchMaterialText({allowedDocIds:['doc-lesson'],docId:'doc-lesson',query:focus,subject:note.title,limit:12});clearInterval(timer);
@@ -67,8 +67,8 @@ const proof:any={root,status:'passed',synthetic:{sections:searched.document.bloc
 if(process.argv.includes('--real-book')){
   // Only the user-referenced uploaded book is copied. Never copy the vault,
   // model settings, restatements, answers, or change the original library.
-  const config=JSON.parse(await fs.readFile(path.join(os.homedir(), '.logi-note', 'storage-config.json'),'utf8'));
-  const docId=process.env.LOGINOTE_TEST_DOCUMENT_ID;assert.ok(docId,'--real-book requires LOGINOTE_TEST_DOCUMENT_ID for the explicitly authorized fixture document');const manifest=JSON.parse(await fs.readFile(path.join(config.dataRoot,'rag-index/manifest.json'),'utf8'));
+  const config=JSON.parse(await fs.readFile(path.join(os.homedir(), '.study-assistant', 'storage-config.json'),'utf8'));
+  const docId=process.env.STUDYASSISTANT_TEST_DOCUMENT_ID;assert.ok(docId,'--real-book requires STUDYASSISTANT_TEST_DOCUMENT_ID for the explicitly authorized fixture document');const manifest=JSON.parse(await fs.readFile(path.join(config.dataRoot,'rag-index/manifest.json'),'utf8'));
   const doc=(Array.isArray(manifest)?manifest:manifest.documents).find((d:any)=>d.id===docId);assert.ok(doc);
   const fixture=path.join(root,'book-copy');await fs.mkdir(path.join(fixture,'documents'),{recursive:true});await fs.mkdir(path.join(fixture,'rag-index'),{recursive:true});
   const file=path.join(config.dataRoot,'documents',docId+doc.extension),structured=path.join(config.dataRoot,'rag-index','structured-'+docId+'.json');
@@ -76,7 +76,7 @@ if(process.argv.includes('--real-book')){
   const before=[await hash(file),await hash(structured)];
   await fs.copyFile(file,path.join(fixture,'documents',docId+doc.extension));await fs.copyFile(structured,path.join(fixture,'rag-index','structured-'+docId+'.json'));
   setDataRoot(fixture);await writeManifest([{...doc,status:'pending'}]);
-  const realNote={...note,resources:[{...note.resources![0],documentId:docId,url:'loginote-document://'+docId}]};
+  const realNote={...note,resources:[{...note.resources![0],documentId:docId,url:'studyassistant-document://'+docId}]};
   const real=await loadProgressiveMaterials(realNote,[realNote],focus,undefined,{search:searchMaterialText,page:readMaterialPage,catalog:getMaterialCatalog,web:async()=>[]});
   assert.ok(real.length>0);assert.ok(real.some(s=>/荷马/u.test(s.text)));assert.ok(real.every(s=>!s.locator?.includes('版权信息')&&!s.locator?.includes('发展心理学组织')),'same-surname discussion outside the Homer topic is not useful evidence');
   assert.deepEqual([await hash(file),await hash(structured)],before,'real book and parsed original remain byte-identical');

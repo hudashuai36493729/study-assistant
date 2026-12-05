@@ -11,7 +11,7 @@ import type { LlmProvider, LlmSettings } from '../src/types.ts';
 const previousFetch = globalThis.fetch;
 let calls = 0;
 globalThis.fetch = async () => { calls++; return assert.fail('Network forbidden in reference model checks'); };
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-reference-model-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-reference-model-'));
 const roots = { dataRoot: temporary, vaultRoot: path.join(temporary, 'vault'), userStateDir: path.join(temporary, 'user-state') };
 const target = path.join(roots.userStateDir, USER_STATE_FILES.llm);
 let checks = 0;
@@ -88,6 +88,6 @@ try {
 } finally {
   globalThis.fetch = previousFetch;
   const resolved = path.resolve(temporary), prefix = path.resolve(os.tmpdir()) + path.sep;
-  assert.ok(resolved.startsWith(prefix) && path.basename(resolved).startsWith('loginote-reference-model-'));
+  assert.ok(resolved.startsWith(prefix) && path.basename(resolved).startsWith('studyassistant-reference-model-'));
   await fs.rm(resolved, { recursive: true, force: true });
 }

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/assets/loginote-readme.svg" width="144" height="144" alt="LogiNote 世界树 Logo" />
+  <img src="docs/assets/studyassistant-readme.svg" width="144" height="144" alt="StudyAssistant 世界树 Logo" />
 </p>
 
-<h1 align="center">LogiNote · 让理解生长为知识</h1>
+<h1 align="center">StudyAssistant · 让理解生长为知识</h1>
 
 <p align="center">
   <strong>本地优先的 AI 学习工作台 · Local-first Agentic Learning Workspace</strong>
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GlimmerElve/LogiNote-Chinese-version-/releases"><img src="https://img.shields.io/badge/Release-v1.1.2-2F5743?style=flat-square&amp;logo=github&amp;logoColor=white" alt="桌面版本 1.1.2" /></a>
+  <a href="https://github.com/GlimmerElve/StudyAssistant-Chinese-version-/releases"><img src="https://img.shields.io/badge/Release-v1.1.2-2F5743?style=flat-square&amp;logo=github&amp;logoColor=white" alt="桌面版本 1.1.2" /></a>
   <img src="https://img.shields.io/badge/Platform-Windows-557A62?style=flat-square" alt="平台 Windows" />
   <img src="https://img.shields.io/badge/Electron-35-47848F?style=flat-square&amp;logo=electron&amp;logoColor=white" alt="Electron 35" />
   <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React 19" />
@@ -23,22 +23,22 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GlimmerElve/LogiNote-Chinese-version-/releases"><strong>下载 Windows 安装包</strong></a>
+  <a href="https://github.com/GlimmerElve/StudyAssistant-Chinese-version-/releases"><strong>下载 Windows 安装包</strong></a>
   · <a href="#核心能力">功能介绍</a>
   · <a href="#技术栈与源码结构">开发文档</a>
-  · <a href="https://github.com/GlimmerElve/LogiNote-Chinese-version-/issues">问题反馈</a>
+  · <a href="https://github.com/GlimmerElve/StudyAssistant-Chinese-version-/issues">问题反馈</a>
   · <a href="CONTRIBUTING.md">参与贡献</a>
 </p>
 
 ---
 
-以本地笔记为基础，将学习规划、个性化教材、复述复盘、简测、个人认知图谱与模拟练习连接起来。LogiNote 希望帮助你看清「准备学什么、哪里还没理解、自己形成了哪些认识，以及能否把知识用于实际情境」。
+以本地笔记为基础，将学习规划、个性化教材、复述复盘、简测、个人认知图谱与模拟练习连接起来。StudyAssistant 希望帮助你看清「准备学什么、哪里还没理解、自己形成了哪些认识，以及能否把知识用于实际情境」。
 
 当前桌面版本：**1.1.2**。主要交付 Windows 安装包；社区平台正在独立开发，移动端处于交互原型与架构设计阶段，尚不提供正式的 iOS / Android 客户端或私人数据自动跨端同步。
 
 ## 快速开始
 
-1. 从本项目 [Releases](https://github.com/GlimmerElve/LogiNote-Chinese-version-/releases) 获取 Windows 安装包，安装后打开 LogiNote。
+1. 从本项目 [Releases](https://github.com/GlimmerElve/StudyAssistant-Chinese-version-/releases) 获取 Windows 安装包，安装后打开 StudyAssistant。
 2. 在设置中配置模型服务商、Base URL、API Key 和模型名称。基础笔记与本地数据管理不要求调用云端模型；AI 工作流需要可用的模型服务。
 3. 创建学习计划，设定个人周预算、本计划每日投入和学习日，再确认项目草图。
 4. 打开当天的叶子项目，生成学习任务，补全关联知识点，并按需准备教材与参考资料。
@@ -162,7 +162,7 @@
 ## 备份与换电脑
 
 1. 在「设置 → 本地数据与备份 → 打开目录」确认当前实际数据路径。
-2. 完全退出两台电脑上的 LogiNote，先备份目标电脑的已有数据。
+2. 完全退出两台电脑上的 StudyAssistant，先备份目标电脑的已有数据。
 3. 将旧电脑实际数据目录的**完整内容**复制到目标电脑实际使用的数据目录，而不是程序安装目录；不要多套一层文件夹。
 4. 打开目标电脑的软件，核对数据路径、笔记、资料清单与个人状态。
 
@@ -173,7 +173,7 @@
 - `h5p/packages/`：原始 H5P 包；个人进度在 `user-state/h5p/`，对外分享包时不要附带个人进度。
 - 根目录下的 `note-embeddings.json`、`textbook-reference-embeddings.json` 等文件（如存在）。
 
-不要照搬旧电脑主目录 `.logi-note/storage-config.json` 中的绝对路径锚点。JSON 笔记导出不等于完整备份；最稳妥的方式是复制整个实际数据目录。
+不要照搬旧电脑主目录 `.study-assistant/storage-config.json` 中的绝对路径锚点。JSON 笔记导出不等于完整备份；最稳妥的方式是复制整个实际数据目录。
 
 **漏迁移资料清单**：使用「设置 → 本地数据与备份 → 扫描并恢复」，扫描 `documents/` 中未登记的文件，确认后补录到「待整理」。不会覆盖有效清单、修改原文件、自动解析或调用模型，也不能恢复丢失的原名称、分类和项目绑定。损坏的清单不会被扫描覆盖，应优先从原电脑恢复；需要索引时再到资料详情中建立。
 
@@ -234,12 +234,12 @@ npm.cmd run electron
 在普通 PowerShell 中进入仓库根目录，执行：
 
 ```powershell
-npm.cmd run dist -- --output-dir "D:\LogiNoteBuildOutput"
+npm.cmd run dist -- --output-dir "D:\StudyAssistantBuildOutput"
 ```
 
 该命令构建数学后端、预置 S2 包、正式前端和 Electron，再生成安装包；不执行安装、不上传。交付文件为：
 
-- `LogiNote-Setup-版本.exe`：用户手动安装与分发使用。
+- `StudyAssistant-Setup-版本.exe`：用户手动安装与分发使用。
 - 对应 `.exe.blockmap`：自动更新的差分块图。
 - `latest.yml`：自动更新的版本与校验信息。
 
@@ -252,10 +252,10 @@ npm.cmd run dist -- --output-dir "D:\LogiNoteBuildOutput"
 已安装程序的隔离启动检查：
 
 ```powershell
-node scripts/check-installed-startup.mjs "D:\安装目录\LogiNote.exe" "D:\LogiNoteBuildOutput"
+node scripts/check-installed-startup.mjs "D:\安装目录\StudyAssistant.exe" "D:\StudyAssistantBuildOutput"
 ```
 
-此检查不运行安装器；它创建合成数据目录，验证实际应用的主页面、preload、数据根 IPC、正常退出和再次启动，不读取真实学习库、不调用云端模型。需要开发环境的 Playwright，可用 `LOGINOTE_PLAYWRIGHT_MODULES` 指定已有的 `node_modules` 目录。打包本身不依赖 Playwright。
+此检查不运行安装器；它创建合成数据目录，验证实际应用的主页面、preload、数据根 IPC、正常退出和再次启动，不读取真实学习库、不调用云端模型。需要开发环境的 Playwright，可用 `STUDYASSISTANT_PLAYWRIGHT_MODULES` 指定已有的 `node_modules` 目录。打包本身不依赖 Playwright。
 
 ### 开发检查
 

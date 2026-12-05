@@ -28,7 +28,7 @@ const note = (id: string): NoteItem => ({ id, title: `项目${id}`, content: '',
 const book = { id: 'book', fileName: '基于大模型的RAG应用开发与优化.pdf', fileType: 'pdf', extension: '.pdf', size: 50,
   indexable: true, status: 'ready', uploadAt: '2026-11-08', chunkCount: 1, totalChars: 50 } as UploadedDocument;
 let notes = [note('A'), note('B'), note('C')];
-notes[0].resources = [{ title: book.fileName, url: 'loginote-document://book', documentId: book.id, kind: 'local' }];
+notes[0].resources = [{ title: book.fileName, url: 'studyassistant-document://book', documentId: book.id, kind: 'local' }];
 let saves = 0;
 const port = createDocumentBindingPort({ assertReady() {}, scope: async () => 'scope', notes: () => notes, list: async () => [book],
   commit: async change => { notes = applyWorkspaceNoteChange(notes, change); saves++; return { operationId: 'bind-shared', saved: true, changedNoteIds: change.after.map(item => item.id) }; }, flush: async () => {} });

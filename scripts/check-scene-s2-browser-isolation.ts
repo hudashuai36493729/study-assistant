@@ -39,7 +39,7 @@ const denied = ['/', '/index.html', '/src/main.tsx', '/src/App.tsx', '/argument-
   '/src/services/memory/memoryContextBuilder.ts', '/src/services/scene/sceneCompute.ts', '/src/services/scene/sceneEngine.ts',
   '/scripts/fixtures/../run-scene-s2-live.ts', '/scripts/fixtures/%2e%2e/run-scene-s2-live.ts', '/scripts/fixtures/%252e%252e/private',
   '//foreign.invalid/src/services/scene/sceneS2Canvas.ts', '/src\\services\\storage.ts', '/@id/__vite-browser-external',
-  '/@fs/C:/Users/PRIVATE_TEST_USER/.logi-note/storage-config.json', '/@fs/' + abs('.ui-preview/synthetic-private.json'),
+  '/@fs/C:/Users/PRIVATE_TEST_USER/.study-assistant/storage-config.json', '/@fs/' + abs('.ui-preview/synthetic-private.json'),
   '/@fs/' + abs('src/services/storage.ts')];
 for (const entry of denied) assert.equal(s2BrowserAllowedRequest(entry), false, entry);
 for (const module of ['src/App.tsx', 'src/main.tsx', 'src/services/storage.ts', 'src/services/electronUserState.ts', 'src/services/ragService.ts',

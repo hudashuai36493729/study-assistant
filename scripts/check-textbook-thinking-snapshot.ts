@@ -52,7 +52,7 @@ const manualHash = await hashTextbookProviders(captured, policy, snapshot); asse
 const previousManual = structuredClone(snapshot); delete previousManual.figureBudget;
 validateTextbookThinkingSnapshot(previousManual, policy);
 assert.notEqual(await hashTextbookProviders(captured, policy, previousManual), manualHash, 'Old sidecars without a figure allowance retain their original 4096 authority and distinct hash'); checks++;
-const memory = new Map([['loginote_llm_settings', JSON.stringify(settings)]]);
+const memory = new Map([['studyassistant_llm_settings', JSON.stringify(settings)]]);
 Object.assign(globalThis, { localStorage: { getItem: (key: string) => memory.get(key) ?? null, setItem: (key: string, value: string) => memory.set(key, value), removeItem: (key: string) => memory.delete(key) } });
 const body = '# 合成教材\n\n已讲授的通用内容。';
 const job = { stage: 'published', spec: { projectNoteId: 'synthetic-project', allowCloud: true, promptVersion: 7, providerHash: manualHash,
@@ -60,7 +60,7 @@ const job = { stage: 'published', spec: { projectNoteId: 'synthetic-project', al
 const approval = interactiveFigureApproval(job, 'synthetic-project', createHash('sha256').update(body).digest('hex'));
 assert.deepEqual(approval.thinkingSnapshot, snapshot); checks++;
 Object.assign(globalThis, { window: { electronAPI: { textbook: { figureApproval: async () => structuredClone(approval) } } } });
-memory.set('loginote_llm_settings', JSON.stringify({ ...settings, workflowThinking: { 'textbook-chapter': 'off' } }));
+memory.set('studyassistant_llm_settings', JSON.stringify({ ...settings, workflowThinking: { 'textbook-chapter': 'off' } }));
 assert.equal(await textbookProviderSnapshot(true, policy), legacyHash, 'Changing workflow UI preferences cannot rewrite an unmarked old-task hash'); checks++;
 assert.equal(await textbookProviderSnapshot(true, policy, snapshot), manualHash, 'Existing manual jobs use their captured preference, not today\'s UI'); checks++;
 assert.equal((await approvedLegacyProvider({ projectId: 'synthetic-project', legacy: true, jobId: 'synthetic-job' }, body)).id, glm.id,

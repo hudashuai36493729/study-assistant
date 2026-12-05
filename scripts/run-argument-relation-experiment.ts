@@ -24,7 +24,7 @@ async function main() {
   console.log(JSON.stringify(preflight));
   if (!execute) return; // Dry-run does not even read credentials.
 
-  const anchor = JSON.parse(await readFile(path.join(os.homedir(), '.logi-note/storage-config.json'), 'utf8'));
+  const anchor = JSON.parse(await readFile(path.join(os.homedir(), '.study-assistant/storage-config.json'), 'utf8'));
   if (typeof anchor.dataRoot !== 'string' || !anchor.dataRoot) throw new Error('Missing configured data root');
   const settings: LlmSettings = JSON.parse(await readFile(path.join(anchor.dataRoot, 'user-state/llm.json'), 'utf8')).settings;
   const providerId = settings.workflowBinding['document-knowledge-extract'] || settings.defaultProviderId;

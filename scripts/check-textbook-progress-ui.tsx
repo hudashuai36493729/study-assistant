@@ -16,14 +16,14 @@ import { cachedTextbookProgress, publishTextbookProgress, subscribeTextbookProgr
 import { textbookResumeCall } from '../src/services/textbook/resume';
 import { backgroundWorkflowResumeCall } from '../src/services/agent/workflowToolNames';
 
-if (!process.env.LOGINOTE_PROGRESS_TEST_BUNDLE) {
+if (!process.env.STUDYASSISTANT_PROGRESS_TEST_BUNDLE) {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const cache = path.join(root, 'node_modules', '.cache'); await mkdir(cache, { recursive: true });
   const temp = await mkdtemp(path.join(cache, 'textbook-progress-ui-'));
   try {
     const outfile = path.join(temp, 'check.mjs');
     await build({ entryPoints: [fileURLToPath(import.meta.url)], outfile, bundle: true, platform: 'node', format: 'esm', target: 'node22', packages: 'external',
-      loader: { '.css': 'empty' }, define: { 'process.env.LOGINOTE_PROGRESS_TEST_BUNDLE': '"1"', 'process.env.LOGINOTE_PROGRESS_TEST_ROOT': JSON.stringify(root) }, logLevel: 'silent' });
+      loader: { '.css': 'empty' }, define: { 'process.env.STUDYASSISTANT_PROGRESS_TEST_BUNDLE': '"1"', 'process.env.STUDYASSISTANT_PROGRESS_TEST_ROOT': JSON.stringify(root) }, logLevel: 'silent' });
     await import(pathToFileURL(outfile).href);
   } finally { assert.ok(path.resolve(temp).startsWith(path.resolve(cache) + path.sep)); await rm(temp, { recursive: true, force: true }); }
 } else {
@@ -100,7 +100,7 @@ if (!process.env.LOGINOTE_PROGRESS_TEST_BUNDLE) {
   assert.equal(textbookProgressSnapshot(job, true).repairTargets!.length, 0);
   assert.ok(!render(textbookProgressSnapshot(job, true)).includes('待修复：'));
   pass('同阶段六条意见只显示一个修复位置；已应用的历史意见不再显示为当前待修复');
-  const root = process.env.LOGINOTE_PROGRESS_TEST_ROOT!;
+  const root = process.env.STUDYASSISTANT_PROGRESS_TEST_ROOT!;
   const panel = await readFile(path.join(root, 'src/components/AgentPanel.tsx'), 'utf8');
   const hook = await readFile(path.join(root, 'src/components/textbook/useTextbookProgress.ts'), 'utf8');
   assert.ok(panel.includes('<TextbookProgressCard'));

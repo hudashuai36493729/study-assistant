@@ -1,7 +1,7 @@
 import type { ArgumentFunctionType } from '../../types';
 
 /**
- * 论证结构编辑器 · ArgDoc 类型定义（loginote 侧存储模型）
+ * 论证结构编辑器 · ArgDoc 类型定义（studyassistant 侧存储模型）
  *
  * 与 argument-editor-standalone 的 ArgDoc 结构对齐，供心流复盘分析产出的
  * 论证结构（逐句标注 + 连线 + 漏洞）持久化到笔记 vault。

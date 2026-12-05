@@ -157,7 +157,7 @@ function fixture() {
 {
   const f = fixture(); f.remove('keep', { stopPropagation() {} }); await f.afterPaint();
   assert.deepEqual(f.events.map(event => [event.type, event.init?.detail]),
-    [['loginote:knowledge-maintenance', { kind: 'delete', ids: ['keep'] }]]);
+    [['studyassistant:knowledge-maintenance', { kind: 'delete', ids: ['keep'] }]]);
   assert.equal(f.env.notesRef.current, f.initial); assert.equal(f.env.pendingNotesRef.current, null);
   assert.equal(f.writes.length, 0); assert.equal(f.status().pendingCount, 0);
   pass('知识笔记删除仍进入维护审核入口，不绕过确认直接进入通用乐观删除队列');

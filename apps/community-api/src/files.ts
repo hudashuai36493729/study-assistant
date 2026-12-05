@@ -30,7 +30,7 @@ export class FileService {
     this.directory=path.resolve(options.directory);this.key=encryptionKey(options.grantKey);this.uploadTtl=lifetime(options.uploadTtlMs,15*60_000);this.downloadTtl=lifetime(options.downloadTtlMs,5*60_000);
   }
   private uploadToken(row:Pick<AttachmentRow,'id'|'owner_id'|'upload_expires_at'>):string{
-    return createHmac('sha256',this.key).update(`loginote:private-upload:v1:${row.id}:${row.owner_id}:${new Date(row.upload_expires_at).toISOString()}`).digest('base64url');
+    return createHmac('sha256',this.key).update(`studyassistant:private-upload:v1:${row.id}:${row.owner_id}:${new Date(row.upload_expires_at).toISOString()}`).digest('base64url');
   }
   private intent(row:AttachmentRow):UploadIntent{return {attachmentId:row.id,uploadToken:this.uploadToken(row),expiresAt:new Date(row.upload_expires_at).toISOString(),state:row.state as 'pending'|'ready',bytes:Number(row.bytes)};}
   private async directoryReady():Promise<void>{

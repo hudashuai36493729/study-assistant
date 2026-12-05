@@ -22,7 +22,7 @@ npm run dev
 
 默认 API 只监听 `127.0.0.1:5180`。另启动 `apps/community-web`，在网站专用 `.env.local` 中显式设置 `VITE_COMMUNITY_API_URL=http://127.0.0.1:5180/api/community/v1` 后重新启动 Vite。未设置时继续使用独立的交互原型，不会把演示人物当作真实账号。
 
-当前机器已创建专用开发数据库集群 `.ui-preview/community-local/pgdata`（仅 `127.0.0.1:55433`），社区业务库为 `loginote_community`，使用独立非超级用户 `community_app`；不使用既有 Windows 数据库服务或阶段 2 合成测试库。真实配置保存在 ignored `apps/community-api/.env` 与 `apps/community-web/.env.local`，不保存用户提供的匿名访问令牌。双击根目录“启动社区网站.bat”或从根运行 `node --require ./scripts/node-os-userinfo-fallback.cjs scripts/start-community-local.mjs` 可启动本机数据库、API 与网页。API／网页日志位于 ignored `.ui-preview/community-local`；这不是正式阿里云部署。
+当前机器已创建专用开发数据库集群 `.ui-preview/community-local/pgdata`（仅 `127.0.0.1:55433`），社区业务库为 `studyassistant_community`，使用独立非超级用户 `community_app`；不使用既有 Windows 数据库服务或阶段 2 合成测试库。真实配置保存在 ignored `apps/community-api/.env` 与 `apps/community-web/.env.local`，不保存用户提供的匿名访问令牌。双击根目录“启动社区网站.bat”或从根运行 `node --require ./scripts/node-os-userinfo-fallback.cjs scripts/start-community-local.mjs` 可启动本机数据库、API 与网页。API／网页日志位于 ignored `.ui-preview/community-local`；这不是正式阿里云部署。
 
 网站入口：`#/account` 为注册、验证、登录、退出、找回、管理员验证；`#/feedback` 为反馈及工单；`#/admin` 为真实治理后台。显式启用服务模式后，全站不读取合成记录；公共动态、资源市场、个人数据、私信、共学群及资讯使用真实服务。
 

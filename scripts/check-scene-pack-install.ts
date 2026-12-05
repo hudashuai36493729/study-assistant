@@ -10,7 +10,7 @@ import { createScenePackImporter, inspectScenePackImport } from '../src/electron
 import { createSceneInteractionPackStore } from '../src/electron/sceneInteractionPackStore';
 import type { registerSceneInteractionPackIpc } from '../src/electron/sceneInteractionPackIpc';
 const require = createRequire(import.meta.url);
-const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-scene-install-'));
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-scene-install-'));
 const manifest = (version = '1.0.0') => ({ protocolVersion: 1, id: 'update-probe', version, name: '合成更新包', paradigm: 'S2', paradigmApiVersion: 1, requiredServices: [] });
 const files = (version = '1.0.0', code = 'export const value=1;') => ({ 'manifest.json': strToU8(JSON.stringify(manifest(version))),
   'main.js': strToU8(code), 'styles.css': strToU8('.probe{color:green}'), 'agent.json': strToU8('{}') });
@@ -87,6 +87,6 @@ try {
   assert.equal(ipc.busy(), false); assert.equal((await store.list()).packs.length, 4);
   console.log('PASS production install IPC: transient initialization recovery/refresh then install, trusted caller only, native cancellation, epoch revalidation, duplicate-operation lock, busy/exit protection and immediate discovery');
 } finally {
-  assert.equal(path.dirname(temp), path.resolve(os.tmpdir())); assert.ok(path.basename(temp).startsWith('loginote-scene-install-'));
+  assert.equal(path.dirname(temp), path.resolve(os.tmpdir())); assert.ok(path.basename(temp).startsWith('studyassistant-scene-install-'));
   await fs.rm(temp, { recursive: true, force: true });
 }

@@ -115,7 +115,7 @@ test('real HTTP chat keeps current consent and group permissions inside the veri
     return {status:response.status,...await response.json()};
   };
   const ok=async(...args:Parameters<typeof req>)=>{const result=await req(...args);assert.ok(result.status>=200&&result.status<300,JSON.stringify(result));return result.value;};
-  const login=async(label:string):Promise<Who>=>{const session=await app.hostedAuth!.login({email:label+'@http-window.example.test',password});return {id:session.account.id,cookie:'loginote_community_session='+session.sessionToken,csrf:session.csrfToken};};
+  const login=async(label:string):Promise<Who>=>{const session=await app.hostedAuth!.login({email:label+'@http-window.example.test',password});return {id:session.account.id,cookie:'studyassistant_community_session='+session.sessionToken,csrf:session.csrfToken};};
   try{
     const a=await login('a'),b=await login('b');let room='';
     await t.test('message reads, sends, conversation state and follows share verification without stale message data',async()=>{

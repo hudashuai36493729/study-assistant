@@ -29,7 +29,7 @@ const provider: LlmProvider = { id: 'synthetic-glm-budget', name: 'Synthetic GLM
 let settings: LlmSettings = { providers: [provider], defaultProviderId: provider.id, workflowBinding: {} };
 const modelPolicy = defaultTextbookModelPolicy();
 const providerHash = await hashTextbookProviders({ 'textbook-blueprint': provider, 'textbook-chapter': provider, 'textbook-quality': provider }, modelPolicy);
-const memory = new Map([['loginote_llm_settings', JSON.stringify(settings)]]);
+const memory = new Map([['studyassistant_llm_settings', JSON.stringify(settings)]]);
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window'), originalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
 Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
   getItem: (key: string) => memory.get(key) ?? null, setItem: (key: string, value: string) => memory.set(key, value), removeItem: (key: string) => memory.delete(key),

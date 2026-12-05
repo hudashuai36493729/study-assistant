@@ -113,7 +113,7 @@ export async function runReferenceRagAcceptance(args: readonly string[]) {
   const project = note('acceptance-synthetic-project', '纯合成验收项目', '仅用于本轮独立实验，不是用户真实资料或认知。', 'project');
   const notes = tasks.map(task => ({ ...note(`acceptance-source-${task}`, `合成参考-${task}`, sources[task].content, 'knowledge'),
     parentId: project.id, referenceSources: [{ title: '纯合成实验约定，不认证外部事实', type: 'web' as const,
-      url: 'https://example.org/loginote-synthetic-acceptance' }] }));
+      url: 'https://example.org/studyassistant-synthetic-acceptance' }] }));
   await save('saved-synthetic-notes.json', [project, ...notes]);
   await saveVaultSnapshot(roots.vaultRoot, roots.userStateDir, [project, ...notes]);
   const controller = new AbortController(), stop = () => controller.abort(); process.once('SIGINT', stop);

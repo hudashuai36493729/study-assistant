@@ -4,12 +4,12 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { preview } from 'vite';
 
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.cwd(), 'interaction-check.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.cwd(), 'interaction-check.cjs'))('playwright');
 const server = await preview({ configFile: 'scripts/vite-mobile-prototype.config.ts', logLevel: 'error', preview: { host: '127.0.0.1', port: 0, strictPort: false } });
 const address = server.httpServer.address();
 assert.ok(address && typeof address !== 'string');
 const origin = `http://127.0.0.1:${address.port}`;
-const key = 'loginote.interactions.v2';
+const key = 'studyassistant.interactions.v2';
 const output = 'docs/artifacts/mobile/interactions';
 await fs.mkdir(output, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -74,7 +74,7 @@ try {
   await page.getByRole('button', { name: '拍照', exact: true }).click();
   await (await choosing).setFiles({ name: '板书.png', mimeType: 'image/png', buffer: png });
   await page.waitForFunction((key: string) => JSON.parse(localStorage.getItem(key)!).session.photos.length === 1, key);
-  await page.evaluate(() => { const original = Storage.prototype.setItem; (window as any).__storageOriginal = original; Storage.prototype.setItem = function (key, value) { if (key === 'loginote.interactions.v2') throw Error('test quota'); return original.call(this, key, value); }; });
+  await page.evaluate(() => { const original = Storage.prototype.setItem; (window as any).__storageOriginal = original; Storage.prototype.setItem = function (key, value) { if (key === 'studyassistant.interactions.v2') throw Error('test quota'); return original.call(this, key, value); }; });
   await page.getByRole('button', { name: '结束并保存' }).click(); assert.ok((await snapshot()).session);
   await page.evaluate(() => { Storage.prototype.setItem = (window as any).__storageOriginal; });
   await page.getByRole('button', { name: '结束并保存' }).click();
@@ -137,7 +137,7 @@ try {
   await nav('消息'); await page.getByRole('button', { name: /小林.*你说的例题/ }).click(); await page.getByLabel('聊天消息').fill('私聊草稿');
   await page.getByRole('button', { name: '返回', exact: true }).click(); await page.getByRole('button', { name: /高数学习小组/ }).click(); assert.equal(await page.getByLabel('聊天消息').inputValue(), '');
   await page.getByRole('button', { name: '返回', exact: true }).click(); await page.getByRole('button', { name: /小林.*私聊草稿|小林.*你说的例题/ }).click(); assert.equal(await page.getByLabel('聊天消息').inputValue(), '私聊草稿');
-  await page.evaluate(() => { const original = Storage.prototype.setItem; (window as any).__storageOriginal = original; Storage.prototype.setItem = function (key, value) { if (key === 'loginote.interactions.v2') throw Error('test quota'); return original.call(this, key, value); }; });
+  await page.evaluate(() => { const original = Storage.prototype.setItem; (window as any).__storageOriginal = original; Storage.prototype.setItem = function (key, value) { if (key === 'studyassistant.interactions.v2') throw Error('test quota'); return original.call(this, key, value); }; });
   await page.getByRole('button', { name: '发送消息', exact: true }).click(); assert.equal(await page.getByLabel('聊天消息').inputValue(), '私聊草稿'); assert.equal((await snapshot()).chats.lin?.length || 0, 0);
   await page.evaluate(() => { Storage.prototype.setItem = (window as any).__storageOriginal; }); await page.getByRole('button', { name: '发送消息', exact: true }).click(); assert.equal((await snapshot()).chats.lin.length, 1);
   await page.getByRole('button', { name: '会话设置' }).click(); await page.getByRole('button', { name: '屏蔽会话', exact: true }).click(); assert.ok(await page.getByRole('button', { name: '解除屏蔽' }).isVisible()); await page.getByRole('button', { name: '解除屏蔽' }).click();
@@ -175,7 +175,7 @@ try {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   checks.push('320px 助手与聊天输入栏各三按钮，触控区域至少48px，附件收入加号菜单且无横向溢出');
   const badContext = await browser.newContext(); const bad = await badContext.newPage();
-  await bad.addInitScript(({ key }: { key: string }) => { localStorage.setItem(key, '{broken'); sessionStorage.setItem('loginote.demo-session', 'yes'); }, { key });
+  await bad.addInitScript(({ key }: { key: string }) => { localStorage.setItem(key, '{broken'); sessionStorage.setItem('studyassistant.demo-session', 'yes'); }, { key });
   await bad.goto(`${origin}/design/mobile-prototype/index.html`); await bad.getByRole('button', { name: '录音', exact: true }).click();
   assert.equal(await bad.evaluate((key: string) => Object.keys(localStorage).some(k => k.startsWith(`${key}.recovery.`) && localStorage.getItem(k) === '{broken'), key), true); await badContext.close();
   checks.push('损坏缓存写入前保留原始备份');

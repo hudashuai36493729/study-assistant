@@ -90,7 +90,7 @@ try {
   assert.equal(hits[0].usableAsFactEvidence, false);
   assert.equal(readCognitionMaterials(hits)[0].sourceKind, 'flow-review-argument');
   assert.throws(() => readSavedFlowGraphs([{ ...graphs[0], usableAsFactEvidence: true }]));
-  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-flow-post-'));
+  const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-flow-post-'));
   let embedded = 0;
   const index = createFlowReviewArgumentIndex(temporary, async texts => { embedded += texts.length; return texts.map(() => Array(384).fill(.05)); });
   await index.syncNotes([note]);
@@ -104,11 +104,11 @@ try {
   await index.syncNotes([edited]); assert.equal(embedded, 3, 'Only changed node text is re-vectorized');
   await index.syncNotes([{ ...edited, argumentDocs: [], learningReviewRecords: [] }]);
   assert.equal((await index.search('可靠性')).length, 0, 'Deletion removes old searchable graph without changing the original note');
-  const fallback = createFlowReviewArgumentIndex(await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-flow-fallback-')), async () => { throw new Error('model_unavailable'); });
+  const fallback = createFlowReviewArgumentIndex(await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-flow-fallback-')), async () => { throw new Error('model_unavailable'); });
   await fallback.syncNotes([note]); assert.equal((await fallback.status()).vectorStatus, 'unavailable');
   assert.ok((await fallback.search('可靠性')).length, 'Embedding failure preserves lexical graph retrieval, no cloud fallback');
   let finishEmbedding!: (value: number[][]) => void;
-  const running = createFlowReviewArgumentIndex(await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-flow-running-')),
+  const running = createFlowReviewArgumentIndex(await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-flow-running-')),
     () => new Promise(resolve => { finishEmbedding = resolve; }));
   const saving = running.syncNotes([note]);
   assert.equal((await running.status()).processing, true, 'Background work is visible without waiting for embedding');
@@ -120,7 +120,7 @@ try {
   assert.equal(JSON.stringify(note), inputBefore);
 
   if (process.argv.includes('--read-current')) {
-    const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.logi-note', 'storage-config.json'), 'utf8'));
+    const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.study-assistant', 'storage-config.json'), 'utf8'));
     const root = anchor.dataRoot;
     const profileText = await fs.readFile(path.join(root, 'user-state/profile.json'), 'utf8');
     const current = JSON.parse(profileText).profile;

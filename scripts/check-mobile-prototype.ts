@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { preview } from 'vite';
 
 // Uses an existing Playwright installation. No production vault, account or AI calls.
-const modules = process.env.LOGINOTE_BROWSER_MODULES || process.cwd();
+const modules = process.env.STUDYASSISTANT_BROWSER_MODULES || process.cwd();
 const { chromium } = createRequire(path.join(modules, 'mobile-prototype-check.cjs'))('playwright');
 const server = await preview({ configFile: 'scripts/vite-mobile-prototype.config.ts', logLevel: 'error', preview: { host: '127.0.0.1', port: 0, strictPort: false } });
 const address = server.httpServer.address();
@@ -15,7 +15,7 @@ const output = path.resolve('docs/artifacts/mobile/phase-1');
 await fs.mkdir(path.join(output, 'screenshots'), { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const errors: string[] = [], external: string[] = [], checks: string[] = [];
-const key = 'loginote.mobile-prototype.v1';
+const key = 'studyassistant.mobile-prototype.v1';
 try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', hasTouch: true });
   // Browser fixture is literal JS so the TS runner cannot inject name helpers

@@ -12,7 +12,7 @@ if (!process.argv.includes('--execute')) {
   console.log('One optional DeepSeek request: synthetic square-function lesson only; no user notes, no retry.');
 } else {
   try {
-    const anchor = JSON.parse(await readFile(path.join(os.homedir(), '.logi-note', 'storage-config.json'), 'utf8'));
+    const anchor = JSON.parse(await readFile(path.join(os.homedir(), '.study-assistant', 'storage-config.json'), 'utf8'));
     const settings = deserializeLlmState(await readFile(path.join(path.resolve(anchor.dataRoot), 'user-state', USER_STATE_FILES.llm), 'utf8'));
     assert.ok(settings);
     const eligible = (value: typeof settings.providers[number]) => { try { return value.enabled && value.apiType === 'openai-compatible'

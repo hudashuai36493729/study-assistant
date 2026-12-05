@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 import { compileElectron } from '../scripts/build-electron.mjs';
 import { prepareElectronRuntime } from '../scripts/start-electron.mjs';
 import { writeTextbookRegion } from '../src/services/textbook/noteContent.ts';
-const {chromium}=createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'flow-diagnostic.cjs'))('playwright');
+const {chromium}=createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'flow-diagnostic.cjs'))('playwright');
 const root=await fsp.mkdtemp(path.resolve('build/flow-exit-native-'));
 const appRoot=path.join(root,'app'),state=path.join(root,'state');
 await fsp.mkdir(path.join(appRoot,'dist-electron'),{recursive:true});
@@ -37,7 +37,7 @@ utilityProcess.fork=()=>{const worker=new EventEmitter();worker.postMessage=mess
 const register=ipcMain.handle.bind(ipcMain);ipcMain.handle=(channel,handler)=>register(channel,async(...args)=>{const traced=/^(vault:|user-state:agent-task-scope)/u.test(channel);if(traced)log({phase:'start',channel});if(channel==='vault:save-reading-positions')await new Promise(r=>setTimeout(r,500));try{const result=await handler(...args);if(traced)log({phase:'ack',channel});return result;}catch(error){if(traced)log({phase:'error',channel,message:error.message});throw error;}});
 require(${JSON.stringify(path.resolve('scripts/note-save-native-bootstrap.cjs'))});`);
 const logFile=path.join(root,'process.log'),fd=fs.openSync(logFile,'w');
-const env={...process.env,LOGINOTE_SAVE_NATIVE_ROOT:root,SAVE_NATIVE_REAL_DIALOG:'auto'};delete env.ELECTRON_RUN_AS_NODE;
+const env={...process.env,STUDYASSISTANT_SAVE_NATIVE_ROOT:root,SAVE_NATIVE_REAL_DIALOG:'auto'};delete env.ELECTRON_RUN_AS_NODE;
 const runtime=await prepareElectronRuntime();
 const child=spawn(runtime,[bootstrap,'--remote-debugging-port=0'],{cwd:process.cwd(),env,windowsHide:true,stdio:['ignore',fd,fd]});
 const exited=new Promise(resolve=>child.once('exit',(code,signal)=>resolve({code,signal})));

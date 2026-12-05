@@ -118,7 +118,7 @@ export function deriveResourcePreferenceSignals(
   };
 }
 
-export const RESOURCE_STATE_STORAGE_KEY = 'loginote_resource_state_v1';
+export const RESOURCE_STATE_STORAGE_KEY = 'studyassistant_resource_state_v1';
 
 export function emptyResourceState(): ResourceStateFile {
   return { version: 1, feedback: {}, health: {}, discoveryPreferences: {} };

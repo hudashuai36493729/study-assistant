@@ -23,7 +23,7 @@ export function useSceneGuard() {
   useEffect(() => {
     if (status === 'idle') return;
     const token = crypto.randomUUID();
-    const marker = 'loginoteSceneLock';
+    const marker = 'studyassistantSceneLock';
     window.history.pushState({ ...window.history.state, [marker]: token }, '');
     const handlePop = () => { if (!sceneAllowsNavigation(statusRef.current) && window.history.state?.[marker] !== token) { window.history.forward(); notifyBlocked(); } };
     const handleUnload = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ''; };

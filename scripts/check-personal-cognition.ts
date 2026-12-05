@@ -316,7 +316,7 @@ await test('扩展格式拒绝损坏节点状态、待复核引用、变更目�
   ]) { const copy = structuredClone(next); corrupt(copy); assert.throws(() => parseCognitionFile(copy)); }
 });
 
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-cognition-test-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-cognition-test-'));
 try {
   const directory = path.join(temporary, 'user-state');
   await test('独立私人目录持久化与重读一致', async () => {
@@ -385,7 +385,7 @@ try {
   });
 } finally {
   // Only the exact, freshly allocated test directory; never touches the configured user data root.
-  assert.ok(path.basename(temporary).startsWith('loginote-cognition-test-'));
+  assert.ok(path.basename(temporary).startsWith('studyassistant-cognition-test-'));
   assert.equal(path.dirname(temporary), os.tmpdir());
   await fs.rm(temporary, { recursive: true, force: true });
 }

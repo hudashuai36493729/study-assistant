@@ -14,7 +14,7 @@ function production<T>(file: string, overrides: Record<string, unknown>): T {
   new Function('require', 'module', 'exports', code)((name: string) => name in overrides ? overrides[name] : require(name), module, module.exports);
   return module.exports as T;
 }
-const root = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-h5p-recovery-'));
+const root = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-h5p-recovery-'));
 try {
   const bytes = Buffer.from(zipSync({
     'h5p.json': strToU8(JSON.stringify({ title: 'Recovery fixture', mainLibrary: 'H5P.Probe', preloadedDependencies: [{ machineName: 'H5P.Probe', majorVersion: 1, minorVersion: 0 }] })),
@@ -89,6 +89,6 @@ try {
   assert.deepEqual(await fs.readFile(alias), bytes);
   console.log('PASS unknown hard links are still rejected and never automatically removed');
 } finally {
-  assert.equal(path.dirname(path.resolve(root)), path.resolve(os.tmpdir())); assert.ok(path.basename(root).startsWith('loginote-h5p-recovery-'));
+  assert.equal(path.dirname(path.resolve(root)), path.resolve(os.tmpdir())); assert.ok(path.basename(root).startsWith('studyassistant-h5p-recovery-'));
   await fs.rm(root, { recursive: true, force: true });
 }

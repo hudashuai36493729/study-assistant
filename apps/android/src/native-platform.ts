@@ -43,12 +43,12 @@ function emitRestoredPhoto(file: File) {
 async function restoredCamera(event: RestoredListenerEvent) {
   if (event.pluginId !== 'Camera' || event.methodName !== 'getPhoto') return;
   if (!event.success) {
-    if (!isCancellation(event.error)) window.dispatchEvent(new CustomEvent('loginote:native-error', { detail: { message: event.error?.message || '相机恢复失败，请重新拍摄。' } }));
+    if (!isCancellation(event.error)) window.dispatchEvent(new CustomEvent('studyassistant:native-error', { detail: { message: event.error?.message || '相机恢复失败，请重新拍摄。' } }));
     return;
   }
   try { emitRestoredPhoto(await photoFile(event.data as Photo)); }
   catch (error) {
-    window.dispatchEvent(new CustomEvent('loginote:native-error', { detail: { message: error instanceof Error ? error.message : '恢复的照片无法读取。' } }));
+    window.dispatchEvent(new CustomEvent('studyassistant:native-error', { detail: { message: error instanceof Error ? error.message : '恢复的照片无法读取。' } }));
   }
 }
 
@@ -99,18 +99,18 @@ async function install() {
   // Register the restoration listener before rendering the React UI, then buffer the file.
   handles.push(await App.addListener('appRestoredResult', restoredCamera));
   handles.push(await App.addListener('appStateChange', state => {
-    if (state.isActive) window.dispatchEvent(new CustomEvent('loginote:native-resume'));
+    if (state.isActive) window.dispatchEvent(new CustomEvent('studyassistant:native-resume'));
   }));
   handles.push(await App.addListener('backButton', () => {
     const detail = { handled: false };
-    window.dispatchEvent(new CustomEvent('loginote:native-back', { detail }));
+    window.dispatchEvent(new CustomEvent('studyassistant:native-back', { detail }));
     if (!detail.handled) void App.minimizeApp().catch(() => { /* Never exit/kill an active recorder. */ });
   }));
   handles.push(await Keyboard.addListener('keyboardWillShow', info => {
-    window.dispatchEvent(new CustomEvent('loginote:native-keyboard', { detail: { visible: true, height: info.keyboardHeight } }));
+    window.dispatchEvent(new CustomEvent('studyassistant:native-keyboard', { detail: { visible: true, height: info.keyboardHeight } }));
   }));
   handles.push(await Keyboard.addListener('keyboardWillHide', () => {
-    window.dispatchEvent(new CustomEvent('loginote:native-keyboard', { detail: { visible: false, height: 0 } }));
+    window.dispatchEvent(new CustomEvent('studyassistant:native-keyboard', { detail: { visible: false, height: 0 } }));
   }));
 }
 

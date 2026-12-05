@@ -1,5 +1,5 @@
 /**
- * 受控画布组件（loginote 版，完整迁移编辑器交互）
+ * 受控画布组件（studyassistant 版，完整迁移编辑器交互）
  *
  * props 进 ArgDoc、onChange 出 ArgDoc。内部用 zustand canvasStore 维护编辑态。
  * 完整支持：拖拽、连线、双击编辑、右键菜单（切换类型/删除）、快捷键（Tab/Shift+Tab/Ctrl+Enter/Delete/Ctrl+Z/Ctrl+Y/Ctrl+C/Ctrl+V）、问题气泡。

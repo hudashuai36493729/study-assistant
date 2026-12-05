@@ -21,7 +21,7 @@ import type { DocumentChunk, DocumentSearchResult, NoteItem, NoteSearchResult, U
 // Deterministic protocol checks only: all sources, review votes and publications are synthetic.
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('No network allowed in argument search bridge checks');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-argument-search-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-argument-search-'));
 let checks = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
 const rootScopeId = 'synthetic-search-root', environmentId = 'synthetic-search-environment';
@@ -208,6 +208,6 @@ try {
 } finally {
   globalThis.fetch = originalFetch;
   assert.equal(path.dirname(path.resolve(temporary)), path.resolve(os.tmpdir()));
-  assert.ok(path.basename(temporary).startsWith('loginote-argument-search-'));
+  assert.ok(path.basename(temporary).startsWith('studyassistant-argument-search-'));
   await fs.rm(temporary, { recursive: true, force: true });
 }

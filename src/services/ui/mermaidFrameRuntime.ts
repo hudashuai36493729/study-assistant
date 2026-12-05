@@ -43,7 +43,7 @@ if (worker && parent === window) {
 if (sessionValid && parent !== window) {
   window.addEventListener('message', event => {
     const value = event.data;
-    if (event.source !== parent || !value || typeof value !== 'object' || value.kind !== 'loginote-mermaid-render'
+    if (event.source !== parent || !value || typeof value !== 'object' || value.kind !== 'studyassistant-mermaid-render'
       || value.session !== session || typeof value.requestId !== 'string' || !/^[\w-]{1,160}$/u.test(value.requestId)
       || typeof value.id !== 'string' || !/^[\w-]{1,160}$/u.test(value.id)
       || typeof value.code !== 'string' || !validTextbookVisualKind(value.visualKind)
@@ -51,15 +51,15 @@ if (sessionValid && parent !== window) {
       || value.width !== undefined && (!Number.isFinite(value.width) || value.width < 260 || value.width > 1000)
       || typeof value.dark !== 'boolean') return;
     const requestId = value.requestId as string;
-    if (busy) { send({ kind: 'loginote-mermaid-error', requestId, error: '图示渲染任务仍在运行' }); return; }
+    if (busy) { send({ kind: 'studyassistant-mermaid-error', requestId, error: '图示渲染任务仍在运行' }); return; }
     busy = true;
     void (async () => {
       try {
-        send({ kind: 'loginote-mermaid-result', requestId, ...await render(value) });
+        send({ kind: 'studyassistant-mermaid-result', requestId, ...await render(value) });
       } catch (error) {
-        send({ kind: 'loginote-mermaid-error', requestId, error: (error instanceof Error ? error.message : String(error)).slice(0, 500) });
+        send({ kind: 'studyassistant-mermaid-error', requestId, error: (error instanceof Error ? error.message : String(error)).slice(0, 500) });
       } finally { busy = false; }
     })();
   });
-  send({ kind: 'loginote-mermaid-ready' });
+  send({ kind: 'studyassistant-mermaid-ready' });
 }

@@ -11,7 +11,7 @@ import { compileElectron } from './build-electron.mjs';
 import { prepareElectronRuntime } from './start-electron.mjs';
 import { writeTextbookRegion } from '../src/services/textbook/noteContent.ts';
 import { defaultTextbookModelPolicy } from '../src/services/textbook/modelPolicy.ts';
-const { chromium } = createRequire(path.join(process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'note-reading.cjs'))('playwright');
+const { chromium } = createRequire(path.join(process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'), 'note-reading.cjs'))('playwright');
 await fs.mkdir(path.resolve('.tmp-textbook-check'), { recursive: true });
 const directory = await fs.mkdtemp(path.resolve('.tmp-textbook-check/note-reading-native-'));
 const appRoot = path.join(directory, 'app'), state = path.join(directory, 'state');
@@ -84,7 +84,7 @@ const providerHash = createHash('sha256').update(stable({ providers, modelPolicy
 await fs.writeFile(path.join(directory, 'figure-fixture-job.json'), JSON.stringify({ job: { stage: 'published', spec: { projectNoteId: 'short-note', allowCloud: true, providerHash, modelPolicy, promptVersion: 7 }, checkpoint: { body: legacyBody.trim() } } }));
 const failPlanned = process.argv.includes('--planned-failure');
 const expectedFigureCalls = failPlanned ? 2 : 1;
-const env = { ...process.env, LOGINOTE_SAVE_NATIVE_ROOT: directory, SAVE_NATIVE_REAL_DIALOG: 'auto', SAVE_NATIVE_INTERACTIVE_FIXTURE: '1', ...(failPlanned ? { SAVE_NATIVE_FAIL_FIRST_FIGURE: '1' } : {}) };
+const env = { ...process.env, STUDYASSISTANT_SAVE_NATIVE_ROOT: directory, SAVE_NATIVE_REAL_DIALOG: 'auto', SAVE_NATIVE_INTERACTIVE_FIXTURE: '1', ...(failPlanned ? { SAVE_NATIVE_FAIL_FIRST_FIGURE: '1' } : {}) };
 delete env.ELECTRON_RUN_AS_NODE; delete env.NODE_OPTIONS;
 const proof = { directory, checks: [], errors: [], exits: [] }; let application, browser, page, exited;
 let readingWorkerStarts = 0;

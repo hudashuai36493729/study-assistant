@@ -20,7 +20,7 @@ import { argumentContextHash } from '../src/services/argumentContext/hash.ts';
 // Synthetic sources and a fresh temporary ledger only. No actual vault, model or embedding.
 const fetchBefore = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('No network allowed in argument projection store checks');
-const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-argument-projection-'));
+const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-argument-projection-'));
 let checks = 0, directories = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
 async function directory() { const dir = path.join(temp, String(++directories)); await fs.mkdir(dir); return dir; }
@@ -278,6 +278,6 @@ try {
 } finally {
   globalThis.fetch = fetchBefore;
   assert.equal(path.dirname(path.resolve(temp)), path.resolve(os.tmpdir()));
-  assert.ok(path.basename(temp).startsWith('loginote-argument-projection-'));
+  assert.ok(path.basename(temp).startsWith('studyassistant-argument-projection-'));
   await fs.rm(temp, { recursive: true, force: true });
 }

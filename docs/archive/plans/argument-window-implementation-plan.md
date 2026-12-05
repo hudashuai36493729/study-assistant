@@ -125,7 +125,7 @@ ArgumentEditorDeletePayload = { docId: string }
 构建联动点：`package.json` 的 `build` 脚本仍为 `vite build`（多入口自动产两个 HTML）；`build:electron` 仍为 esbuild 打包 main/preload；`npm run electron` 不变。
 
 [Testing]
-- `npm --prefix ".../ios-风格智能学习计划笔记-(obsidian-loginote)" run lint`（即 `tsc --noEmit`）：确认无 `error TS`。
+- `npm --prefix ".../ios-风格智能学习计划笔记-(obsidian-studyassistant)" run lint`（即 `tsc --noEmit`）：确认无 `error TS`。
 - `npm --prefix ... run build`：确认 `dist/index.html` 与 `dist/argument-editor.html` 均产出。
 - 手动验证清单（启动 Electron 后）：
   1. 首次心流分析完成 → 结果报告留在主窗口弹窗 + 编辑器独立窗口同时出现；

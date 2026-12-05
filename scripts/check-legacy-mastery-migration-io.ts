@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { migrateLegacyMastery, rollbackLegacyMastery } from '../src/electron/legacyMasteryMigration.ts';
 import { createMasteryShadowState } from '../src/services/masteryShadow/stateMachine.ts';
 
-const base = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-legacy-mastery-io-'));
+const base = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-legacy-mastery-io-'));
 const closed = async () => false;
 const at = '2026-10-18T00:00:00.000Z';
 const json = (value: unknown) => JSON.stringify(value, null, 2);
@@ -166,7 +166,7 @@ try {
   console.log('Legacy mastery IO passed: read-only preview, explicit closed-app admission, isolated backups, CAS conflict refusal, idempotency and per-shadow rollback. No production data or LLM requests.');
 } finally {
   // The exact freshly created temp directory is owned by this test, never a user data root.
-  assert(path.basename(base).startsWith('loginote-legacy-mastery-io-'));
+  assert(path.basename(base).startsWith('studyassistant-legacy-mastery-io-'));
   assert.equal(path.dirname(base), path.resolve(os.tmpdir()));
   await fs.rm(base, { recursive: true, force: true });
 }

@@ -2,7 +2,7 @@ import { FlowSettings } from '../types';
 
 /** 心流设置持久化（localStorage），与心流会话记录无关。 */
 
-const FLOW_SETTINGS_KEY = 'loginote_flow_settings';
+const FLOW_SETTINGS_KEY = 'studyassistant_flow_settings';
 
 /** 获取默认心流设置 */
 export function getDefaultFlowSettings(): FlowSettings {

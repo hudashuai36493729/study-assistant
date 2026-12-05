@@ -34,7 +34,7 @@ export function bindDownloadedProjectResources(notes: NoteItem[], plan: Resource
     if (!downloaded || resource.kind === 'local') return resource;
     const { document, sourceUrl } = downloaded;
     bound++;
-    return { title: resource.title, url: `loginote-document://${document.id}`, kind: 'local', documentId: document.id,
+    return { title: resource.title, url: `studyassistant-document://${document.id}`, kind: 'local', documentId: document.id,
       sourceUrl, platform: '本地资料库', fileType: document.fileType === 'pdf' ? 'pdf' : ['txt', 'md'].includes(document.fileType) ? 'text'
         : ['image', 'audio', 'video'].includes(document.fileType) ? document.fileType : ['doc', 'docx', 'ppt', 'pptx', 'xlsx', 'xls', 'epub'].includes(document.fileType) ? 'office' : 'other',
       taskText: resource.taskText, knowledgeTitles: resource.knowledgeTitles, searchCategory: resource.searchCategory,

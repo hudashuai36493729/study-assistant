@@ -29,7 +29,7 @@ import { fixedAcceptProjectionReview } from './argument-projection-build-fixture
 // newly-created synthetic temporary data and all semantic votes are test votes.
 const previousFetch = globalThis.fetch;
 globalThis.fetch = async () => assert.fail('No network allowed in proposition runtime checks');
-const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-question-propositions-'));
+const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-question-propositions-'));
 const OWNER = 87;
 let checks = 0, fixtures = 0, votes = 0;
 const pass = (label: string) => { checks++; console.log(`PASS ${label}`); };
@@ -345,6 +345,6 @@ try {
 } finally {
   globalThis.fetch = previousFetch;
   const absolute = path.resolve(temporary), intended = path.resolve(os.tmpdir());
-  assert.ok(path.dirname(absolute) === intended && path.basename(absolute).startsWith('loginote-question-propositions-'));
+  assert.ok(path.dirname(absolute) === intended && path.basename(absolute).startsWith('studyassistant-question-propositions-'));
   await fs.rm(absolute, { recursive: true, force: true });
 }

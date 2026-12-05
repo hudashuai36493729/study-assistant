@@ -115,7 +115,7 @@ function flattenStructureParents(root: PlanNode): StructureParentOption[] {
   return result;
 }
 
-const TIMELINE_ZOOM_KEY = 'loginote_plan_timeline_zoom_v1';
+const TIMELINE_ZOOM_KEY = 'studyassistant_plan_timeline_zoom_v1';
 function readTimelineZoom(): number | null {
   try {
     const value = localStorage.getItem(TIMELINE_ZOOM_KEY);

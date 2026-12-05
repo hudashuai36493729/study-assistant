@@ -137,7 +137,7 @@ interface FailedAgentRequest {
   sequenceExecution?: AgentSequenceExecution;
 }
 
-const AGENT_PANEL_BOUNDS_KEY = 'loginote.agent-panel-bounds.v1';
+const AGENT_PANEL_BOUNDS_KEY = 'studyassistant.agent-panel-bounds.v1';
 const AGENT_PANEL_RESIZE_DIRECTIONS: FloatingPanelResizeDirection[] = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
 
 function currentViewport(): { width: number; height: number } {

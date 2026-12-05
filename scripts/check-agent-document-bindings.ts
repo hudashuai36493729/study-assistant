@@ -179,7 +179,7 @@ try {
   for (const mutate of [
     (h: ReturnType<typeof harness>) => { h.scope = 'changed-after-card'; },
     (h: ReturnType<typeof harness>) => { h.documents = []; },
-    (h: ReturnType<typeof harness>) => { h.notesRef.current = h.notesRef.current.map(note => note.id === root.id ? { ...note, resources: [{ title: book.fileName, url: `loginote-document://${book.id}`, documentId: book.id, kind: 'local' }] } : note); },
+    (h: ReturnType<typeof harness>) => { h.notesRef.current = h.notesRef.current.map(note => note.id === root.id ? { ...note, resources: [{ title: book.fileName, url: `studyassistant-document://${book.id}`, documentId: book.id, kind: 'local' }] } : note); },
   ]) {
     const h = harness(), call = { id: 'pending-binding', name: 'update_document_project_bindings', arguments: bind };
     const binding = await createAgentApprovalBinding(call, h.ctx);

@@ -4,7 +4,7 @@ import type {InlineImageFile} from './ContentImages';
 export type NewsFields=Pick<NewsInput,'title'|'body'|'topics'|'sourceUrl'>;
 export type PendingNewsSave={id?:string;input:NewsInput;signature:string;key:string};
 export type NewsRecovery={accountId:string;id?:string;kind:NewsKind;fields:NewsFields;version?:number;stageId?:string;images:InlineImageFile[];uninsertedImages:InlineImageFile[];pending:PendingNewsSave|null;updatedAt:number};
-const prefix='loginote:news-draft-recovery:';
+const prefix='studyassistant:news-draft-recovery:';
 const key=(accountId:string,id:string|undefined,kind:NewsKind)=>prefix+accountId+':'+(id||'new:'+kind);
 const flushing=new Map<string,Promise<unknown>>();
 export function trackNewsDraftFlush(accountId:string,id:string|undefined,kind:NewsKind,work:Promise<unknown>){const name=key(accountId,id,kind);flushing.set(name,work);const done=()=>{if(flushing.get(name)===work)flushing.delete(name);};void work.then(done,done);}

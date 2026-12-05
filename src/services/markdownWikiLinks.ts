@@ -2,7 +2,7 @@ import { decodeString } from 'micromark-util-decode-string';
 import { parseWikiLink } from './noteResolver';
 import { parseTextbookMarkdown } from './textbook/markdown';
 
-export const WIKI_LINK_PREFIX = '#loginote-wiki=';
+export const WIKI_LINK_PREFIX = '#studyassistant-wiki=';
 type MarkdownNode = { type: string; value?: string; url?: string; children?: MarkdownNode[];
   position?: { start: { offset?: number }; end: { offset?: number } } };
 const protectedNodes = new Set(['code', 'inlineCode', 'math', 'inlineMath', 'link', 'linkReference', 'html']);

@@ -25,7 +25,7 @@ function walk(node: ts.Node) {
   ts.forEachChild(node, walk);
 }
 walk(ast);
-const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'loginote-cognition-safety-'));
+const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'studyassistant-cognition-safety-'));
 try {
   let currentDirectory = path.join(directory, 'private'), writes = 0, reads = 0;
   const code = ts.transpileModule(`let referenceEnvironmentSuspended = false, referenceSourceWriteEpoch = 0;
@@ -73,7 +73,7 @@ try {
   assert.ok(!(await fs.readdir(currentDirectory)).some(file => file.endsWith('.tmp')));
   pass('an environment change after staging but before rename aborts the atomic commit, preserves the complete old file and cleans up the staging file');
 } finally {
-  assert.ok(path.resolve(directory).startsWith(path.resolve(os.tmpdir()) + path.sep + 'loginote-cognition-safety-'));
+  assert.ok(path.resolve(directory).startsWith(path.resolve(os.tmpdir()) + path.sep + 'studyassistant-cognition-safety-'));
   await fs.rm(directory, { recursive: true, force: true });
 }
 

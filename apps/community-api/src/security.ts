@@ -40,7 +40,7 @@ export function encryptionKey(value:string):Buffer {
 }
 export function encryptMfaSecret(secret:string,key:Buffer,accountId:string):string {
   const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key,iv,{authTagLength:16});
-  cipher.setAAD(Buffer.from(`loginote-mfa:${accountId}:v1`));
+  cipher.setAAD(Buffer.from(`studyassistant-mfa:${accountId}:v1`));
   const ciphertext=Buffer.concat([cipher.update(secret,'utf8'),cipher.final()]);
   return `v1.${iv.toString('base64url')}.${ciphertext.toString('base64url')}.${cipher.getAuthTag().toString('base64url')}`;
 }
@@ -49,7 +49,7 @@ export function decryptMfaSecret(value:string,key:Buffer,accountId:string):strin
   if(parts.length!==4||parts[0]!=='v1')throw new Error('Invalid MFA envelope.');
   const iv=Buffer.from(parts[1],'base64url'),ciphertext=Buffer.from(parts[2],'base64url'),tag=Buffer.from(parts[3],'base64url');
   if(iv.length!==12||tag.length!==16||ciphertext.length>256)throw new Error('Invalid MFA envelope.');
-  const decipher=createDecipheriv('aes-256-gcm',key,iv,{authTagLength:16});decipher.setAAD(Buffer.from(`loginote-mfa:${accountId}:v1`));decipher.setAuthTag(tag);
+  const decipher=createDecipheriv('aes-256-gcm',key,iv,{authTagLength:16});decipher.setAAD(Buffer.from(`studyassistant-mfa:${accountId}:v1`));decipher.setAuthTag(tag);
   return Buffer.concat([decipher.update(ciphertext),decipher.final()]).toString('utf8');
 }
 export function encodeBase32(bytes:Buffer):string {

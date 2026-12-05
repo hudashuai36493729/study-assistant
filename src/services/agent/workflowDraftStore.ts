@@ -4,7 +4,7 @@ import type { PublishedPlanEditorValue } from '../publishedPlanEditor';
 import type { AgentPlanDraftSession, AgentResourceDraftSession } from './types';
 import { sanitizeResourceDraftForAgent } from './resourceDraftService';
 
-const STORAGE_KEY = 'loginote_agent_workflow_drafts_v1';
+const STORAGE_KEY = 'studyassistant_agent_workflow_drafts_v1';
 const MAX_FILE_CHARS = 2_000_000;
 export const AGENT_WORKFLOW_DRAFT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 

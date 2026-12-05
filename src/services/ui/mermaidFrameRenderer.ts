@@ -47,16 +47,16 @@ export function createMermaidFrameRenderer(environment: MermaidFrameEnvironment)
     // file: frames have opaque "null" origins. Exact source identity and a fresh
     // session nonce bind both ready and result messages to our packaged frame.
     if (!frame || event.source !== frame.contentWindow || !value || typeof value !== 'object' || value.session !== session) return;
-    if (value.kind === 'loginote-mermaid-ready') {
+    if (value.kind === 'studyassistant-mermaid-ready') {
       clearTimeout(bootTimer); bootTimer = undefined;
       readyResolve?.(); readyResolve = undefined; readyReject = undefined;
       return;
     }
     if (!active || value.requestId !== active.requestId) return;
-    if (value.kind === 'loginote-mermaid-error') {
+    if (value.kind === 'studyassistant-mermaid-error') {
       finish(new Error(typeof value.error === 'string' ? value.error.slice(0, 500) : '图示渲染失败')); return;
     }
-    if (value.kind !== 'loginote-mermaid-result') return;
+    if (value.kind !== 'studyassistant-mermaid-result') return;
     if (typeof value.svg !== 'string' || value.svg.length > 1_000_000 || !Number.isFinite(value.readingWidth)
       || value.readingWidth < 1 || value.readingWidth > 4096) { finish(new Error('图示返回结果无效')); return; }
     finish(undefined, { svg: value.svg, readingWidth: value.readingWidth });
@@ -93,7 +93,7 @@ export function createMermaidFrameRenderer(environment: MermaidFrameEnvironment)
         try {
           void ensureFrame().then(() => {
             if (active?.requestId !== requestId) return;
-            try { frame!.contentWindow!.postMessage({ kind: 'loginote-mermaid-render', session, requestId,
+            try { frame!.contentWindow!.postMessage({ kind: 'studyassistant-mermaid-render', session, requestId,
               id: request.id, code: request.code, dark: request.dark,
               ...(request.visualKind ? { visualKind: request.visualKind, width: request.width } : {}) }, '*'); }
             catch (error) { finish(error); }

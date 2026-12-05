@@ -31,7 +31,7 @@ export interface SceneInteractionAuditSummary {
   reasons: Partial<Record<SceneInteractionDiagnosticReason, number>>;
 }
 
-const STORAGE_KEY = 'loginote_scene_interaction_audit_v1';
+const STORAGE_KEY = 'studyassistant_scene_interaction_audit_v1';
 const MAX_EVENTS = 500;
 const RETENTION_MS = 180 * 24 * 60 * 60 * 1000;
 const INTERACTION_TYPES = new Set<SceneInteractionType>([

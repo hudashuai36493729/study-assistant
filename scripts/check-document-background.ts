@@ -89,7 +89,7 @@ await assert.rejects(broken.run('parse',{}),/pipe closed/);assert(bad.killed);
 console.log('Background queue: leave/remount, serial execution, stop, dedup, reload and crash handling passed.');
 
 // Real bundled worker, real offline embeddings; no Electron UI, cloud or vault.
-const temporary=await fs.mkdtemp(path.join(os.tmpdir(),'loginote-background-check-'));
+const temporary=await fs.mkdtemp(path.join(os.tmpdir(),'studyassistant-background-check-'));
 const transports:ReturnType<typeof fork>[]=[];
 const worker=new RagComputeClient(()=>{
   const child=fork(path.resolve('dist-electron/rag-compute.cjs'),[],{stdio:['ignore','ignore','pipe','ipc'],serialization:'advanced'});

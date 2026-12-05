@@ -146,7 +146,7 @@ export const initialState: DemoState = {
     publishDraft: '', greetingDraft: '', questionTopicIds: [], publishTopicIds: [], topicCatalog: initialTopicCatalog, topicRedirects: {},
     followedTopics: [...topics], theme: 'light',
 };
-export const STORAGE_KEY = 'loginote.community.prototype.v1';
+export const STORAGE_KEY = 'studyassistant.community.prototype.v1';
 export function readDemo(): DemoState {
     try {
         const raw: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');

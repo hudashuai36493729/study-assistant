@@ -20,7 +20,7 @@ const toolCalls: LlmToolCall[] = [{ id: 'call-read', name: tools[0].name, argume
 const secret = 'PRIVATE_STREAM_REASONING_MUST_STAY_MAIN_14820';
 const owner = { ownerId: 'stream-fixture-owner' };
 let settings: LlmSettings = { providers: [deepseek], defaultProviderId: deepseek.id, workflowBinding: {} };
-const memory = new Map([['loginote_llm_settings', JSON.stringify(settings)]]);
+const memory = new Map([['studyassistant_llm_settings', JSON.stringify(settings)]]);
 const oldWindow = Object.getOwnPropertyDescriptor(globalThis, 'window'), oldStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage'), oldFetch = globalThis.fetch;
 const listeners = { chunk: new Set<(value: any) => void>(), end: new Set<(value: any) => void>(), error: new Set<(value: any) => void>() };
 const active = new Map<string, AbortController>(); const pending: Promise<void>[] = [];

@@ -31,10 +31,10 @@ const output = path.resolve('tmp/cognition-manager-proof'); await fs.mkdir(outpu
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 850 }, reducedMotion: 'reduce' });
   await context.route('**/*', (route: any) => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
-  await context.addInitScript((file: any) => { if (location.protocol === 'http:') { localStorage.setItem('loginote-personal-cognition-v1', JSON.stringify(file)); localStorage.setItem('loginote_vault_notes', '[]'); } }, fixture);
+  await context.addInitScript((file: any) => { if (location.protocol === 'http:') { localStorage.setItem('studyassistant-personal-cognition-v1', JSON.stringify(file)); localStorage.setItem('studyassistant_vault_notes', '[]'); } }, fixture);
   const page = await context.newPage(), errors: string[] = []; page.on('pageerror', (error: Error) => errors.push(error.message));
-  const read = async (): Promise<CognitionFile> => page.evaluate(() => JSON.parse(localStorage.getItem('loginote-personal-cognition-v1')!));
-  const external = async (file: CognitionFile) => { await page.evaluate(file => { localStorage.setItem('loginote-personal-cognition-v1', JSON.stringify(file)); window.dispatchEvent(new StorageEvent('storage', { key: 'loginote-personal-cognition-v1' })); }, file); };
+  const read = async (): Promise<CognitionFile> => page.evaluate(() => JSON.parse(localStorage.getItem('studyassistant-personal-cognition-v1')!));
+  const external = async (file: CognitionFile) => { await page.evaluate(file => { localStorage.setItem('studyassistant-personal-cognition-v1', JSON.stringify(file)); window.dispatchEvent(new StorageEvent('storage', { key: 'studyassistant-personal-cognition-v1' })); }, file); };
   const hub = () => page.locator('.cm-node:not(.cm-group)').filter({ hasText: '中心观点' });
   const openHub = async () => { await page.locator('.cm-group').filter({ hasText: '关系交互测试' }).filter({ hasText: '中心观点' }).press('Enter'); await hub().press('Enter'); await page.getByRole('heading', { name: /^已记录的关系（/ }).waitFor(); };
   const dialog = page.getByRole('dialog'), confirm = () => dialog.getByRole('button', { name: '确认保存变更', exact: true });

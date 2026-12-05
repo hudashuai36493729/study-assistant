@@ -16,7 +16,7 @@ import type { LlmCallRequest, LlmProvider, LlmCallResponse } from '../src/types'
 assert.deepEqual(process.argv.slice(2), ['--execute'], 'Opt in with --execute; sends real configured-model requests.');
 const root = path.resolve('.'), output = path.join(root, 'output/prompt-pack-live', new Date().toISOString().replace(/[:.]/g, '-'));
 const library = path.join(output, 'scene-skills'), scenes = path.join(library, 'scenes');
-const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.logi-note/storage-config.json'), 'utf8'));
+const anchor = JSON.parse(await fs.readFile(path.join(os.homedir(), '.study-assistant/storage-config.json'), 'utf8'));
 const settings = JSON.parse(await fs.readFile(path.join(anchor.dataRoot, 'user-state/llm.json'), 'utf8')).settings;
 const workflows = ['agent-scene-setup', 'scene-model-experiment'] as const;
 const providers = new Map<string, LlmProvider>();
@@ -53,7 +53,7 @@ globalThis.fetch = async (url, init) => {
   assert.equal(init?.method, 'POST'); return originalFetch(url, { ...init, redirect: 'error' });
 };
 Object.assign(globalThis, { window: { electronAPI: { llm: { request: (request: Parameters<typeof proxyLlmRequest>[0]) => proxyLlmRequest(request, activeSignal), cancel() {} } } } });
-const modules = process.env.LOGINOTE_BROWSER_MODULES || process.env.LOGINOTE_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
+const modules = process.env.STUDYASSISTANT_BROWSER_MODULES || process.env.STUDYASSISTANT_PLAYWRIGHT_MODULES || path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
 const { chromium } = createRequire(path.join(modules, 'prompt-live.cjs'))('playwright');
 const entry = '/scripts/fixtures/s2-prompt-agent-live.html', transport = normalizePath(path.join(root, 'scripts/fixtures/s2-prompt-agent-live-model.ts'));
 const server = await createServer({ configFile: false, root, publicDir: false, envDir: false, envPrefix: 'PROMPT_LIVE_UNUSED_', logLevel: 'error',

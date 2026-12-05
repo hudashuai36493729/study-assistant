@@ -49,7 +49,7 @@ export function createS2PackClientIsolationPlugin(onModule?: (id: string) => voi
     load(id) { check(id); return null; },
   };
 }
-export function s2PackClientBuildConfig(outDir = process.env.LOGINOTE_PACK_CLIENT_UI_OUT || path.join(repo, 'output/s2-pack-client-ui'),
+export function s2PackClientBuildConfig(outDir = process.env.STUDYASSISTANT_PACK_CLIENT_UI_OUT || path.join(repo, 'output/s2-pack-client-ui'),
   onModule?: (id: string) => void): UserConfig {
   return { root: repo, base: './', appType: 'mpa', publicDir: false, envDir: false,
     envPrefix: 'S2_PACK_CLIENT_FIXTURE_NEVER_CONFIGURED_',
