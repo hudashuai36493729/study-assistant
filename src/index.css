@@ -3,41 +3,41 @@
 
 /* ===== 品牌色收敛：indigo/purple/violet 全部重映射为偏黛绿，一处覆盖全站 TSX 硬编码的蓝紫外壳/图标 ===== */
 @theme {
-  --color-indigo-50:  #f1f5f1;
-  --color-indigo-100: #e4ece6;
-  --color-indigo-200: #cbdacf;
-  --color-indigo-300: #a2b9a8;
-  --color-indigo-400: #799981;
-  --color-indigo-500: #557a62;
-  --color-indigo-600: #3e624c;
-  --color-indigo-700: #2f5743;
-  --color-indigo-800: #274838;
-  --color-indigo-900: #203c30;
-  --color-indigo-950: #15291f;
+  --color-indigo-50:  #ecf2f7;
+  --color-indigo-100: #dce8f0;
+  --color-indigo-200: #c3d8e6;
+  --color-indigo-300: #a3bccf;
+  --color-indigo-400: #7aa3c4;
+  --color-indigo-500: #4a7da8;
+  --color-indigo-600: #37668f;
+  --color-indigo-700: #2b5480;
+  --color-indigo-800: #23466b;
+  --color-indigo-900: #1d3a58;
+  --color-indigo-950: #142a42;
 
-  --color-purple-50:  #f1f5f1;
-  --color-purple-100: #e4ece6;
-  --color-purple-200: #cbdacf;
-  --color-purple-300: #a2b9a8;
-  --color-purple-400: #799981;
-  --color-purple-500: #557a62;
-  --color-purple-600: #3e624c;
-  --color-purple-700: #2f5743;
-  --color-purple-800: #274838;
-  --color-purple-900: #203c30;
-  --color-purple-950: #15291f;
+  --color-purple-50:  #ecf2f7;
+  --color-purple-100: #dce8f0;
+  --color-purple-200: #c3d8e6;
+  --color-purple-300: #a3bccf;
+  --color-purple-400: #7aa3c4;
+  --color-purple-500: #4a7da8;
+  --color-purple-600: #37668f;
+  --color-purple-700: #2b5480;
+  --color-purple-800: #23466b;
+  --color-purple-900: #1d3a58;
+  --color-purple-950: #142a42;
 
-  --color-violet-50:  #f1f5f1;
-  --color-violet-100: #e4ece6;
-  --color-violet-200: #cbdacf;
-  --color-violet-300: #a2b9a8;
-  --color-violet-400: #799981;
-  --color-violet-500: #557a62;
-  --color-violet-600: #3e624c;
-  --color-violet-700: #2f5743;
-  --color-violet-800: #274838;
-  --color-violet-900: #203c30;
-  --color-violet-950: #15291f;
+  --color-violet-50:  #ecf2f7;
+  --color-violet-100: #dce8f0;
+  --color-violet-200: #c3d8e6;
+  --color-violet-300: #a3bccf;
+  --color-violet-400: #7aa3c4;
+  --color-violet-500: #4a7da8;
+  --color-violet-600: #37668f;
+  --color-violet-700: #2b5480;
+  --color-violet-800: #23466b;
+  --color-violet-900: #1d3a58;
+  --color-violet-950: #142a42;
 }
 
 /* ===== Warm minimal 去 AI 化：字体对比（替代「Inter 全家桶」，改用系统字体栈） ===== */
@@ -134,7 +134,9 @@ body,
 }
 
 .workspace-brand-mark .studyassistant-logo-mark { width: 1.7rem; height: 1.7rem; }
-.workspace-brand-name { display: inline; font: 700 1.15rem/1 var(--ln-font-body); letter-spacing: -0.035em; white-space: nowrap; }
+.workspace-brand-text { min-width: 0; display: grid; gap: 0.08rem; text-align: left; }
+.workspace-brand-name { display: inline; font: 700 1.18rem/1.05 var(--ln-font-display); letter-spacing: -0.01em; white-space: nowrap; }
+.workspace-brand-sub { display: inline; font: 650 0.56rem/1 var(--ln-font-body); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ln-text-muted); white-space: nowrap; }
 
 .workspace-nav-toggle {
   position: absolute;
@@ -210,7 +212,7 @@ body,
 .workspace-nav-footer { margin-top: auto; display: flex; flex-direction: column; gap: var(--ln-space-1); }
 
 .workspace-navigation.is-collapsed .workspace-brand { justify-content: center; padding-inline: 0; }
-.workspace-navigation.is-collapsed .workspace-brand-name,
+.workspace-navigation.is-collapsed .workspace-brand-text,
 .workspace-navigation.is-collapsed .workspace-nav-item > span,
 .workspace-navigation.is-collapsed .workspace-growth-signature { display: none; }
 .workspace-navigation.is-collapsed .workspace-nav-item { justify-content: center; padding-inline: 0; }

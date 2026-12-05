@@ -1,5 +1,5 @@
 /*
- * StudyAssistant · 静默生长 Design Tokens
+ * 学习助手 · Study Assistant Design Tokens
  * Primitive → Semantic → Component。新工作台组件只消费语义/组件层。
  */
 
@@ -7,21 +7,21 @@
   /* Native menus, scrollbars and form controls follow the resolved app theme. */
   color-scheme: light;
   /* Primitive · color */
-  --ln-paper-0: #fffefa;
-  --ln-paper-50: #fbf8f1;
-  --ln-paper-100: #f5f0e6;
-  --ln-paper-200: #ebe4d6;
-  --ln-ink-950: #17221b;
-  --ln-ink-800: #2f3d34;
-  --ln-ink-650: #536259;
-  --ln-ink-500: #758178;
-  --ln-ink-350: #a0a9a2;
-  --ln-leaf-50: #f1f5f1;
-  --ln-leaf-100: #e4ece6;
-  --ln-leaf-300: #a2b9a8;
-  --ln-leaf-500: #557a62;
-  --ln-leaf-600: #3e624c;
-  --ln-leaf-700: #2f5743;
+  --ln-paper-0: #fdfcf8;
+  --ln-paper-50: #f6f4ec;
+  --ln-paper-100: #edeadd;
+  --ln-paper-200: #e2ddcc;
+  --ln-ink-950: #1d2632;
+  --ln-ink-800: #34404e;
+  --ln-ink-650: #576475;
+  --ln-ink-500: #7b8897;
+  --ln-ink-350: #a7b0bc;
+  --ln-leaf-50: #ecf2f7;
+  --ln-leaf-100: #dce8f0;
+  --ln-leaf-300: #a3bccf;
+  --ln-leaf-500: #4a7da8;
+  --ln-leaf-600: #37668f;
+  --ln-leaf-700: #2b5480;
   --ln-amber-500: #c98a3d;
   --ln-red-500: #b8574a;
 
@@ -50,19 +50,19 @@
   --ln-bg-app: var(--ln-paper-50);
   --ln-bg-surface: var(--ln-paper-0);
   --ln-bg-subtle: var(--ln-paper-100);
-  --ln-bg-elevated: rgba(255, 254, 250, 0.94);
+  --ln-bg-elevated: rgba(253, 252, 248, 0.94);
   --ln-text-primary: var(--ln-ink-950);
   --ln-text-secondary: var(--ln-ink-650);
   --ln-text-muted: var(--ln-ink-500);
   --ln-text-faint: var(--ln-ink-350);
   --ln-text-on-accent: #ffffff;
-  --ln-border: #dedfd7;
-  --ln-border-subtle: #ebe9e1;
+  --ln-border: #d9dde0;
+  --ln-border-subtle: #e9ecee;
   --ln-accent: var(--ln-leaf-700);
-  --ln-accent-hover: #274838;
+  --ln-accent-hover: #23466b;
   --ln-accent-soft: var(--ln-leaf-50);
   --ln-accent-muted: var(--ln-leaf-300);
-  --ln-focus-ring: rgba(47, 87, 67, 0.3);
+  --ln-focus-ring: rgba(43, 84, 128, 0.32);
   --ln-warning: var(--ln-amber-500);
   --ln-danger: var(--ln-red-500);
 
@@ -85,27 +85,27 @@
 
 .dark {
   color-scheme: dark;
-  --ln-paper-0: #1c231e;
-  --ln-paper-50: #171c18;
-  --ln-paper-100: #222a24;
-  --ln-paper-200: #2d382f;
-  --ln-ink-950: #eff4f0;
-  --ln-ink-800: #d4ded6;
-  --ln-ink-650: #b2beb5;
-  --ln-ink-500: #8e9b91;
-  --ln-ink-350: #6f7d72;
-  --ln-leaf-50: #1f3024;
-  --ln-leaf-100: #263b2c;
-  --ln-leaf-300: #527b5d;
-  --ln-leaf-500: #78b786;
-  --ln-leaf-600: #86c692;
-  --ln-leaf-700: #9bd4a5;
-  --ln-bg-elevated: rgba(28, 35, 30, 0.94);
-  --ln-border: #3a463d;
-  --ln-border-subtle: #2c362e;
-  --ln-accent-hover: #b2e0b9;
-  --ln-focus-ring: rgba(155, 212, 165, 0.32);
-  --ln-input-bg: rgba(21, 28, 23, 0.74);
+  --ln-paper-0: #171b21;
+  --ln-paper-50: #12161b;
+  --ln-paper-100: #1d242c;
+  --ln-paper-200: #29323d;
+  --ln-ink-950: #edf1f5;
+  --ln-ink-800: #d2dae2;
+  --ln-ink-650: #aebac6;
+  --ln-ink-500: #8b98a6;
+  --ln-ink-350: #6b7887;
+  --ln-leaf-50: #1c2b3a;
+  --ln-leaf-100: #223447;
+  --ln-leaf-300: #3e6b8f;
+  --ln-leaf-500: #669fd0;
+  --ln-leaf-600: #78afe0;
+  --ln-leaf-700: #8bbde9;
+  --ln-bg-elevated: rgba(23, 27, 33, 0.94);
+  --ln-border: #39434f;
+  --ln-border-subtle: #2a323c;
+  --ln-accent-hover: #a9d2f0;
+  --ln-focus-ring: rgba(139, 189, 233, 0.32);
+  --ln-input-bg: rgba(16, 21, 27, 0.74);
   --ln-shadow-soft: 0 12px 34px rgba(0, 0, 0, 0.2);
   --ln-shadow-float: 0 20px 54px rgba(0, 0, 0, 0.34);
 }

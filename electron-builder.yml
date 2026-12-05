@@ -36,6 +36,7 @@ extraResources:
     to: "sympy_server/"
 asar: true
 win:
+  icon: build/icon.ico
   executableName: StudyAssistant
   target:
     - nsis

@@ -80,7 +80,7 @@ export function CommunityApp() {
       {route.page==='account'&&<ServiceAccountPage key={route.id} onAuthenticated={()=>go('me')} redirectAuthenticated={route.id!=='settings'}/>}{route.page==='feedback'&&<ServiceGovernancePage/>}
       </>}
     </main>
-    <footer className="site-footer"><span>StudyAssistant · 静默生长</span>{serviceEnabled()?<span>社区服务</span>:<LinkButton onClick={() => setPanel({ kind: 'prototype' })}>交互原型 · 合成数据</LinkButton>}<LinkButton onClick={() => serviceEnabled()?go('feedback'):setPanel({ kind: 'feedback', target: '社区体验' })}>帮助与反馈</LinkButton></footer>
+    <footer className="site-footer"><span>学习助手 · 社区</span>{serviceEnabled()?<span>社区服务</span>:<LinkButton onClick={() => setPanel({ kind: 'prototype' })}>交互原型 · 合成数据</LinkButton>}<LinkButton onClick={() => serviceEnabled()?go('feedback'):setPanel({ kind: 'feedback', target: '社区体验' })}>帮助与反馈</LinkButton></footer>
     {deleted && <div className="delete-undo" role="status"><span>动态已删除 · 本机演示</span><LinkButton onClick={undoDelete}>撤销删除</LinkButton></div>}
     {panel && <PanelContent panel={panel}/>}
   </LinkSafetyProvider></AppContext>;
@@ -95,7 +95,7 @@ function SiteHeader() {
         string
     ][] = [['home', '首页'], ['following', '关注'], ['market', '资源市场'], ['groups', '共学']];
     return <header className="site-header"><div className="header-inner">
-    <a className="brand" href="#/home">StudyAssistant<span> · 静默生长</span></a>
+    <a className="brand" href="#/home">学习助手<span> · 社区</span></a>
     <nav className="main-nav" aria-label="社区导航">{nav.map(([p, label]) => <a key={p} href={`#/${p}`} aria-current={(page === p || (p === 'home' && (page === 'discussion'||page === 'friends'))||(p==='groups'&&page==='group')) ? 'page' : undefined}>{label}</a>)}</nav>
     <div className="header-actions"><form className="header-search" role="search" onSubmit={e => { e.preventDefault(); go('search',encodeURIComponent(q.trim())); }}><Search size={17}/><input aria-label="搜索感兴趣的内容" placeholder="搜索感兴趣的内容…" value={q} onChange={e => setQ(e.target.value)}/></form><button type="button" className="icon-button" aria-label="消息" onClick={() => go('messages',page==='messages'?resourceId:undefined)}><Mail /></button><Primary onClick={e => open({ kind: 'composeMenu', anchor: e.currentTarget.getBoundingClientRect() })}>发布</Primary><button type="button" className={serviceEnabled()&&session?.kind!=='authenticated'?'icon-button':'avatar-button'} aria-label={serviceEnabled()&&session?.kind!=='authenticated'?'社区账号':'我的主页'} onClick={() => go(serviceEnabled()&&session?.kind!=='authenticated'?'account':'me')}>{serviceEnabled()?session?.kind==='authenticated'?<ServiceAvatar name={session.account.displayName} src={session.account.avatarUrl}/>:<UserRound size={22}/>:<Avatar size={36}/>}</button></div>
   </div></header>;
