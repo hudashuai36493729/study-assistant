@@ -1,6 +1,9 @@
 appId: com.studyassistant.app
 productName: 学习助手
-artifactName: "${productName}-Setup-${version}.${ext}"
+# GitHub-safe ASCII filename keeps latest.yml and the real installer name consistent
+# (electron-builder derives the update-feed name from the actual filename; non-ASCII
+# productName would otherwise make latest.yml reference a different name).
+artifactName: "StudyAssistant-Setup-${version}.${ext}"
 directories:
   output: release
 files:
