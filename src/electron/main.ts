@@ -39,6 +39,7 @@ import { researchStormWeb } from './stormWebResearch';
 import { researchPlanWeb } from './planWebResearch';
 import { ResourceDownloadBatchStore, safeResourceDownloadError } from './resourceDownloadBatch';
 import { downloadPublicResourceAttachment } from './resourceBrowser';
+import { ensureVideoNotesService, videoNotesSubmit, videoNotesPoll, videoNotesGetNote, shutdownVideoNotesService } from './videoNotesBridge';
 import { applyAgentTaskStatePatch, normalizeAgentTaskState, type AgentTaskStatePatch } from '../services/agent/taskStateCodec';
 import { normalizeWindowTheme, resolvePreferredWindowTheme, windowThemeBackground, type WindowTheme } from '../services/ui/windowAppearance';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -1956,6 +1957,28 @@ function registerIpcHandlers(): void {
         searchConceptEvidenceInBrowser(term, [], mainWindow, abort, { queries, strictBody: true }), signal);
     } finally { event.sender.removeListener('destroyed', cancel); planSearchRequests.delete(key); }
   });
+  // ---- 视频学习工具桥接（B站视频/文章链接 → 结构化笔记 → 学习计划）----
+  ipcMain.handle('video-notes:status', async (event) => {
+    if (!referenceCallerAllowed(event) || applicationShutdown.getPhase() !== 'idle') {
+      return { running: false, url: '', error: '当前窗口状态无效' };
+    }
+    return ensureVideoNotesService();
+  });
+  ipcMain.handle('video-notes:submit', async (event, url: unknown) => {
+    if (!referenceCallerAllowed(event) || applicationShutdown.getPhase() !== 'idle') throw new Error('当前窗口状态无效');
+    if (typeof url !== 'string' || !url.trim() || url.length > 500 || /[\r\n\u0000]/u.test(url)) throw new Error('链接无效');
+    return videoNotesSubmit(url.trim());
+  });
+  ipcMain.handle('video-notes:poll', async (event, jobId: unknown) => {
+    if (!referenceCallerAllowed(event) || applicationShutdown.getPhase() !== 'idle') throw new Error('当前窗口状态无效');
+    if (typeof jobId !== 'string' || !jobId.trim()) throw new Error('任务 ID 无效');
+    return videoNotesPoll(jobId.trim());
+  });
+  ipcMain.handle('video-notes:get-note', async (event, noteId: unknown) => {
+    if (!referenceCallerAllowed(event) || applicationShutdown.getPhase() !== 'idle') throw new Error('当前窗口状态无效');
+    if (typeof noteId !== 'string' || !noteId.trim()) throw new Error('笔记 ID 无效');
+    return videoNotesGetNote(noteId.trim());
+  });
   ipcMain.handle('storm-research:cancel', (event, requestId: unknown) => {
     if (typeof requestId !== 'string') return false;
     const controller = stormSearchRequests.get(`${event.sender.id}:${requestId}`);
@@ -3473,6 +3496,7 @@ const applicationShutdown = createApplicationShutdown({
 });
 app.on('before-quit', (event) => {
   communityHost?.stop();
+  shutdownVideoNotesService();
   if (applicationShutdown.getPhase() === 'ready') return;
   event.preventDefault(); void applicationShutdown.request();
 });

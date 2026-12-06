@@ -166,6 +166,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
     search: (subject: string, requestId: string) => ipcRenderer.invoke('plan-research:search', subject, requestId),
     cancel: (requestId: string) => ipcRenderer.invoke('plan-research:cancel', requestId),
   },
+  videoNotes: {
+    status: () => ipcRenderer.invoke('video-notes:status'),
+    submit: (url: string) => ipcRenderer.invoke('video-notes:submit', url),
+    poll: (jobId: string) => ipcRenderer.invoke('video-notes:poll', jobId),
+    getNote: (noteId: string) => ipcRenderer.invoke('video-notes:get-note', noteId),
+  },
   resourceWorkbench: {
     navigate: (request: { sessionId: string; action: string; value?: string }) => ipcRenderer.invoke('resource-workbench:navigate', request),
     setDecision: (request: { sessionId: string; candidateId: string; decision: 'selected' | 'rejected' | null }) => ipcRenderer.invoke('resource-workbench:decision', request),

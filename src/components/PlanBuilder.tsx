@@ -22,7 +22,7 @@ import {
   Sparkles, Check, Loader2, Target, X,
   ChevronRight, ChevronLeft, Clock, BookOpen, Brain,
   AlertTriangle, CalendarRange, Gauge, Settings2, SlidersHorizontal, TimerReset,
-  FileCheck2, RotateCcw,
+  FileCheck2, RotateCcw, Link2,
 } from 'lucide-react';
 import { callLLM } from '../services/llmService';
 import { runPlanGeneration, type PlanGenerationRetryState } from '../services/planGenerationRunner';
@@ -39,6 +39,7 @@ import { assertPlanStructureGranularity } from '../services/planStructureGranula
 import './PlanBuilder.css';
 import { buildLearningCapacity, cachedCapacitySettings, personalWeeklyBudget, previewDraftCapacity, validStudyMinutes, weekStartDate } from '../services/learningCapacity';
 import { homeLocalDate } from '../services/homepage/homeTaskScheduling';
+import { importBiliLink, type VideoNotesImportSummary, type VideoNotesJobLite } from '../services/videoNotesClient';
 
 interface PlanBuilderProps {
   capacitySettings?: Partial<import('../types').VaultSettings>;
@@ -448,6 +449,13 @@ export const PlanBuilder: React.FC<PlanBuilderProps> = ({ onBatchCreate, initial
 
   const [aiStep, setAiStep] = useState<PlanStepperStep>(0);
   const [aiSubject, setAiSubject] = useState('');
+  // B站链接导入（视频学习工具桥接）
+  const [biliLinkInput, setBiliLinkInput] = useState('');
+  const [biliImportBusy, setBiliImportBusy] = useState(false);
+  const [biliImportStage, setBiliImportStage] = useState('');
+  const [biliImportError, setBiliImportError] = useState('');
+  const [biliImported, setBiliImported] = useState<VideoNotesImportSummary | null>(null);
+  const biliImportController = useRef<AbortController | null>(null);
   // The wizard and advanced conditions edit the same draft field. Keeping two
   // states lets an older completion criterion mask the wizard's new goal.
   const aiExpectation = goalEvidence;
@@ -759,6 +767,7 @@ export const PlanBuilder: React.FC<PlanBuilderProps> = ({ onBatchCreate, initial
 
   const handleCloseStepper = () => {
     planRun.current?.abort(); planRun.current = null;
+    biliImportController.current?.abort();
     setAiLoading(false); researchCache.current = undefined; setPublicResearchSubject(null);
     planRecovery.current = null; setGenerationNotice(undefined);
     planSession.current = null; setResearchNotice(undefined);
@@ -769,6 +778,41 @@ export const PlanBuilder: React.FC<PlanBuilderProps> = ({ onBatchCreate, initial
     setAiError(null);
     setChatMessages([]);
     setChatInput('');
+    setBiliLinkInput('');
+    setBiliImportBusy(false);
+    setBiliImportStage('');
+    setBiliImportError('');
+    setBiliImported(null);
+  };
+
+  /** 一键导入：粘贴 B站视频/文章链接 → 视频工具解析 → 注入学习目标 */
+  const handleBiliImport = async () => {
+    const link = biliLinkInput.trim();
+    if (!link || biliImportBusy) return;
+    biliImportController.current?.abort();
+    const controller = new AbortController();
+    biliImportController.current = controller;
+    setBiliImportBusy(true);
+    setBiliImportError('');
+    setBiliImportStage('正在连接视频学习工具服务...');
+    setBiliImported(null);
+    try {
+      const summary = await importBiliLink(link, (job: VideoNotesJobLite) => {
+        controller.signal.throwIfAborted();
+        const pct = Math.round(Math.max(0, Math.min(1, Number(job.progress) || 0)) * 100);
+        setBiliImportStage(`解析中（${pct}%）${job.message ? '：' + job.message : ''}`);
+      }, controller.signal);
+      if (controller.signal.aborted) return;
+      setBiliImported(summary);
+      setAiSubject(summary.summary);
+      setBiliImportStage('');
+      setBiliImportBusy(false);
+    } catch (err) {
+      if (controller.signal.aborted) return;
+      setBiliImportError(err instanceof Error ? err.message : String(err));
+      setBiliImportStage('');
+      setBiliImportBusy(false);
+    }
   };
 
   /** 多轮对话控制器：追问 → 回答 → 直到 isComplete → 生成计划 */
@@ -1390,6 +1434,51 @@ export const PlanBuilder: React.FC<PlanBuilderProps> = ({ onBatchCreate, initial
                         value={s.field as string}
                         onChange={(e) => (s.setter as (v: string) => void)(e.target.value)}
                       />
+                    )}
+                    {s.step === 1 && (
+                      <div className="plan-bili-import rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 p-3 space-y-2">
+                        <div className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+                          <Link2 className="w-3.5 h-3.5" />
+                          <span>从 B站链接自动生成（视频学习工具）</span>
+                        </div>
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            value={biliLinkInput}
+                            onChange={e => setBiliLinkInput(e.target.value)}
+                            onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void handleBiliImport(); } }}
+                            placeholder="粘贴 B站视频或专栏链接，如 https://www.bilibili.com/video/BV…"
+                            disabled={biliImportBusy}
+                            className="flex-1 px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:border-indigo-400 text-slate-800 dark:text-slate-200 placeholder-slate-400 disabled:opacity-50"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => void handleBiliImport()}
+                            disabled={!biliLinkInput.trim() || biliImportBusy}
+                            className="px-3 py-2 rounded-xl bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition disabled:opacity-40 flex items-center gap-1.5"
+                          >
+                            {biliImportBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                            解析
+                          </button>
+                        </div>
+                        {biliImportStage && (
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5" role="status">
+                            <Loader2 className="w-3 h-3 animate-spin" /> {biliImportStage}
+                          </p>
+                        )}
+                        {biliImportError && (
+                          <p className="text-[11px] text-rose-600 dark:text-rose-400" role="alert">{biliImportError}</p>
+                        )}
+                        {biliImported && !biliImportBusy && (
+                          <div className="px-3 py-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 truncate">{biliImported.title || '已解析笔记'}</span>
+                              <button type="button" onClick={() => setBiliImported(null)} className="text-[10px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 flex-shrink-0">清除</button>
+                            </div>
+                            <p className="text-[11px] text-emerald-700/80 dark:text-emerald-300/80 leading-relaxed break-words">{biliImported.summary}</p>
+                          </div>
+                        )}
+                      </div>
                     )}
                     {s.step === 2 && aiExpectation.trim() && (
                       <div className="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-[11px] text-amber-700 dark:text-amber-300 flex items-start gap-2">

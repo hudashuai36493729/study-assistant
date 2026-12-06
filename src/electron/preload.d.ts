@@ -386,6 +386,12 @@ interface ElectronApi {
     search(subject: string, requestId: string): Promise<import('../services/planResearch').PlanResearchBundle>;
     cancel(requestId: string): Promise<boolean>;
   };
+  videoNotes?: {
+    status(): Promise<{ running: boolean; url: string; error?: string }>;
+    submit(url: string): Promise<{ job_id: string; deduped?: boolean }>;
+    poll(jobId: string): Promise<import('./videoNotesBridge').VideoNotesJob>;
+    getNote(noteId: string): Promise<import('./videoNotesBridge').VideoNotesNotePayload>;
+  };
   resourceWorkbench?: ElectronResourceWorkbenchApi;
   sceneSkills?: ElectronSceneSkillsApi;
   sceneInteractionPacks?: {
