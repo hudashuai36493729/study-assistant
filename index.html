@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>学习助手 · Study Assistant — 功能展示</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --card: #ffffff;
+    --line: #eef0f3;
+    --line-2: #e3e7ec;
+    --ink: #2a3342;
+    --ink-2: #68788a;
+    --ink-3: #98a3b3;
+    --brand: #5b8def;
+    --brand-deep: #4a7dae;
+    --brand-soft: #eef3fb;
+    --gold: #c9a24b;
+    --gold-soft: #f7efd8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 左侧导航栏 */
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 236px;
+    background: var(--card); border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; z-index: 50; overflow-y: auto;
+  }
+  .side-brand {
+    padding: 22px 20px 18px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .side-brand .mark {
+    width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 8px rgba(43, 84, 128, 0.28); flex-shrink: 0;
+  }
+  .side-brand .mark svg { width: 34px; height: 34px; display: block; border-radius: 9px; }
+  .side-brand .name { font-weight: 700; font-size: 15px; color: var(--ink); line-height: 1.3; }
+  .side-brand .name .en { display: block; font-weight: 400; font-size: 11px; color: var(--ink-3); letter-spacing: 1px; }
+  .side-nav { padding: 14px 12px; flex: 1; }
+  .side-nav a {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+    padding: 10px 12px; border-radius: 10px; color: var(--ink-2); font-size: 14px;
+    margin-bottom: 4px; transition: background .15s ease, color .15s ease;
+    border-left: 3px solid transparent;
+  }
+  .side-nav a .ic { font-size: 16px; width: 20px; text-align: center; }
+  .side-nav a:hover { background: var(--brand-soft); color: var(--brand-deep); }
+  .side-nav a.active { background: var(--brand-soft); color: var(--brand-deep); font-weight: 600; border-left-color: var(--brand); }
+  .side-foot { padding: 14px 20px; border-top: 1px solid var(--line); font-size: 11px; color: var(--ink-3); }
+
+  /* 内容区 */
+  .content { margin-left: 236px; padding: 0 36px 80px; }
+
+  /* Hero */
+  .hero {
+    padding: 60px 8px 44px; text-align: center;
+    background: linear-gradient(180deg, #f2f6fc 0%, #fafaf9 100%);
+    border-bottom: 1px solid var(--line);
+    margin: 0 -36px 0; padding-left: 36px; padding-right: 36px;
+  }
+  .hero .eyebrow { letter-spacing: 3px; font-size: 12px; color: var(--brand-deep); margin-bottom: 14px; }
+  .hero h1 { font-size: 40px; line-height: 1.25; margin-bottom: 12px; color: var(--ink); }
+  .hero h1 .en { font-size: 18px; font-weight: 400; color: var(--ink-3); display: block; margin-top: 6px; letter-spacing: 3px; }
+  .hero .sub { max-width: 620px; margin: 0 auto 26px; color: var(--ink-2); font-size: 16px; }
+  .hero .tags { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .hero .tag {
+    padding: 6px 16px; border-radius: 999px; font-size: 13px;
+    background: var(--card); border: 1px solid var(--line-2); color: var(--ink-2);
+    box-shadow: 0 1px 4px rgba(30,40,60,0.04);
+  }
+
+  /* 主体 */
+  .section { padding-top: 64px; }
+  .section-head { margin-bottom: 22px; }
+  .section-head h2 { font-size: 22px; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+  .section-head h2 .num {
+    font-size: 13px; color: var(--brand-deep); background: var(--brand-soft);
+    width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .section-head p { color: var(--ink-2); font-size: 14px; margin-top: 4px; margin-left: 36px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    box-shadow: 0 2px 10px rgba(30,40,60,0.04);
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(30,40,60,0.08); border-color: var(--line-2); }
+  .card .icon { font-size: 28px; margin-bottom: 12px; display: inline-block; }
+  .card h3 { font-size: 16px; margin-bottom: 6px; color: var(--ink); }
+  .card .desc { font-size: 14px; color: var(--ink-2); margin-bottom: 12px; }
+  .card ul { list-style: none; }
+  .card ul li { font-size: 13px; color: var(--ink-2); padding: 3px 0 3px 18px; position: relative; }
+  .card ul li::before { content: "›"; position: absolute; left: 4px; color: var(--brand); font-weight: 700; }
+  .card.new { border-color: #eee3c8; background: linear-gradient(180deg, #fffdf7, #ffffff); }
+  .card.new h3 { color: #8a6d1f; }
+  .badge-new {
+    display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 600;
+    padding: 1px 8px; border-radius: 999px; background: var(--gold-soft); color: #8a6d1f; vertical-align: middle;
+  }
+
+  /* 底部 */
+  footer {
+    border-top: 1px solid var(--line); background: var(--card);
+    padding: 40px 24px 56px; text-align: center; color: var(--ink-2); font-size: 13px; margin-top: 72px;
+  }
+  footer .tech { max-width: 720px; margin: 14px auto 0; }
+  footer .tech b { color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--line); flex-direction: row; align-items: center; }
+    .side-brand { border-bottom: none; padding: 14px 16px; }
+    .side-nav { display: flex; flex-direction: row; flex-wrap: wrap; padding: 8px; }
+    .side-nav a { margin-bottom: 0; margin-right: 4px; }
+    .side-foot { display: none; }
+    .content { margin-left: 0; padding: 0 18px 60px; }
+    .hero { margin: 0 -18px; padding-left: 18px; padding-right: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="side-brand">
+    <span class="mark"><svg viewBox="0 0 512 512" aria-label="学习助手 logo"><rect width="512" height="512" rx="143" fill="#2b5480"/><g fill="#fff"><path d="M256 208 Q150 140 88 152 L84 352 Q150 366 256 344 Z"/><path d="M256 208 Q362 140 424 152 L428 352 Q362 366 256 344 Z"/><circle cx="88" cy="150" r="16"/><circle cx="84" cy="348" r="16"/><circle cx="424" cy="150" r="16"/><circle cx="428" cy="348" r="16"/><rect x="245" y="110" width="22" height="98" rx="11"/><circle cx="256" cy="110" r="11"/><circle cx="256" cy="208" r="11"/><ellipse cx="210" cy="160" rx="44" ry="20" transform="rotate(40 210 160)"/><ellipse cx="302" cy="160" rx="44" ry="20" transform="rotate(-40 302 160)"/><circle cx="256" cy="84" r="26"/></g><g stroke="#2b5480" stroke-width="12" stroke-linecap="round" fill="none"><path d="M126 198 L116 344"/><path d="M386 198 L396 344"/></g></svg></span>
+    <span class="name">学习助手<span class="en">Study Assistant</span></span>
+  </div>
+  <nav class="side-nav">
+    <a href="#planning"><span class="ic">📋</span>规划与生成</a>
+    <a href="#knowledge"><span class="ic">🧠</span>知识与笔记</a>
+    <a href="#review"><span class="ic">🎯</span>学习与复习</a>
+    <a href="#research"><span class="ic">🔭</span>研究与模拟</a>
+    <a href="#eco"><span class="ic">🤝</span>生态与工作台</a>
+    <a href="#new"><span class="ic">✨</span>新增能力</a>
+  </nav>
+  <div class="side-foot">学习助手 · 个人学习操作系统</div>
+</aside>
+
+<div class="content">
+
+<header class="hero">
+  <div class="eyebrow">本地优先 · 隐私友好 · 个人学习操作系统</div>
+  <h1>学习助手<span class="en">Study Assistant</span></h1>
+  <p class="sub">一款把「学习目标」转化为可执行项目树、把「零散知识」连成个人认知网络、把「输入内容」沉淀为可复习资产的个人学习操作系统。</p>
+  <div class="tags">
+    <span class="tag">🖥 桌面应用（Windows）</span>
+    <span class="tag">🌐 网页版</span>
+    <span class="tag">🔒 数据本地存储</span>
+    <span class="tag">🧠 本地向量检索</span>
+    <span class="tag">🎤 本地语音转文字</span>
+  </div>
+</header>
+
+  <!-- 一、规划与生成 -->
+  <section class="section" id="planning">
+    <div class="section-head">
+      <h2><span class="num">1</span>规划与生成</h2>
+      <p>把模糊的「想学」变成清晰、可执行、可验收的学习路径。</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="icon">🗂️</span>
+        <h3>学习规划</h3>
+        <p class="desc">把目标拆解成项目树，规划到每一天。</p>
+        <ul>
+          <li>项目 / 叶子项目 / 里程碑 / 阶段窗口</li>
+          <li>周预算与每日投入校验，避免超载</li>
+          <li>支持联网补充课程范围，失败自动降级</li>
+          <li>纳瓦尔式取舍 + 金字塔原理生成</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">📖</span>
+        <h3>个性化教材生成</h3>
+        <p class="desc">按你的目标生成章节化教材。</p>
+        <ul>
+          <li>章节 / 来源 / 绑定已有资料</li>
+          <li>RAG 检索本地知识补充内容</li>
+          <li>教材与计划、笔记互相联动</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">🃏</span>
+        <h3>简测卡片</h3>
+        <p class="desc">快速生成自测卡，边学边检验。</p>
+        <ul>
+          <li>概念 / 判断 / 推理三种题型</li>
+          <li>由学习内容即时生成</li>
+          <li>配合间隔复习反复巩固</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二、知识与笔记 -->
+  <section class="section" id="knowledge">
+    <div class="section-head">
+      <h2><span class="num">2</span>知识与笔记</h2>
+      <p>把读过的、看过的、想过的，沉淀为可检索、可关联的个人知识资产。</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="icon">🧠</span>
+        <h3>个人认知库</h3>
+        <p class="desc">认知块 + 关系图谱，让知识连成网络。</p>
+        <ul>
+          <li>认知块与关系建模</li>
+          <li>确认卡写入，双向关联</li>
+          <li>本地向量检索（RAG）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">✍️</span>
+        <h3>双链笔记</h3>
+        <p class="desc">像维基一样互相连接的富文本笔记。</p>
+        <ul>
+          <li>[[双链接]] 双向跳转</li>
+          <li>富文本（MDXEditor）+ 公式（KaTeX）</li>
+          <li>流程图（Mermaid）+ 源码编辑（CodeMirror）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">🤖</span>
+        <h3>Agent 助手</h3>
+        <p class="desc">可调用工具的智能助手，帮你在知识库上干活。</p>
+        <ul>
+          <li>多标签会话、状态追踪</li>
+          <li>工具调用 + 预算管理</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、学习与复习 -->
+  <section class="section" id="review">
+    <div class="section-head">
+      <h2><span class="num">3</span>学习与复习</h2>
+      <p>学进去，更要记得住、用得出。</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="icon">🎯</span>
+        <h3>心流学习</h3>
+        <p class="desc">专注沉浸式学习环境。</p>
+        <ul>
+          <li>专注计时 + 白噪音 + 定时</li>
+          <li>费曼复述练习</li>
+          <li>本地语音转文字（隐私不外传）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">📊</span>
+        <h3>复盘分析</h3>
+        <p class="desc">把思考过程可视化。</p>
+        <ul>
+          <li>论证结构可视化</li>
+          <li>理清论点、论据与推理链</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">🔁</span>
+        <h3>间隔复习与画像</h3>
+        <p class="desc">科学的记忆曲线，越学越了解自己。</p>
+        <ul>
+          <li>艾宾浩斯遗忘曲线 + 苏格拉底提问</li>
+          <li>自动计算掌握度</li>
+          <li>11 维学习画像</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四、研究与模拟 -->
+  <section class="section" id="research">
+    <div class="section-head">
+      <h2><span class="num">4</span>研究与模拟</h2>
+      <p>深度学习一个主题，或用场景模拟把知识练成技能。</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="icon">🔭</span>
+        <h3>STORM 式研究</h3>
+        <p class="desc">像研究者一样系统拆解一个主题。</p>
+        <ul>
+          <li>联网收集证据 → 多视角</li>
+          <li>矛盾图谱 → 简报</li>
+          <li>模拟评审检验结论</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">🎬</span>
+        <h3>场景模拟</h3>
+        <p class="desc">在模拟场景里练习、检验。</p>
+        <ul>
+          <li>S2 插件包（ZIP）</li>
+          <li>H5P 沙箱播放</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 五、生态与工作台 -->
+  <section class="section" id="eco">
+    <div class="section-head">
+      <h2><span class="num">5</span>生态与工作台</h2>
+      <p>与他人共学，统一管理所有学习资源。</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="icon">🤝</span>
+        <h3>社区共享</h3>
+        <p class="desc">连接同样在学习的人。</p>
+        <ul>
+          <li>配对学习</li>
+          <li>资源分享</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">🧰</span>
+        <h3>学习资源统筹工作台</h3>
+        <p class="desc">一个地方管理所有资料。</p>
+        <ul>
+          <li>资料统一入库与检索</li>
+          <li>链接健康检查</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六、新增能力 -->
+  <section class="section" id="new">
+    <div class="section-head">
+      <h2><span class="num">6</span>新增能力 <span class="badge-new">NEW</span></h2>
+      <p>学习助手持续演进，近期新增的能力。</p>
+    </div>
+    <div class="grid">
+      <div class="card new">
+        <span class="icon">📥</span>
+        <h3>视频学习工具接入<span class="badge-new">NEW</span></h3>
+        <p class="desc">外接自研「视频学习工具」，链接变笔记。</p>
+        <ul>
+          <li>抖音 / 小红书 / B站 链接 → 结构化学习笔记</li>
+          <li>含时间戳章节、原话、公式代码、截图+OCR</li>
+          <li>术语表 / 易错点 / 行动清单 / 自测题</li>
+        </ul>
+      </div>
+      <div class="card new">
+        <span class="icon">🔗</span>
+        <h3>B站链接 → 学习计划<span class="badge-new">NEW</span></h3>
+        <p class="desc">粘贴一个 B站链接，自动生成学习计划。</p>
+        <ul>
+          <li>支持视频（BV）与专栏文章（cv）</li>
+          <li>自动解析内容 → 注入学习目标</li>
+          <li>复用学习助手计划生成流程</li>
+        </ul>
+      </div>
+      <div class="card new">
+        <span class="icon">🌐</span>
+        <h3>学习助手网页版<span class="badge-new">NEW</span></h3>
+        <p class="desc">浏览器打开即用，无需安装。</p>
+        <ul>
+          <li>链接 → 笔记 → 学习计划 全流程</li>
+          <li>计划树可视化展示</li>
+          <li>与桌面版共用解析后端</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div style="font-size:16px;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:10px;"><svg viewBox="0 0 512 512" width="28" height="28" aria-label="学习助手 logo" style="flex-shrink:0;border-radius:8px;"><rect width="512" height="512" rx="143" fill="#2b5480"/><g fill="#fff"><path d="M256 208 Q150 140 88 152 L84 352 Q150 366 256 344 Z"/><path d="M256 208 Q362 140 424 152 L428 352 Q362 366 256 344 Z"/><circle cx="88" cy="150" r="16"/><circle cx="84" cy="348" r="16"/><circle cx="424" cy="150" r="16"/><circle cx="428" cy="348" r="16"/><rect x="245" y="110" width="22" height="98" rx="11"/><circle cx="256" cy="110" r="11"/><circle cx="256" cy="208" r="11"/><ellipse cx="210" cy="160" rx="44" ry="20" transform="rotate(40 210 160)"/><ellipse cx="302" cy="160" rx="44" ry="20" transform="rotate(-40 302 160)"/><circle cx="256" cy="84" r="26"/></g><g stroke="#2b5480" stroke-width="12" stroke-linecap="round" fill="none"><path d="M126 198 L116 344"/><path d="M386 198 L396 344"/></g></svg>学习助手 · Study Assistant</div>
+  <div class="tech">
+    桌面端：<b>Electron 35 · React 19 · TypeScript · Vite 6 · Tailwind CSS 4</b>　·　视频工具 / 网页版：<b>Python · FastAPI</b><br />
+    数据全部本地存储，内置 <b>本地向量检索</b> 与 <b>本地语音转文字</b>，隐私无忧。
+  </div>
+</footer>
+
+<script>
+  // 左侧导航 scrollspy：滚动时高亮当前功能分组
+  const links = Array.from(document.querySelectorAll('.side-nav a'));
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function onScroll() {
+    const offset = 120;
+    let idx = -1;
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= offset) idx = i;
+    }
+    links.forEach((a, i) => a.classList.toggle('active', i === idx));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+</body>
+</html>
