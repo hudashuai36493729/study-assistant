@@ -12,12 +12,8 @@
   从一份学习计划出发，把教材、简测、复述与认知图谱，连成可持续的学习路径。
 </p>
 
-<blockquote>
-<p align="center"><strong>二次开发声明</strong>：本项目基于开源项目 <a href="https://github.com/GlimmerElve/LogiNote-Chinese-version-">LogiNote-Chinese-version-</a>（MIT License）二次开发，功能对齐上游并重新设计了品牌与界面（名称「学习助手」，英文名 Study Assistant）。</p>
-</blockquote>
-
 <p align="center">
-  <a href="https://github.com/GlimmerElve/LogiNote-Chinese-version-/releases"><img src="https://img.shields.io/badge/Release-v1.0.0-2B5480?style=flat-square&amp;logo=github&amp;logoColor=white" alt="桌面版本 1.0.0" /></a>
+  <img src="https://img.shields.io/badge/Release-v1.0.0-5B8DEF?style=flat-square" alt="桌面版本 1.0.0" />
   <img src="https://img.shields.io/badge/Platform-Windows-4A7DA8?style=flat-square" alt="平台 Windows" />
   <img src="https://img.shields.io/badge/Electron-35-47848F?style=flat-square&amp;logo=electron&amp;logoColor=white" alt="Electron 35" />
   <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&amp;logo=react&amp;logoColor=white" alt="React 19" />
@@ -27,8 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GlimmerElve/LogiNote-Chinese-version-/releases"><strong>上游发布页（安装包来源）</strong></a>
-  · <a href="#核心能力">功能介绍</a>
+  <a href="#核心能力">功能介绍</a>
   · <a href="#技术栈与源码结构">开发文档</a>
   · <a href="LICENSE">许可协议</a>
 </p>
@@ -37,11 +32,11 @@
 
 以本地笔记为基础，将学习规划、个性化教材、复述复盘、简测、个人认知图谱与模拟练习连接起来。学习助手希望帮助你看清「准备学什么、哪里还没理解、自己形成了哪些认识，以及能否把知识用于实际情境」。
 
-当前桌面版本：**1.0.0**（基于 LogiNote 上游功能对齐）。主要交付 Windows 安装包；社区平台正在独立开发，移动端处于交互原型与架构设计阶段，尚不提供正式的 iOS / Android 客户端或私人数据自动跨端同步。
+当前桌面版本：**1.0.0**。主要交付 Windows 安装包；社区平台正在独立开发，移动端处于交互原型与架构设计阶段，尚不提供正式的 iOS / Android 客户端或私人数据自动跨端同步。
 
 ## 快速开始
 
-1. 从上游 [Releases](https://github.com/GlimmerElve/LogiNote-Chinese-version-/releases) 获取 Windows 安装包（或自行构建本仓库），安装后打开「学习助手」。
+1. 下载 Windows 安装包（或自行构建本仓库），安装后打开「学习助手」。
 2. 在设置中配置模型服务商、Base URL、API Key 和模型名称。基础笔记与本地数据管理不要求调用云端模型；AI 工作流需要可用的模型服务。
 3. 创建学习计划，设定个人周预算、本计划每日投入和学习日，再确认项目草图。
 4. 打开当天的叶子项目，生成学习任务，补全关联知识点，并按需准备教材与参考资料。
