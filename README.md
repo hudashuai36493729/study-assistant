@@ -25,6 +25,7 @@
 <p align="center">
   <a href="#核心能力">功能介绍</a>
   · <a href="#技术栈与源码结构">开发文档</a>
+  · <a href="https://github.com/hudashuai36493729/study-assistant/releases/latest">下载源码</a>
   · <a href="LICENSE">许可协议</a>
 </p>
 
